@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación técnico-económica de BESS y solar | Solution &amp; BESS</title>
+<meta name="description" content="Evaluamos si conviene un sistema de baterías (BESS), una planta solar o ambos: alternativas comparadas, supuestos, costos, degradación y sensibilidad.">
+<link rel="canonical" href="https://solutionandbess.com/evaluacion-tecnico-economica">
+<meta name="theme-color" content="#0A2C4A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Solution &amp; BESS">
+<meta property="og:locale" content="es_LA">
+<meta property="og:url" content="https://solutionandbess.com/evaluacion-tecnico-economica">
+<meta property="og:title" content="Evaluación técnico-económica de proyectos con baterías y solar">
+<meta property="og:description" content="Qué solución conviene estudiar y cuál no, con los supuestos a la vista.">
+<meta property="og:image" content="https://solutionandbess.com/assets/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Solution &amp; BESS: ingeniería para proyectos de baterías, solar e híbridos en Latinoamérica.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icono-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@800&display=swap">
+<link rel="stylesheet" href="/estilos.css">
+<script src="/js/base.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://solutionandbess.com/evaluacion-tecnico-economica#pagina",
+      "url": "https://solutionandbess.com/evaluacion-tecnico-economica",
+      "name": "Evaluación técnico-económica de proyectos con baterías y solar",
+      "description": "Evaluamos si conviene un sistema de baterías (BESS), una planta solar o ambos: alternativas comparadas, supuestos, costos, degradación y sensibilidad.",
+      "inLanguage": "es",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@id": "https://solutionandbess.com/#sitio"
+      },
+      "about": {
+        "@id": "https://solutionandbess.com/evaluacion-tecnico-economica#servicio"
+      },
+      "breadcrumb": {
+        "@id": "https://solutionandbess.com/evaluacion-tecnico-economica#migas"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://solutionandbess.com/evaluacion-tecnico-economica#servicio",
+      "name": "Evaluación técnico-económica de proyectos con baterías y solar",
+      "serviceType": "Prefactibilidad y evaluación técnico-económica de proyectos de energía",
+      "description": "Alternativas comparadas, supuestos, costos de inversión y operación, degradación, escenarios y sensibilidad para decidir si conviene un sistema de baterías, una planta solar o ambos.",
+      "url": "https://solutionandbess.com/evaluacion-tecnico-economica",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://solutionandbess.com/#organizacion",
+        "name": "Solution & BESS",
+        "url": "https://solutionandbess.com/"
+      },
+      "areaServed": "Latinoamérica"
+    },
+    {
+      "@id": "https://solutionandbess.com/evaluacion-tecnico-economica#migas",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://solutionandbess.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guía de ingeniería",
+          "item": "https://solutionandbess.com/ingenieria"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Evaluación técnico-económica",
+          "item": "https://solutionandbess.com/evaluacion-tecnico-economica"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://solutionandbess.com/evaluacion-tecnico-economica#preguntas",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es una evaluación técnico-económica?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un estudio que compara alternativas técnicas por su costo y por su beneficio esperado, con los supuestos explícitos. Responde si conviene seguir con un proyecto, con qué tamaño y qué datos faltan para decidir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo se calcula el beneficio de una batería?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Se simula la operación de la batería hora a hora, o cada 15 minutos, con tu perfil de consumo o de generación, y se compara lo que pagas o recibes con y sin batería: el cargo por potencia, el costo de la energía (incluida la que se compra para cargarla y sus pérdidas), la energía solar que se aprovecha o los servicios que se remuneran, con la degradación año a año. A esa diferencia se le restan la inversión, la operación y las reposiciones, en valor presente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué es el LCOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El costo nivelado del almacenamiento (LCOS, por su sigla en inglés): el valor presente de los costos de un sistema de almacenamiento durante su vida útil (inversión, operación, reposiciones y, según la metodología, la energía para cargarlo), dividido por el valor presente de la energía que entrega. Sirve para comparar alternativas, pero no reemplaza el análisis de los ingresos o ahorros de cada caso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La evaluación puede concluir que no conviene invertir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Si ninguna alternativa se justifica con tus datos, el informe lo dice y explica qué tendría que cambiar para que convenga."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La evaluación incluye cotizaciones de equipos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usa costos de referencia con su fuente y su fecha. Si quieres precios firmes, el paso siguiente es especificar los equipos y pedir ofertas a fabricantes, algo que también hacemos."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra solida estatica" id="barra">
+ <div class="barra-fila">
+  <a class="marca" href="/" aria-label="Solution &amp; BESS, inicio">
+   <span class="iso iso-oscuro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 140" aria-hidden="true" focusable="false">
+<defs><linearGradient id="borde-sb-oscuro" x1="0" y1="0" x2="190" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.5" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#3A9BAA"/></linearGradient></defs>
+<rect x="8" y="28" width="162" height="84" rx="16" fill="none" stroke="url(#borde-sb-oscuro)" stroke-width="9"/>
+<rect x="174" y="52" width="11" height="36" rx="4" fill="#3A9BAA"/>
+<text x="40" y="93" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="64" fill="#FFFFFF">S</text>
+<text x="139" y="93" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="64" fill="#3A9BAA">B</text>
+<path d="M103 2 L67 78 L88 78 L73 138 L113 56 L91 56 Z" fill="#D39B22" stroke="#07121B" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>
+</svg></span>
+   <span class="iso iso-claro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 140" aria-hidden="true" focusable="false">
+<defs><linearGradient id="borde-sb-claro" x1="0" y1="0" x2="190" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.5" stop-color="#0A2C4A"/><stop offset="0.5" stop-color="#166372"/></linearGradient></defs>
+<rect x="8" y="28" width="162" height="84" rx="16" fill="none" stroke="url(#borde-sb-claro)" stroke-width="9"/>
+<rect x="174" y="52" width="11" height="36" rx="4" fill="#166372"/>
+<text x="40" y="93" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="64" fill="#0A2C4A">S</text>
+<text x="139" y="93" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="64" fill="#166372">B</text>
+<path d="M103 2 L67 78 L88 78 L73 138 L113 56 L91 56 Z" fill="#D39B22" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>
+</svg></span>
+   <span class="ln">SOLUTION <i>&amp;</i> <b>BESS</b></span>
+  </a>
+
+  <nav class="menu" aria-label="Navegación principal">
+   <a href="/#proyectos">Proyectos</a>
+   <a href="/ingenieria">Ingeniería</a>
+   <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
+  </nav>
+
+  <a class="boton chico barra-boton" href="/#f-nombre" aria-label="Cuéntanos tu proyecto"><span class="bb-l">Cuéntanos tu proyecto</span><span class="bb-c">Tu proyecto</span></a>
+
+  <details class="menu-movil">
+   <summary><span class="rayas" aria-hidden="true"></span>Menú</summary>
+   <nav class="menu-movil-panel" aria-label="Navegación móvil">
+    <a href="/#proyectos">Proyectos</a>
+    <a href="/ingenieria">Ingeniería</a>
+    <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
+    <a class="boton" href="/#f-nombre">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a>
+   </nav>
+  </details>
+ </div>
+</header>
+
+<main id="contenido">
+<section class="seccion seccion-breve fondo-suave" aria-labelledby="t-servicio">
+ <div class="reticula">
+  <div>
+   <h1 class="tit" id="t-servicio">Evaluación técnico-económica de proyectos con baterías y solar</h1>
+   <p class="entrada">En Solution &amp; BESS evaluamos qué solución conviene estudiar y cuál no: un sistema de baterías (BESS), una planta solar, ambos o ninguno. Comparamos alternativas con los mismos supuestos, a la vista, y mostramos qué datos pesan más en el resultado. Es la etapa de prefactibilidad, antes de invertir en ingeniería de detalle. Trabajamos desde Chile para proyectos en Latinoamérica.</p>
+  </div>
+  <nav class="guia-enlaces" aria-label="En esta página">
+   <a class="enlace" href="#responde">Qué responde</a>
+   <a class="enlace" href="#datos">Con qué datos</a>
+   <a class="enlace" href="#informe">Qué entregamos</a>
+   <a class="enlace" href="#preguntas">Preguntas frecuentes</a>
+  </nav>
+ </div>
+</section>
+
+<section class="seccion" id="responde" aria-labelledby="t-responde">
+ <div class="reticula cabecera">
+  <p class="num" aria-hidden="true">01</p>
+  <p class="etiqueta">Qué responde</p>
+  <h2 class="tit" id="t-responde">Qué responde una evaluación técnico-económica</h2>
+  <p class="entrada">Si en tu caso no conviene sumar baterías o solar, la evaluación lo dice.</p>
+ </div>
+ <div class="reticula">
+  <ul class="encargos">
+   <li>
+    <h3>¿Conviene una batería, una planta solar o ambas?</h3>
+    <p>Alternativas comparadas con los mismos supuestos, incluida la de dejar todo como está.</p>
+   </li>
+   <li>
+    <h3>¿De qué tamaño?</h3>
+    <p>Potencia y energía de cada alternativa, a partir de tu perfil de consumo o de generación.</p>
+   </li>
+   <li>
+    <h3>¿De dónde sale el beneficio?</h3>
+    <p>Qué fuentes de valor aplican en tu caso y cuáles no: recorte de punta, desplazamiento de energía, respaldo o servicios de red, según tu tarifa, tu contrato o la regulación del país.</p>
+   </li>
+   <li>
+    <h3>¿Qué datos pesan más?</h3>
+    <p>Cómo cambia el resultado con los supuestos que más influyen: precios, perfil de carga, degradación y costos.</p>
+   </li>
+  </ul>
+ </div>
+</section>
+
+<section class="seccion fondo-suave" id="datos" aria-labelledby="t-datos">
+ <div class="reticula cabecera">
+  <p class="num" aria-hidden="true">02</p>
+  <p class="etiqueta">Datos</p>
+  <h2 class="tit" id="t-datos">Con qué datos se hace</h2>
+  <p class="entrada">Si te falta algo, empezamos con lo que tengas y te decimos qué conviene medir.</p>
+ </div>
+ <div class="reticula">
+  <ul class="encargos">
+   <li><h3>Consumo o generación</h3><p>Un perfil de al menos 12 meses, mejor cada 15 minutos o por hora. Si no existe, facturas o recibos, y una medición cuando haga falta.</p></li>
+   <li><h3>Tarifa, contrato o reglas del mercado</h3><p>Cómo se te cobra la energía y la potencia, o cómo se remuneran la energía y los servicios en el mercado de tu país.</p></li>
+   <li><h3>Costos de referencia</h3><p>Inversión, operación y reposición de equipos, con su fuente y su fecha. Si ya tienes ofertas de fabricantes, se usan esas.</p></li>
+   <li><h3>Supuestos técnicos</h3><p>Eficiencia, ventana de uso, degradación esperada y ciclos por día, declarados en el informe.</p></li>
+  </ul>
+ </div>
+</section>
+
+<section class="seccion seccion-breve" id="informe" aria-labelledby="t-informe">
+ <div class="reticula metodo-breve">
+  <div>
+   <h2 class="tit" id="t-informe">Qué entregamos</h2>
+   <p class="entrada">Un informe de prefactibilidad que compara las alternativas, explica los supuestos y recomienda si seguir, con qué tamaño y qué falta para decidir.</p>
+   <p class="cta-linea"><a class="enlace" href="/ingenieria#estimador">Estima el tamaño de tu batería <span aria-hidden="true">→</span></a></p>
+  </div>
+  <div class="lamina matriz-breve">
+   <p class="lamina-cab"><span>SB-EJ-04</span><span>Rev. A</span></p>
+   <h3>Índice de un informe de prefactibilidad</h3>
+   <ol class="lamina-indice">
+    <li><span>Antecedentes y datos recibidos</span><span aria-hidden="true">3</span></li>
+    <li><span>Perfil de demanda</span><span aria-hidden="true">5</span></li>
+    <li><span>Alternativas</span><span aria-hidden="true">8</span></li>
+    <li><span>Dimensionamiento</span><span aria-hidden="true">11</span></li>
+    <li><span>Conexión</span><span aria-hidden="true">15</span></li>
+    <li><span>Riesgos y supuestos</span><span aria-hidden="true">18</span></li>
+    <li><span>Próximos pasos</span><span aria-hidden="true">20</span></li>
+   </ol>
+   <p class="lamina-pie">Ejemplo ilustrativo · La extensión depende del proyecto</p>
+  </div>
+ </div>
+</section>
+
+<section class="seccion" id="preguntas" aria-labelledby="t-preguntas">
+ <div class="reticula cabecera">
+  <p class="num" aria-hidden="true">03</p>
+  <p class="etiqueta">Preguntas</p>
+  <h2 class="tit" id="t-preguntas">Preguntas frecuentes sobre la evaluación técnico-económica</h2>
+ </div>
+ <div class="reticula">
+  <div class="faq">
+   <details open>
+    <summary>¿Qué es una evaluación técnico-económica?</summary>
+    <p>Un estudio que compara alternativas técnicas por su costo y por su beneficio esperado, con los supuestos explícitos. Responde si conviene seguir con un proyecto, con qué tamaño y qué datos faltan para decidir.</p>
+   </details>
+   <details open>
+    <summary>¿Cómo se calcula el beneficio de una batería?</summary>
+    <p>Se simula la operación de la batería hora a hora, o cada 15 minutos, con tu perfil de consumo o de generación, y se compara lo que pagas o recibes con y sin batería: el cargo por potencia, el costo de la energía (incluida la que se compra para cargarla y sus pérdidas), la energía solar que se aprovecha o los servicios que se remuneran, con la degradación año a año. A esa diferencia se le restan la inversión, la operación y las reposiciones, en valor presente.</p>
+   </details>
+   <details open>
+    <summary>¿Qué es el LCOS?</summary>
+    <p>El costo nivelado del almacenamiento (LCOS, por su sigla en inglés): el valor presente de los costos de un sistema de almacenamiento durante su vida útil (inversión, operación, reposiciones y, según la metodología, la energía para cargarlo), dividido por el valor presente de la energía que entrega. Sirve para comparar alternativas, pero no reemplaza el análisis de los ingresos o ahorros de cada caso.</p>
+   </details>
+   <details open>
+    <summary>¿La evaluación puede concluir que no conviene invertir?</summary>
+    <p>Sí. Si ninguna alternativa se justifica con tus datos, el informe lo dice y explica qué tendría que cambiar para que convenga.</p>
+   </details>
+   <details open>
+    <summary>¿La evaluación incluye cotizaciones de equipos?</summary>
+    <p>Usa costos de referencia con su fuente y su fecha. Si quieres precios firmes, el paso siguiente es <a href="/especificacion-tecnica-licitaciones">especificar los equipos y pedir ofertas</a> a fabricantes, algo que también hacemos.</p>
+   </details>
+  </div>
+  <p class="cta-linea">Más preguntas sobre baterías y proyectos. <a class="enlace" href="/ingenieria#preguntas">Ver las preguntas frecuentes de la guía <span aria-hidden="true">→</span></a></p>
+ </div>
+</section>
+
+<section class="seccion seccion-breve fondo-suave" aria-labelledby="t-otros">
+ <div class="reticula">
+  <h2 class="tit" id="t-otros">Otros servicios</h2>
+  <nav class="guia-enlaces" aria-label="Otros servicios">
+   <a class="enlace" href="/ingenieria-bess">Ingeniería BESS</a>
+   <a class="enlace" href="/ingenieria-solar-fotovoltaica">Ingeniería solar fotovoltaica</a>
+   <a class="enlace" href="/sistemas-hibridos-microrredes">Sistemas híbridos y microrredes</a>
+   <a class="enlace" href="/estudios-de-conexion">Estudios de conexión a la red</a>
+   <a class="enlace" href="/especificacion-tecnica-licitaciones">Especificación técnica y licitaciones</a>
+   <a class="enlace" href="/diagnostico-renovacion">Diagnóstico de renovación (Chile)</a>
+  </nav>
+ </div>
+</section>
+
+<section class="seccion fondo-azul" id="hablemos" aria-labelledby="t-hablemos">
+ <div class="reticula cabecera">
+  <p class="etiqueta">Hablemos</p>
+  <h2 class="tit" id="t-hablemos">¿Quieres saber si te conviene una batería o una planta solar?</h2>
+  <p class="entrada">Cuéntanos dónde es y qué quieres resolver. Puedes empezar con los datos que ya tienes. También puedes escribirnos a <!--email_off--><a href="mailto:contacto@solutionandbess.com?subject=Evaluaci%C3%B3n%20t%C3%A9cnico-econ%C3%B3mica">contacto@solutionandbess.com</a><!--/email_off-->.</p>
+ </div>
+ <div class="reticula">
+  <p class="cta-linea"><a class="boton claro" href="/#f-nombre">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a></p>
+ </div>
+</section>
+</main>
+
+<footer class="pie">
+ <div class="reticula">
+  <div class="pie-marca">
+   <span class="iso"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 140" aria-hidden="true" focusable="false">
+<defs><linearGradient id="borde-sb-pie" x1="0" y1="0" x2="190" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.5" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#3A9BAA"/></linearGradient></defs>
+<rect x="8" y="28" width="162" height="84" rx="16" fill="none" stroke="url(#borde-sb-pie)" stroke-width="9"/>
+<rect x="174" y="52" width="11" height="36" rx="4" fill="#3A9BAA"/>
+<text x="40" y="93" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="64" fill="#FFFFFF">S</text>
+<text x="139" y="93" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="64" fill="#3A9BAA">B</text>
+<path d="M103 2 L67 78 L88 78 L73 138 L113 56 L91 56 Z" fill="#D39B22" stroke="#07121B" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>
+</svg></span>
+   <p class="ln">SOLUTION <i>&amp;</i> <b>BESS</b></p>
+   <p>Solution &amp; BESS (Solution and BESS): ingeniería en energía y almacenamiento. Empresa en formación, con base en Chile.</p>
+  </div>
+  <nav class="pie-enlaces" aria-label="Enlaces del pie">
+   <a href="/">Inicio</a>
+   <a href="/#proyectos">Servicios</a>
+   <a href="/ingenieria">Ingeniería</a>
+   <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
+   <a href="/privacidad">Privacidad y cookies</a>
+  </nav>
+  <div class="pie-contacto">
+   <p><!--email_off--><a href="mailto:contacto@solutionandbess.com">contacto@solutionandbess.com</a><!--/email_off--></p>
+   <p><a href="https://www.instagram.com/solutionandbess/" target="_blank" rel="noopener">Instagram @solutionandbess</a></p>
+  </div>
+  <p class="pie-nota">Imágenes de referencia con licencia de uso comercial. Ilustraciones propias. © 2026 Solution &amp; BESS.</p>
+ </div>
+</footer>
+
+</body>
+</html>

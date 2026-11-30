@@ -1,6 +1,7 @@
 // Formulario del Diagnóstico de renovación (Chile).
-// Valida campo por campo y guarda cada solicitud en Supabase (proyecto solution-bess-web, tabla solicitudes).
-// La clave publicable está pensada para ir en el navegador: la tabla sólo permite agregar filas,
+// Valida campo por campo y envía cada solicitud a /api/solicitud (worker.js), que la guarda en Supabase
+// (proyecto solution-bess-web, tabla solicitudes) y avisa por correo. Si ese camino falla, la guarda directo
+// en Supabase. La clave publicable está pensada para ir en el navegador: la tabla sólo permite agregar filas,
 // no leerlas ni borrarlas (ver web/supabase/001_solicitudes.sql).
 //
 // Contrato del HTML:
@@ -80,6 +81,29 @@
     }
   }
 
+  // Envía la fila. Primero al servidor del sitio (/api/solicitud), que la guarda y avisa por correo.
+  // Si ese camino falla, se guarda directo en Supabase, como antes de que existiera el aviso. Esa fila lleva
+  // el origen terminado en «-directo»: entró sin aviso por correo y hay que mirarla en el panel de Supabase.
+  // (Si el servidor guarda la fila pero no pudo avisar, la marca él mismo con «-sinaviso».)
+  const URL_SITIO = "/api/solicitud";
+  async function enviar(fila) {
+    const pedir = async (url, cabeceras, ms, cuerpo) => {
+      const corte = new AbortController();
+      const reloj = setTimeout(() => corte.abort(), ms);
+      try {
+        const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", ...cabeceras }, body: JSON.stringify(cuerpo), signal: corte.signal });
+        return r.ok;
+      } catch (e) {
+        return false;
+      } finally {
+        clearTimeout(reloj);
+      }
+    };
+    if (await pedir(URL_SITIO, {}, 15000, fila)) return true;
+    decir("", "Enviando… está tardando más de lo normal. No cierres la página.");
+    return pedir(URL_API, { apikey: CLAVE_PUBLICA, Prefer: "return=minimal" }, 12000, { ...fila, origen: fila.origen + "-directo" });
+  }
+
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     if (!boton || boton.disabled) return;
@@ -126,22 +150,13 @@
     editables.forEach((el) => { el.disabled = true; });
     boton.disabled = true;
     decir("", "Enviando…");
-    const corte = new AbortController();
-    const reloj = setTimeout(() => corte.abort(), 15000);
     try {
-      const r = await fetch(URL_API, {
-        method: "POST",
-        headers: { apikey: CLAVE_PUBLICA, "Content-Type": "application/json", Prefer: "return=minimal" },
-        body: JSON.stringify(fila),
-        signal: corte.signal,
-      });
-      if (!r.ok) throw new Error(String(r.status));
+      if (!(await enviar(fila))) throw new Error("sin respuesta");
       form.reset();
       decir("ok", "Gracias. Recibimos tu solicitud y te escribiremos a tu correo con el alcance y el valor del diagnóstico.");
     } catch (e) {
       decir("error", "No pudimos enviar tu solicitud. Tus datos siguen en el formulario: inténtalo de nuevo o escríbenos a", true);
     } finally {
-      clearTimeout(reloj);
       editables.forEach((el) => { el.disabled = false; });
       boton.disabled = false;
     }

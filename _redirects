@@ -3,3 +3,6 @@
 /sistemas-hibridos-microrredes.html /ingenieria-solar-fotovoltaica 301
 /especificacion-tecnica-licitaciones /evaluacion-tecnico-economica 301
 /especificacion-tecnica-licitaciones.html /evaluacion-tecnico-economica 301
+# Con barra final (auditoría en vivo del 02/12/2026, R1): antes iban con 307 a la página .html y ahora daban 404.
+/sistemas-hibridos-microrredes/ /ingenieria-solar-fotovoltaica 301
+/especificacion-tecnica-licitaciones/ /evaluacion-tecnico-economica 301

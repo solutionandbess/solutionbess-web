@@ -2,6 +2,22 @@
    Retícula de 12 columnas. Archivo para títulos (ancho variable), IBM Plex Sans para texto
    e IBM Plex Mono para rótulos técnicos. Sin dependencias ni paso de compilación. */
 
+/* Respaldo de Archivo con medidas ajustadas (auditoría en vivo del 02/12/2026, P3). Mientras Archivo llega de Google
+   Fonts (display=swap), los títulos se dibujan con la Arial Bold del equipo (o Liberation Sans, de medidas iguales),
+   escalada para que ocupe el mismo ancho que Archivo 800 y con el mismo alto de ascendentes y descendentes: así el
+   H1 no cambia de renglones cuando entra la fuente. Archivo se usa en anchos (font-stretch) del 62 al 112 %, por eso
+   hay una cara por franja de ancho, calibrada contra Archivo 800 en Chrome: 94 % = H1 de la portada (98,8 %),
+   100 % = H1 interior (103,9 %) y 86 % = H1 de evaluación desde 1180 px (91,5 %). Sin archivos nuevos: sólo
+   src: local(). --tit se usa con pesos de 600 a 800. ascent/descent = 87,8 % y 21 % de Archivo divididos por
+   size-adjust (el navegador los vuelve a multiplicar por size-adjust). */
+@font-face { font-family: "Archivo respaldo"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); font-weight: 600 900; font-stretch: 50% 79%; size-adjust: 70%; ascent-override: 125.43%; descent-override: 30%; line-gap-override: 0%; }
+@font-face { font-family: "Archivo respaldo"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); font-weight: 600 900; font-stretch: 80% 85%; size-adjust: 82%; ascent-override: 107.07%; descent-override: 25.61%; line-gap-override: 0%; }
+@font-face { font-family: "Archivo respaldo"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); font-weight: 600 900; font-stretch: 86% 90%; size-adjust: 91.5%; ascent-override: 95.96%; descent-override: 22.95%; line-gap-override: 0%; }
+@font-face { font-family: "Archivo respaldo"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); font-weight: 600 900; font-stretch: 91% 97%; size-adjust: 98.8%; ascent-override: 88.87%; descent-override: 21.26%; line-gap-override: 0%; }
+@font-face { font-family: "Archivo respaldo"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); font-weight: 600 900; font-stretch: 98% 102%; size-adjust: 103.9%; ascent-override: 84.5%; descent-override: 20.21%; line-gap-override: 0%; }
+@font-face { font-family: "Archivo respaldo"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); font-weight: 600 900; font-stretch: 103% 109%; size-adjust: 106%; ascent-override: 82.83%; descent-override: 19.81%; line-gap-override: 0%; }
+@font-face { font-family: "Archivo respaldo"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); font-weight: 600 900; font-stretch: 110% 200%; size-adjust: 115%; ascent-override: 76.35%; descent-override: 18.26%; line-gap-override: 0%; }
+
 :root {
   --azul: #0A2C4A;
   --tinta: #0A1F3A;
@@ -30,7 +46,7 @@
   --canal: 16px;
   --tope: 1296px;
   --alto-barra: 60px;
-  --tit: Archivo, "Arial Narrow", Arial, sans-serif;
+  --tit: Archivo, "Archivo respaldo", "Arial Narrow", Arial, sans-serif;
   --txt: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
@@ -944,6 +960,12 @@ b, strong { font-weight: 600; }
 }
 .formulario textarea { min-height: 112px; resize: vertical; }
 .formulario [aria-invalid="true"] { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+/* Al enfocar un campo, la barra fija no tapa su etiqueta (auditoría en vivo del 02/12/2026, F1): se suma al
+   scroll-padding-top de html. Pasa cuando el estimador de la guía lleva a /#f-nombre (proyecto.js enfoca «Nombre»)
+   y cuando la validación enfoca el primer campo con error. «Nombre» deja ver además el título «Hablemos de tu
+   proyecto», que en la compu va a la misma altura que el borde del formulario. */
+.formulario .campo :is(input, select, textarea) { scroll-margin-top: 36px; }
+.formulario #f-nombre { scroll-margin-top: 68px; }
 .error-campo { margin-top: 6px; font-size: 13.5px; line-height: 1.35; color: var(--error); }
 .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .acepto { margin-top: 18px; }
@@ -1416,6 +1438,12 @@ h1.tit { font-size: clamp(2.3rem, 9.4vw, 3.6rem); line-height: 1.02; letter-spac
 /* ---------- PORTADA (/) ---------- */
 /* Cabecera con foto: sin el rótulo bajo el botón; «Pausar video» chico y a la derecha. */
 .inicio-breve .portada-rotulos { justify-content: flex-end; margin-bottom: 0; }
+/* El botón sale del flujo (auditoría en vivo del 02/12/2026, P2): base.js lo muestra recién cuando arranca el video,
+   y antes la cabecera crecía 44 px y todo lo de abajo bajaba. Ahora ocupa el lugar que ya reserva el pie de la
+   portada (52 px hasta 1079 px y 58 px desde 1080), alineado abajo a la derecha con 8 px libres para el contorno de
+   foco. La cabecera mide lo mismo antes y después del video, y sin video (celular, «reducir movimiento»). */
+.inicio-breve .portada-pie { position: relative; }
+.inicio-breve .portada-rotulos { position: absolute; inset: 0; align-items: flex-end; padding-bottom: 8px; }
 
 /* Servicios: 4 tarjetas-enlace numeradas. La línea de cada tarjeta es el nombre del servicio: se lee como
    rótulo, no como párrafo. */

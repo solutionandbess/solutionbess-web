@@ -16,12 +16,25 @@
 <script src="/js/base.js" defer></script>
 </head>
 <body class="pagina-corta">
-
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-
+<!-- Simbología eléctrica propia (IEC), la misma de la guía, para el dibujo de la cabecera -->
+<svg class="simbolos" width="0" height="0" aria-hidden="true" focusable="false">
+ <defs>
+  <g id="s-sec"><path d="M0 0V8M-5 8H5M0 34V26L-9.5 9.5"/></g>
+ </defs>
+</svg>
+<!-- comun:cabecera -->
 <header class="barra solida estatica" id="barra">
  <div class="barra-fila">
   <a class="marca" href="/" aria-label="Solution &amp; BESS, inicio">
+   <span class="iso iso-oscuro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 140" aria-hidden="true" focusable="false">
+<defs><linearGradient id="borde-sb-oscuro" x1="0" y1="0" x2="190" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.5" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#3A9BAA"/></linearGradient></defs>
+<rect x="8" y="28" width="162" height="84" rx="16" fill="none" stroke="url(#borde-sb-oscuro)" stroke-width="9"/>
+<rect x="174" y="52" width="11" height="36" rx="4" fill="#3A9BAA"/>
+<text x="40" y="93" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="64" fill="#FFFFFF">S</text>
+<text x="139" y="93" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="64" fill="#3A9BAA">B</text>
+<path d="M103 2 L67 78 L88 78 L73 138 L113 56 L91 56 Z" fill="#D39B22" stroke="#07121B" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>
+</svg></span>
    <span class="iso iso-claro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 140" aria-hidden="true" focusable="false">
 <defs><linearGradient id="borde-sb-claro" x1="0" y1="0" x2="190" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.5" stop-color="#0A2C4A"/><stop offset="0.5" stop-color="#166372"/></linearGradient></defs>
 <rect x="8" y="28" width="162" height="84" rx="16" fill="none" stroke="url(#borde-sb-claro)" stroke-width="9"/>
@@ -33,45 +46,114 @@
    <span class="ln">SOLUTION <i>&amp;</i> <b>BESS</b></span>
   </a>
 
-  <nav class="menu" aria-label="Sitio">
-   <a href="/#proyectos">Proyectos</a>
-   <a href="/#metodo">Método</a>
-   <a href="/ingenieria#tecnologia">Tecnología</a>
-   <a href="/ingenieria#latinoamerica">Latinoamérica</a>
-   <a href="/ingenieria#preguntas">Preguntas</a>
+  <nav class="menu" aria-label="Navegación principal">
+   <a href="/#servicios">Servicios</a>
+   <a href="/ingenieria">Guía de ingeniería</a>
+   <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
   </nav>
 
-  <a class="boton chico barra-boton" href="/#contacto">Cuéntanos tu proyecto</a>
+  <a class="boton chico barra-boton" href="/#contacto" aria-label="Cuéntanos tu proyecto"><span class="bb-l">Cuéntanos tu proyecto</span><span class="bb-c">Tu proyecto</span></a>
 
   <details class="menu-movil">
    <summary><span class="rayas" aria-hidden="true"></span>Menú</summary>
-   <nav class="menu-movil-panel" aria-label="Sitio, menú de celular">
-    <a href="/">Inicio</a>
-    <a href="/#proyectos">Proyectos</a>
-    <a href="/#metodo">Método</a>
-    <a href="/ingenieria#latinoamerica">Latinoamérica</a>
-    <a href="/diagnostico-renovacion">Diagnóstico de renovación (Chile)</a>
+   <nav class="menu-movil-panel" aria-label="Navegación móvil">
+    <a href="/#servicios">Servicios</a>
+    <a href="/ingenieria">Guía de ingeniería</a>
+    <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
     <a class="boton" href="/#contacto">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a>
    </nav>
   </details>
  </div>
 </header>
+<!-- /comun:cabecera -->
 
-<main id="contenido" class="interior">
+<main id="contenido">
+
+<!-- ================= CABECERA INTERIOR ================= -->
+<section class="cab-int" aria-labelledby="t-pagina">
  <div class="reticula">
-  <div class="legal">
-   <p class="etiqueta">Error 404</p>
-   <h1 class="tit">No encontramos esta página</h1>
-   <p class="entrada">Puede que el enlace esté mal escrito o que la página ya no exista. Desde el inicio puedes ver qué proyectos de ingeniería hacemos y contarnos el tuyo.</p>
-   <div class="acciones acciones-404">
+  <div class="cab-int-texto">
+   <p class="ceja">Error 404</p>
+   <h1 id="t-pagina">No encontramos esta página</h1>
+   <p class="bajada">Puede que el enlace esté mal escrito o que la página ya no exista. Elige un servicio más abajo o vuelve al inicio.</p>
+   <div class="acciones">
     <a class="boton" href="/">Ir al inicio <span class="fl" aria-hidden="true">→</span></a>
-    <a class="enlace" href="/#contacto">Cuéntanos tu proyecto</a>
-    <a class="enlace" href="/diagnostico-renovacion">Diagnóstico de renovación (Chile)</a>
+    <a class="enlace" href="/#contacto">Cuéntanos tu&nbsp;proyecto&nbsp;<span aria-hidden="true">→</span></a>
    </div>
   </div>
+  <figure class="cab-int-fig">
+   <figcaption class="cab-int-cab"><span>Unifilar del sitio</span><span>Sin escala</span></figcaption>
+   <!-- Dibujo de compu: el sitio como un unifilar; la salida de este enlace tiene el seccionador abierto -->
+   <svg class="sld dib-ancho" viewBox="14 14 578 290" role="img" aria-label="Unifilar del sitio. De la barra principal salen cuatro alimentadores con servicio: ingeniería BESS, solar e híbridos, estudios de conexión y evaluación de equipos. La salida de esta dirección tiene el seccionador abierto y termina en una página que no existe: error 404.">
+    <g class="pot">
+     <path class="barra-mt" d="M30 52H564"/>
+     <path d="M76 52V196M176 52V196M276 52V196M376 52V196M500 52V92"/>
+     <rect class="cont" x="29" y="196" width="94" height="56" rx="3"/>
+     <rect class="cont" x="129" y="196" width="94" height="56" rx="3"/>
+     <rect class="cont" x="229" y="196" width="94" height="56" rx="3"/>
+     <rect class="cont" x="329" y="196" width="94" height="56" rx="3"/>
+     <use href="#s-sec" transform="translate(500 92) scale(1.3)"/>
+    </g>
+    <g class="senal">
+     <path d="M500 136.2V196"/>
+     <rect class="relleno" x="436" y="196" width="128" height="96" rx="3" stroke-dasharray="5 4"/>
+    </g>
+    <g class="rot">
+     <text class="grupo" x="30" y="34">SOLUTIONANDBESS.COM</text>
+     <text class="fuerte" x="76" y="219" text-anchor="middle">INGENIERÍA</text>
+     <text x="76" y="236" text-anchor="middle">BESS</text>
+     <text class="fuerte" x="176" y="219" text-anchor="middle">SOLAR E</text>
+     <text x="176" y="236" text-anchor="middle">HÍBRIDOS</text>
+     <text class="fuerte" x="276" y="219" text-anchor="middle">ESTUDIOS DE</text>
+     <text x="276" y="236" text-anchor="middle">CONEXIÓN</text>
+     <text class="fuerte" x="376" y="219" text-anchor="middle">EVALUACIÓN</text>
+     <text x="376" y="236" text-anchor="middle">DE EQUIPOS</text>
+     <text x="518" y="110">CIRCUITO</text>
+     <text x="518" y="126">ABIERTO</text>
+     <text class="cifra" x="500" y="262" text-anchor="middle">404</text>
+     <text x="500" y="281" text-anchor="middle">NO ENCONTRADA</text>
+    </g>
+   </svg>
+   <!-- Dibujo de celular: solo la salida abierta, de izquierda a derecha -->
+   <svg class="sld dib-angosto" viewBox="0 0 358 136" role="img" aria-label="Tu enlace llega a un seccionador abierto y termina en una página que no existe: error 404.">
+    <g class="pot">
+     <circle cx="14" cy="70" r="6"/>
+     <path d="M20 70H92"/>
+     <use href="#s-sec" transform="translate(92 70) rotate(-90) scale(1.2)"/>
+    </g>
+    <g class="senal">
+     <path d="M132.8 70H206"/>
+     <rect class="relleno" x="206" y="18" width="148" height="104" rx="3" stroke-dasharray="5 4"/>
+    </g>
+    <g class="rot">
+     <text class="grupo" x="4" y="44">TU ENLACE</text>
+     <text x="112" y="112" text-anchor="middle">CIRCUITO ABIERTO</text>
+     <text class="cifra" x="280" y="82" text-anchor="middle">404</text>
+     <text x="280" y="106" text-anchor="middle">NO ENCONTRADA</text>
+    </g>
+   </svg>
+  </figure>
  </div>
+</section>
+
+<!-- ================= POR DÓNDE SEGUIR ================= -->
+<section class="seccion" id="seguir" aria-labelledby="t-seguir">
+ <div class="reticula">
+  <h2 class="tit" id="t-seguir">¿Qué buscabas?</h2>
+  <ul class="tarjetas">
+   <li><a class="tarjeta" href="/ingenieria-bess"><span class="tarjeta-tit">Ingeniería BESS</span><span class="tarjeta-txt">Para qué sirve la batería, de qué tamaño y cómo se conecta.</span></a></li>
+   <li><a class="tarjeta" href="/ingenieria-solar-fotovoltaica"><span class="tarjeta-tit">Solar, híbridos y microrredes</span><span class="tarjeta-txt">Plantas solares, híbridos y microrredes.</span></a></li>
+   <li><a class="tarjeta" href="/estudios-de-conexion"><span class="tarjeta-tit">Estudios de conexión</span><span class="tarjeta-txt">Los estudios que pide el operador para conectar a la red.</span></a></li>
+   <li><a class="tarjeta" href="/evaluacion-tecnico-economica"><span class="tarjeta-tit">Evaluación y licitación de equipos</span><span class="tarjeta-txt">Decidir qué conviene y comparar ofertas con los mismos criterios.</span></a></li>
+   <li><a class="tarjeta" href="/ingenieria"><span class="tarjeta-tit">Guía de ingeniería</span><span class="tarjeta-txt">Usos, estimador de tamaño, entregables de ejemplo y referencias por país.</span></a></li>
+   <li><a class="tarjeta" href="/diagnostico-renovacion"><span class="tarjeta-tit">Diagnóstico en Chile</span><span class="tarjeta-txt">Para clientes libres que renuevan su contrato eléctrico.</span></a></li>
+  </ul>
+ </div>
+</section>
+
 </main>
 
+<!-- comun:pie -->
 <footer class="pie">
  <div class="reticula">
   <div class="pie-marca">
@@ -84,22 +166,31 @@
 <path d="M103 2 L67 78 L88 78 L73 138 L113 56 L91 56 Z" fill="#D39B22" stroke="#07121B" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>
 </svg></span>
    <p class="ln">SOLUTION <i>&amp;</i> <b>BESS</b></p>
-   <p>Solution &amp; BESS (Solution and BESS): ingeniería en energía y almacenamiento. Empresa en formación, con base en Chile.</p>
-  </div>
-  <nav class="pie-enlaces" aria-label="Enlaces del pie">
-   <a href="/">Inicio</a>
-   <a href="/#proyectos">Servicios</a>
-   <a href="/ingenieria">Ingeniería</a>
-   <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
-   <a href="/privacidad">Privacidad y cookies</a>
-  </nav>
-  <div class="pie-contacto">
+   <p>Ingeniería en energía y almacenamiento. Empresa en formación, con base en Chile.</p>
    <p><!--email_off--><a href="mailto:contacto@solutionandbess.com">contacto@solutionandbess.com</a><!--/email_off--></p>
-   <p><a href="https://www.instagram.com/solutionandbess/" target="_blank" rel="noopener">Instagram @solutionandbess</a></p>
   </div>
-  <p class="pie-nota">© 2026 Solution &amp; BESS.</p>
+  <nav class="pie-col pie-servicios" aria-labelledby="pie-servicios-t">
+   <p class="pie-tit" id="pie-servicios-t">Servicios</p>
+   <ul>
+    <li><a href="/ingenieria-bess">Ingeniería BESS</a></li>
+    <li><a href="/ingenieria-solar-fotovoltaica">Solar, híbridos y microrredes</a></li>
+    <li><a href="/estudios-de-conexion">Estudios de conexión</a></li>
+    <li><a href="/evaluacion-tecnico-economica">Evaluación y licitación de equipos</a></li>
+    <li><a href="/ingenieria">Guía de ingeniería</a></li>
+    <li><a href="/diagnostico-renovacion">Diagnóstico en Chile</a></li>
+   </ul>
+  </nav>
+  <nav class="pie-col pie-sitio" aria-labelledby="pie-sitio-t">
+   <p class="pie-tit" id="pie-sitio-t">Sitio</p>
+   <ul>
+    <li><a href="/privacidad">Privacidad y cookies</a></li>
+    <li><a href="https://www.instagram.com/solutionandbess/" target="_blank" rel="noopener">Instagram @solutionandbess<span class="oculto"> (se abre en otra pestaña)</span></a></li>
+   </ul>
+  </nav>
+  <p class="pie-nota">©&nbsp;2026 Solution &amp; BESS.</p>
  </div>
 </footer>
+<!-- /comun:pie -->
 
 </body>
 </html>

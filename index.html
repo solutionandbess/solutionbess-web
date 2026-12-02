@@ -59,7 +59,7 @@
         "Estudios de flujo de carga y cortocircuito",
         "Coordinación de protecciones",
         "Pliegos técnicos y comparación de ofertas de equipos",
-        "Pruebas de aceptación en fábrica y en sitio (FAT y SAT)"
+        "Revisión de protocolos de pruebas en fábrica y en sitio (FAT y SAT)"
       ],
       "sameAs": [
         "https://www.instagram.com/solutionandbess/"
@@ -98,6 +98,21 @@
       ]
     },
     {
+      "@type": "WebPage",
+      "@id": "https://solutionandbess.com/#pagina",
+      "url": "https://solutionandbess.com/",
+      "name": "Solution & BESS: ingeniería de baterías y solar desde Chile",
+      "description": "Firma de ingeniería con base en Chile: almacenamiento con baterías (BESS), plantas solares, sistemas híbridos y estudios de conexión para Latinoamérica.",
+      "inLanguage": "es",
+      "dateModified": "2026-12-02",
+      "isPartOf": {
+        "@id": "https://solutionandbess.com/#sitio"
+      },
+      "about": {
+        "@id": "https://solutionandbess.com/#organizacion"
+      }
+    },
+    {
       "@type": "Service",
       "name": "Ingeniería para proyectos de baterías, solar e híbridos",
       "serviceType": "Ingeniería en energía y almacenamiento",
@@ -114,6 +129,7 @@
 </head>
 <body class="inicio-breve">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
+<!-- comun:cabecera -->
 <header class="barra" id="barra">
  <div class="barra-fila">
   <a class="marca" href="#inicio" aria-label="Solution &amp; BESS, inicio">
@@ -137,26 +153,29 @@
   </a>
 
   <nav class="menu" aria-label="Navegación principal">
-   <a href="#proyectos">Proyectos</a>
-   <a href="/ingenieria">Ingeniería</a>
+   <a href="#servicios">Servicios</a>
+   <a href="/ingenieria">Guía de ingeniería</a>
    <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
   </nav>
 
-  <a class="boton chico barra-boton" href="#f-nombre" aria-label="Cuéntanos tu proyecto"><span class="bb-l">Cuéntanos tu proyecto</span><span class="bb-c">Tu proyecto</span></a>
+  <a class="boton chico barra-boton" href="#contacto" aria-label="Cuéntanos tu proyecto"><span class="bb-l">Cuéntanos tu proyecto</span><span class="bb-c">Tu proyecto</span></a>
 
   <details class="menu-movil">
    <summary><span class="rayas" aria-hidden="true"></span>Menú</summary>
    <nav class="menu-movil-panel" aria-label="Navegación móvil">
-    <a href="#proyectos">Proyectos</a>
-    <a href="/ingenieria">Ingeniería</a>
+    <a href="#servicios">Servicios</a>
+    <a href="/ingenieria">Guía de ingeniería</a>
     <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
-    <a class="boton" href="#f-nombre">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a>
+    <a class="boton" href="#contacto">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a>
    </nav>
   </details>
  </div>
 </header>
+<!-- /comun:cabecera -->
 
 <main id="contenido">
+
+<!-- ================= 1. CABECERA CON FOTO Y VIDEO (igual a la publicada, sin el rótulo bajo el botón) ================= -->
 <section class="portada portada-breve" id="inicio" aria-labelledby="titular">
  <div class="portada-medio">
   <picture>
@@ -174,99 +193,131 @@
  <div class="reticula portada-cuerpo">
   <div class="portada-texto">
    <p class="ceja">Ingeniería desde Chile para Latinoamérica</p>
-   <h1 class="titular" id="titular">Ingeniería para proyectos de <em>baterías y energía solar</em></h1>
+   <h1 class="titular" id="titular">Ingeniería para proyectos&nbsp;de <em>baterías y energía solar</em></h1>
    <p class="bajada">Ayudamos a empresas y desarrolladores a decidir qué conviene instalar y a preparar la ingeniería del proyecto.</p>
    <div class="acciones">
-    <a class="boton claro" href="#f-nombre">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a>
+    <a class="boton claro" href="#contacto">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a>
    </div>
   </div>
  </div>
  <div class="reticula portada-pie">
   <div class="portada-rotulos">
-   <p class="rotulo">Imagen de referencia</p>
    <button class="pausa" type="button" hidden data-pausado="false"><span class="pausa-icono" aria-hidden="true"></span><span class="pausa-texto">Pausar video</span></button>
   </div>
  </div>
 </section>
 
-<section class="seccion seccion-breve" id="proyectos" aria-labelledby="t-proyectos">
+<!-- ================= 2. SERVICIOS: 4 tarjetas-enlace ================= -->
+<section class="seccion seccion-breve servicios-portada" id="servicios" aria-labelledby="t-servicios">
  <div class="reticula">
-  <h2 class="tit" id="t-proyectos">¿Qué necesitas resolver?</h2>
-  <div><p class="entrada">En Solution &amp; BESS, una firma de ingeniería con base en Chile, hacemos la ingeniería de proyectos de almacenamiento con baterías (BESS), plantas solares fotovoltaicas, sistemas híbridos y microrredes, y los estudios eléctricos y de conexión, para empresas y desarrolladores de Latinoamérica.</p></div>
-  <ul class="necesidades">
-   <li><h3>Gestionar la demanda y el respaldo</h3><p>Evalúa si una batería puede reducir los picos de demanda o mejorar la continuidad de tu operación.</p></li>
-   <li><h3>Incorporar baterías a una planta solar</h3><p>Compara alternativas para aprovechar mejor tu generación, en una planta existente o en desarrollo.</p></li>
-   <li><h3>Preparar una licitación o una conexión</h3><p>Define qué estudios y especificaciones requiere tu proyecto antes de comparar ofertas.</p></li>
+  <h2 class="tit" id="t-servicios">¿Qué necesitas resolver?</h2>
+  <!-- id="proyectos": ancla vieja del menú y del pie, para que los enlaces guardados a /#proyectos sigan llegando aquí -->
+  <ul class="tarjetas de-4" id="proyectos">
+   <li><a class="tarjeta" href="/ingenieria-bess">
+    <span class="tarjeta-num" aria-hidden="true">01</span>
+    <h3 class="tarjeta-tit">Gestionar la demanda y el respaldo</h3>
+    <span class="tarjeta-txt">Ingeniería BESS</span>
+   </a></li>
+   <li><a class="tarjeta" href="/ingenieria-solar-fotovoltaica">
+    <span class="tarjeta-num" aria-hidden="true">02</span>
+    <h3 class="tarjeta-tit">Diseñar una planta&nbsp;solar o sumarle&nbsp;baterías</h3>
+    <span class="tarjeta-txt">Solar, híbridos y microrredes</span>
+   </a></li>
+   <li><a class="tarjeta" href="/estudios-de-conexion">
+    <span class="tarjeta-num" aria-hidden="true">03</span>
+    <h3 class="tarjeta-tit">Conectar a la red</h3>
+    <span class="tarjeta-txt">Estudios de conexión</span>
+   </a></li>
+   <li><a class="tarjeta" href="/evaluacion-tecnico-economica">
+    <span class="tarjeta-num" aria-hidden="true">04</span>
+    <h3 class="tarjeta-tit">Decidir y comprar equipos</h3>
+    <span class="tarjeta-txt">Evaluación y licitación de equipos</span>
+   </a></li>
   </ul>
-  <nav class="guia-enlaces servicios" aria-label="Servicios de ingeniería">
-   <a class="enlace" href="/ingenieria-bess">Ingeniería BESS</a>
-   <a class="enlace" href="/ingenieria-solar-fotovoltaica">Ingeniería solar fotovoltaica</a>
-   <a class="enlace" href="/sistemas-hibridos-microrredes">Sistemas híbridos y microrredes</a>
-   <a class="enlace" href="/estudios-de-conexion">Estudios de conexión a la red</a>
-   <a class="enlace" href="/especificacion-tecnica-licitaciones">Especificación técnica y licitaciones</a>
-   <a class="enlace" href="/evaluacion-tecnico-economica">Evaluación técnico-económica</a>
-  </nav>
-  <p><a class="enlace" href="/ingenieria">Ver la guía de ingeniería <span aria-hidden="true">→</span></a></p>
+  <p class="ver-guia"><a class="enlace" href="/ingenieria">Ver la guía de&nbsp;ingeniería&nbsp;<span aria-hidden="true">→</span></a></p>
  </div>
 </section>
 
-<section class="seccion seccion-breve fondo-suave" id="metodo" aria-labelledby="t-metodo">
- <div class="reticula metodo-breve">
-  <div>
-   <h2 class="tit" id="t-metodo">Qué recibirás en cada etapa</h2>
-   <p class="entrada">Revisamos los datos que ya tienes y definimos una propuesta con alcance, entregables y costos.</p>
-   <p>Una matriz como esta permite comparar ofertas con los mismos criterios antes de elegir un equipo.</p>
-   <p><a class="enlace" href="/ingenieria#entregables">Ver más ejemplos de entregables <span aria-hidden="true">→</span></a></p>
+<!-- ================= 3. ASÍ SE VE LO QUE ENTREGAMOS: lámina SB-EJ-03 abierta ================= -->
+<section class="seccion seccion-breve fondo-suave dos-col entregable-portada" id="entregables" aria-labelledby="t-entregables">
+ <div class="reticula">
+  <div class="col-texto">
+   <h2 class="tit" id="t-entregables">Así se ve lo que entregamos</h2>
+   <p class="entrada">Cada etapa cierra con entregables por escrito, como esta matriz.</p>
+   <div class="acciones">
+    <a class="enlace" href="/ingenieria#entregables">Ver los 4&nbsp;ejemplos&nbsp;<span aria-hidden="true">→</span></a>
+    <a class="enlace" href="/ingenieria#estimador">Estima el tamaño de tu&nbsp;batería&nbsp;<span aria-hidden="true">→</span></a>
+   </div>
   </div>
-  <details class="lamina matriz-breve" id="entregables">
-   <summary>Ver ejemplo de comparación de equipos</summary>
+  <div class="col-visual">
+   <div class="lamina lamina-grande">
     <p class="lamina-cab"><span>SB-EJ-03</span><span>Rev. A</span></p>
     <h3>Matriz de comparación de ofertas</h3>
     <div class="lamina-tabla">
      <table>
+      <caption class="oculto">Matriz de comparación de ofertas</caption>
       <thead><tr><th scope="col">Oferta</th><th scope="col"><abbr title="Oferta A">A</abbr></th><th scope="col"><abbr title="Oferta B">B</abbr></th><th scope="col"><abbr title="Oferta C">C</abbr></th></tr></thead>
       <tbody>
        <tr><th scope="row">Energía instalada (MWh)</th><td>11,5</td><td>11,2</td><td>12,0</td></tr>
        <tr><th scope="row">Garantía de capacidad al año 10</th><td>83 %</td><td>83 %</td><td>78 %</td></tr>
-       <tr><th scope="row">Energía útil al año 10 (MWh)</th><td>8,0</td><td>7,8</td><td>7,8</td></tr>
+       <tr class="destacada"><th scope="row">Energía útil al año 10 (MWh)</th><td>8,0</td><td>7,8</td><td>7,8</td></tr>
        <tr><th scope="row">Eficiencia de ida y vuelta (CA)</th><td>86 %</td><td>88 %</td><td>85 %</td></tr>
+       <tr><th scope="row">Ampliación incluida</th><td>Sí</td><td>No</td><td>No</td></tr>
+       <tr><th scope="row">Disponibilidad garantizada</th><td>Sí</td><td>Sí</td><td>No</td></tr>
+       <tr><th scope="row">Criterios de aceptación FAT/SAT</th><td>Sí</td><td>Parcial</td><td>No</td></tr>
        <tr><th scope="row">Plazo de entrega (semanas)</th><td>24</td><td>30</td><td>20</td></tr>
        <tr><th scope="row">Servicio técnico en el país</th><td>Sí</td><td>Sí</td><td>No</td></tr>
       </tbody>
      </table>
     </div>
     <p class="lamina-pie">Ejemplo ilustrativo · Ofertas y datos ficticios</p>
-  </details>
+   </div>
+  </div>
  </div>
 </section>
 
-<section class="seccion seccion-breve chile-breve" id="chile" aria-labelledby="t-chile">
+<!-- ================= 4. FRANJA CHILE COMPACTA ================= -->
+<section class="seccion seccion-breve chile-franja" id="chile" aria-labelledby="t-chile">
  <div class="reticula">
-  <h2 class="tit" id="t-chile">¿Tu empresa renueva su contrato eléctrico en Chile?</h2>
-  <p class="entrada">Revisamos el contrato y las facturas de clientes libres para ayudarte a decidir qué negociar y si conviene estudiar baterías o solar.</p>
-  <p><a class="boton" href="/diagnostico-renovacion">Ver diagnóstico de renovación <span class="fl" aria-hidden="true">→</span></a></p>
+  <div class="chile-texto">
+   <p class="ceja">Chile · clientes libres</p>
+   <h2 class="tit" id="t-chile">¿Renuevas tu contrato eléctrico en Chile?</h2>
+   <p class="chile-frase">Revisamos tu contrato y tus facturas para ayudarte a decidir qué negociar.</p>
+  </div>
+  <div class="chile-dato">
+   <p class="chile-cifra"><strong>2.507<span>&nbsp;MW</span></strong> <span class="chile-cifra-txt">en baterías se conectaron en Chile en 2026, más que en todos los años anteriores juntos.</span></p>
+   <p class="chile-fuente">Fuente: Coordinador Eléctrico Nacional, <a href="https://infotecnica.coordinador.cl/instalaciones/compensadores-activos" target="_blank" rel="noopener">Infotécnica<span class="oculto"> (se abre en otra pestaña)</span></a>, al&nbsp;23/11/2026</p>
+  </div>
+  <p class="chile-accion"><a class="boton" href="/diagnostico-renovacion">Ver diagnóstico de renovación <span class="fl" aria-hidden="true">→</span></a></p>
  </div>
 </section>
 
+<!-- ================= 5. CONTACTO: 2 columnas (js/proyecto.js: no cambiar id, name, option ni data-origen) ================= -->
 <section class="seccion seccion-breve fondo-azul contacto contacto-breve" id="contacto" aria-labelledby="t-contacto">
  <div class="reticula">
   <h2 class="tit" id="t-contacto">Hablemos de tu proyecto</h2>
-  <p class="entrada">Cuéntanos dónde es y qué necesitas resolver. Puedes empezar con los datos que ya tienes.</p>
+  <div class="despues">
+   <h3>Qué pasa después</h3>
+   <ol>
+    <li>Leemos tu consulta y te escribimos.</li>
+    <li>Conversamos y te decimos qué datos faltan.</li>
+    <li>Recibes una propuesta con alcance, plazos y precio.</li>
+   </ol>
+   <p class="alt">¿Prefieres el correo? <!--email_off--><a href="mailto:contacto@solutionandbess.com?subject=Proyecto%20de%20ingenier%C3%ADa">contacto@solutionandbess.com</a><!--/email_off--></p>
+  </div>
   <div class="formulario-caja">
    <form class="formulario" id="form-proyecto" method="post" novalidate data-origen="web-latam">
     <div class="campos">
      <div class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="120" required></div>
      <div class="campo"><label for="f-empresa">Empresa u organización</label><input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="160" required></div>
-     <div class="campo"><label for="f-cargo">Cargo <span class="opc">(opcional)</span></label><input id="f-cargo" name="cargo" type="text" autocomplete="organization-title" maxlength="120"></div>
      <div class="campo"><label for="f-correo">Correo</label><input id="f-correo" name="correo" type="email" autocomplete="email" maxlength="200" required></div>
-     <div class="campo"><label for="f-telefono">Teléfono o WhatsApp <span class="opc">(opcional)</span></label><input id="f-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="40" aria-describedby="pista-telefono"><p class="pista" id="pista-telefono">Con código de país.</p></div>
      <div class="campo"><label for="f-pais">País del proyecto</label>
       <select id="f-pais" name="pais" autocomplete="country-name" required>
        <option value="" selected disabled>Elige un país</option>
        <option>Argentina</option><option>Bolivia</option><option>Brasil</option><option>Chile</option><option>Colombia</option><option>Costa Rica</option><option>Ecuador</option><option>El Salvador</option><option>Guatemala</option><option>Honduras</option><option>México</option><option>Nicaragua</option><option>Panamá</option><option>Paraguay</option><option>Perú</option><option>Puerto Rico</option><option>República Dominicana</option><option>Uruguay</option><option>Venezuela</option><option>Otro país</option>
       </select>
      </div>
-     <div class="campo"><label for="f-tipo">Tipo de proyecto</label>
+     <div class="campo ancho2"><label for="f-tipo">Tipo de proyecto</label>
       <select id="f-tipo" name="tipo" required>
        <option value="" selected disabled>Elige una opción</option>
        <option>Almacenamiento con baterías (BESS)</option>
@@ -280,28 +331,35 @@
        <option>Otro</option>
       </select>
      </div>
-     <div class="campo"><label for="f-etapa">Etapa <span class="opc">(opcional)</span></label>
-      <select id="f-etapa" name="etapa">
-       <option value="" selected>Sin indicar</option>
-       <option>Idea o evaluación inicial</option>
-       <option>Prefactibilidad</option>
-       <option>Ingeniería</option>
-       <option>Licitación o compra de equipos</option>
-       <option>Construcción o puesta en marcha</option>
-       <option>En operación</option>
-      </select>
-     </div>
-     <div class="campo"><label for="f-escala">Potencia aproximada <span class="opc">(opcional)</span></label>
-      <select id="f-escala" name="escala">
-       <option value="" selected>Sin indicar</option>
-       <option value="Menos de 1 MW">Menos de 1 MW (1000 kW)</option>
-       <option>De 1 a 10 MW</option>
-       <option>De 10 a 100 MW</option>
-       <option>Más de 100 MW</option>
-       <option>Aún no lo sé</option>
-      </select>
-     </div>
      <div class="campo ancho2"><label for="f-mensaje">Cuéntanos más <span class="opc">(opcional)</span></label><textarea id="f-mensaje" name="mensaje" rows="4" maxlength="1800"></textarea></div>
+     <details class="mas-datos ancho2">
+      <summary><span>Agregar más datos <span class="opc">(opcional)</span></span></summary>
+      <div class="campos">
+       <div class="campo"><label for="f-cargo">Cargo <span class="opc">(opcional)</span></label><input id="f-cargo" name="cargo" type="text" autocomplete="organization-title" maxlength="120"></div>
+       <div class="campo"><label for="f-telefono">Teléfono o WhatsApp <span class="opc">(opcional)</span></label><input id="f-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="40" aria-describedby="pista-telefono"><p class="pista" id="pista-telefono">Con código de país.</p></div>
+       <div class="campo"><label for="f-etapa">Etapa <span class="opc">(opcional)</span></label>
+        <select id="f-etapa" name="etapa">
+         <option value="" selected>Sin indicar</option>
+         <option>Idea o evaluación inicial</option>
+         <option>Prefactibilidad</option>
+         <option>Ingeniería</option>
+         <option>Licitación o compra de equipos</option>
+         <option>Construcción o puesta en marcha</option>
+         <option>En operación</option>
+        </select>
+       </div>
+       <div class="campo"><label for="f-escala">Potencia aproximada <span class="opc">(opcional)</span></label>
+        <select id="f-escala" name="escala">
+         <option value="" selected>Sin indicar</option>
+         <option value="Menos de 1 MW">Menos de 1 MW (1000 kW)</option>
+         <option>De 1 a 10 MW</option>
+         <option>De 10 a 100 MW</option>
+         <option>Más de 100 MW</option>
+         <option>Aún no lo sé</option>
+        </select>
+       </div>
+      </div>
+     </details>
      <div class="trampa" aria-hidden="true"><label for="zx_control">Deja este campo vacío</label><input id="zx_control" name="zx_control" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-form-type="other"></div>
     </div>
     <div class="campo acepto"><label><input type="checkbox" name="acepta_privacidad" required><span>Acepto que usen estos datos para responder mi consulta, según la <a href="/privacidad">página de privacidad y cookies</a>.</span></label></div>
@@ -315,11 +373,12 @@
     <p>Para avanzar más rápido, ten a mano tus consumos, facturas o recibos de los últimos 12 meses, la ubicación y el punto de conexión, y el objetivo del proyecto.</p>
    </div>
   </div>
-  <p>También puedes escribirnos a <!--email_off--><a href="mailto:contacto@solutionandbess.com">contacto@solutionandbess.com</a><!--/email_off-->.</p>
  </div>
 </section>
+
 </main>
 
+<!-- comun:pie -->
 <footer class="pie">
  <div class="reticula">
   <div class="pie-marca">
@@ -332,22 +391,31 @@
 <path d="M103 2 L67 78 L88 78 L73 138 L113 56 L91 56 Z" fill="#D39B22" stroke="#07121B" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>
 </svg></span>
    <p class="ln">SOLUTION <i>&amp;</i> <b>BESS</b></p>
-   <p>Solution &amp; BESS (Solution and BESS): ingeniería en energía y almacenamiento. Empresa en formación, con base en Chile.</p>
-  </div>
-  <nav class="pie-enlaces" aria-label="Enlaces del pie">
-   <a href="/">Inicio</a>
-   <a href="/#proyectos">Servicios</a>
-   <a href="/ingenieria">Ingeniería</a>
-   <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
-   <a href="/privacidad">Privacidad y cookies</a>
-  </nav>
-  <div class="pie-contacto">
+   <p>Ingeniería en energía y almacenamiento. Empresa en formación, con base en Chile.</p>
    <p><!--email_off--><a href="mailto:contacto@solutionandbess.com">contacto@solutionandbess.com</a><!--/email_off--></p>
-   <p><a href="https://www.instagram.com/solutionandbess/" target="_blank" rel="noopener">Instagram @solutionandbess</a></p>
   </div>
-  <p class="pie-nota">Imágenes de referencia con licencia de uso comercial. Ilustraciones propias. © 2026 Solution &amp; BESS.</p>
+  <nav class="pie-col pie-servicios" aria-labelledby="pie-servicios-t">
+   <p class="pie-tit" id="pie-servicios-t">Servicios</p>
+   <ul>
+    <li><a href="/ingenieria-bess">Ingeniería BESS</a></li>
+    <li><a href="/ingenieria-solar-fotovoltaica">Solar, híbridos y microrredes</a></li>
+    <li><a href="/estudios-de-conexion">Estudios de conexión</a></li>
+    <li><a href="/evaluacion-tecnico-economica">Evaluación y licitación de equipos</a></li>
+    <li><a href="/ingenieria">Guía de ingeniería</a></li>
+    <li><a href="/diagnostico-renovacion">Diagnóstico en Chile</a></li>
+   </ul>
+  </nav>
+  <nav class="pie-col pie-sitio" aria-labelledby="pie-sitio-t">
+   <p class="pie-tit" id="pie-sitio-t">Sitio</p>
+   <ul>
+    <li><a href="/privacidad">Privacidad y cookies</a></li>
+    <li><a href="https://www.instagram.com/solutionandbess/" target="_blank" rel="noopener">Instagram @solutionandbess<span class="oculto"> (se abre en otra pestaña)</span></a></li>
+   </ul>
+  </nav>
+  <p class="pie-nota">Foto y video de la portada con licencia de uso comercial. ©&nbsp;2026 Solution &amp; BESS.</p>
  </div>
 </footer>
+<!-- /comun:pie -->
 
 </body>
 </html>

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evaluación técnico-económica de BESS y solar | Solution &amp; BESS</title>
-<meta name="description" content="Evaluamos si conviene un sistema de baterías (BESS), una planta solar o ambos: alternativas comparadas, supuestos, costos, degradación y sensibilidad.">
+<title>Evaluación técnico-económica y licitación | Solution &amp; BESS</title>
+<meta name="description" content="Evaluación técnico-económica de baterías (BESS) y solar, y licitación de equipos: alternativas, sensibilidad, pliego técnico y comparación de ofertas.">
 <link rel="canonical" href="https://solutionandbess.com/evaluacion-tecnico-economica">
 <meta name="theme-color" content="#0A2C4A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Solution &amp; BESS">
 <meta property="og:locale" content="es_LA">
 <meta property="og:url" content="https://solutionandbess.com/evaluacion-tecnico-economica">
-<meta property="og:title" content="Evaluación técnico-económica de proyectos con baterías y solar">
-<meta property="og:description" content="Qué solución conviene estudiar y cuál no, con los supuestos a la vista.">
+<meta property="og:title" content="Evaluación técnico-económica y licitación de equipos">
+<meta property="og:description" content="Qué conviene (batería, solar, ambas o ninguna) y cómo especificar, comparar y comprar los equipos.">
 <meta property="og:image" content="https://solutionandbess.com/assets/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,10 +35,10 @@
       "@type": "WebPage",
       "@id": "https://solutionandbess.com/evaluacion-tecnico-economica#pagina",
       "url": "https://solutionandbess.com/evaluacion-tecnico-economica",
-      "name": "Evaluación técnico-económica de proyectos con baterías y solar",
-      "description": "Evaluamos si conviene un sistema de baterías (BESS), una planta solar o ambos: alternativas comparadas, supuestos, costos, degradación y sensibilidad.",
+      "name": "Evaluación técnico-económica y licitación de equipos",
+      "description": "Evaluación técnico-económica de baterías (BESS) y solar, y licitación de equipos: alternativas, sensibilidad, pliego técnico y comparación de ofertas.",
       "inLanguage": "es",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-02",
       "isPartOf": {
         "@id": "https://solutionandbess.com/#sitio"
       },
@@ -52,9 +52,9 @@
     {
       "@type": "Service",
       "@id": "https://solutionandbess.com/evaluacion-tecnico-economica#servicio",
-      "name": "Evaluación técnico-económica de proyectos con baterías y solar",
-      "serviceType": "Prefactibilidad y evaluación técnico-económica de proyectos de energía",
-      "description": "Alternativas comparadas, supuestos, costos de inversión y operación, degradación, escenarios y sensibilidad para decidir si conviene un sistema de baterías, una planta solar o ambos.",
+      "name": "Evaluación técnico-económica y licitación de equipos",
+      "serviceType": "Evaluación técnico-económica, especificación técnica y apoyo en la licitación de equipos de energía",
+      "description": "Evaluación técnico-económica de baterías, solar, ambas o ninguna, con costos, degradación y sensibilidad; pliego técnico y bases para licitar; respuesta a las consultas de los fabricantes; comparación de ofertas; revisión de garantías y de los protocolos y resultados de las pruebas de fábrica y de sitio, y revisión técnica de un proyecto o de una oferta.",
       "url": "https://solutionandbess.com/evaluacion-tecnico-economica",
       "provider": {
         "@type": "Organization",
@@ -83,7 +83,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Evaluación técnico-económica",
+          "name": "Evaluación y licitación de equipos",
           "item": "https://solutionandbess.com/evaluacion-tecnico-economica"
         }
       ]
@@ -94,18 +94,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "¿Qué es una evaluación técnico-económica?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Un estudio que compara alternativas técnicas por su costo y por su beneficio esperado, con los supuestos explícitos. Responde si conviene seguir con un proyecto, con qué tamaño y qué datos faltan para decidir."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "¿Cómo se calcula el beneficio de una batería?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Se simula la operación de la batería hora a hora, o cada 15 minutos, con tu perfil de consumo o de generación, y se compara lo que pagas o recibes con y sin batería: el cargo por potencia, el costo de la energía (incluida la que se compra para cargarla y sus pérdidas), la energía solar que se aprovecha o los servicios que se remuneran, con la degradación año a año. A esa diferencia se le restan la inversión, la operación y las reposiciones, en valor presente."
+            "text": "Se simula la operación cada 15 minutos o por hora con tu perfil de consumo o generación, comparando lo que pagas o recibes con y sin batería: cargo por potencia, costo de la energía de carga con sus pérdidas, energía solar aprovechada o servicios remunerados, con la degradación año a año. Se restan inversión, operación y reposiciones, en valor presente."
           }
         },
         {
@@ -113,15 +105,7 @@
           "name": "¿Qué es el LCOS?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "El costo nivelado del almacenamiento (LCOS, por su sigla en inglés): el valor presente de los costos de un sistema de almacenamiento durante su vida útil (inversión, operación, reposiciones y, según la metodología, la energía para cargarlo), dividido por el valor presente de la energía que entrega. Sirve para comparar alternativas, pero no reemplaza el análisis de los ingresos o ahorros de cada caso."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿La evaluación puede concluir que no conviene invertir?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. Si ninguna alternativa se justifica con tus datos, el informe lo dice y explica qué tendría que cambiar para que convenga."
+            "text": "Es el costo nivelado del almacenamiento: el valor presente de los costos de un sistema durante su vida útil (inversión, operación, reposiciones y, según el método, la energía para cargarlo), dividido por el valor presente de la energía que entrega. Sirve para comparar alternativas, pero no reemplaza el análisis de los ingresos o ahorros de cada caso."
           }
         },
         {
@@ -129,7 +113,23 @@
           "name": "¿La evaluación incluye cotizaciones de equipos?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usa costos de referencia con su fuente y su fecha. Si quieres precios firmes, el paso siguiente es especificar los equipos y pedir ofertas a fabricantes, algo que también hacemos."
+            "text": "No. Usa costos de referencia publicados, citados con su fuente y su fecha, o las ofertas que ya tengas. Los precios firmes llegan en la licitación, cuando los fabricantes responden al pliego técnico."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué son las pruebas FAT y SAT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La FAT (prueba de aceptación en fábrica) verifica el equipo antes del despacho. La SAT (prueba de aceptación en sitio) verifica en terreno, con el equipo ya instalado, que el sistema cumple lo especificado; según la norma o el contrato, se hace antes o durante la puesta en marcha."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué equipos cubren?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Según el proyecto: módulos e inversores solares, baterías y su sistema de gestión (BMS), conversores (PCS), transformadores, interruptores y protecciones, y el sistema de gestión de energía (EMS)."
           }
         }
       ]
@@ -140,6 +140,7 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
+<!-- comun:cabecera -->
 <header class="barra solida estatica" id="barra">
  <div class="barra-fila">
   <a class="marca" href="/" aria-label="Solution &amp; BESS, inicio">
@@ -163,170 +164,190 @@
   </a>
 
   <nav class="menu" aria-label="Navegación principal">
-   <a href="/#proyectos">Proyectos</a>
-   <a href="/ingenieria">Ingeniería</a>
+   <a href="/#servicios">Servicios</a>
+   <a href="/ingenieria">Guía de ingeniería</a>
    <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
   </nav>
 
-  <a class="boton chico barra-boton" href="/#f-nombre" aria-label="Cuéntanos tu proyecto"><span class="bb-l">Cuéntanos tu proyecto</span><span class="bb-c">Tu proyecto</span></a>
+  <a class="boton chico barra-boton" href="/#contacto" aria-label="Cuéntanos tu proyecto"><span class="bb-l">Cuéntanos tu proyecto</span><span class="bb-c">Tu proyecto</span></a>
 
   <details class="menu-movil">
    <summary><span class="rayas" aria-hidden="true"></span>Menú</summary>
    <nav class="menu-movil-panel" aria-label="Navegación móvil">
-    <a href="/#proyectos">Proyectos</a>
-    <a href="/ingenieria">Ingeniería</a>
+    <a href="/#servicios">Servicios</a>
+    <a href="/ingenieria">Guía de ingeniería</a>
     <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
-    <a class="boton" href="/#f-nombre">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a>
+    <a class="boton" href="/#contacto">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a>
    </nav>
   </details>
  </div>
 </header>
+<!-- /comun:cabecera -->
 
 <main id="contenido">
-<section class="seccion seccion-breve fondo-suave" aria-labelledby="t-servicio">
+
+<!-- ================= CABECERA INTERIOR (lámina chica SB-EJ-04) ================= -->
+<section class="cab-int con-lamina" aria-labelledby="t-pagina">
  <div class="reticula">
-  <div>
-   <h1 class="tit" id="t-servicio">Evaluación técnico-económica de proyectos con baterías y solar</h1>
-   <p class="entrada">En Solution &amp; BESS evaluamos qué solución conviene estudiar y cuál no: un sistema de baterías (BESS), una planta solar, ambos o ninguno. Comparamos alternativas con los mismos supuestos, a la vista, y mostramos qué datos pesan más en el resultado. Es la etapa de prefactibilidad, antes de invertir en ingeniería de detalle. Trabajamos desde Chile para proyectos en Latinoamérica.</p>
+  <div class="cab-int-texto">
+   <p class="ceja">Servicio · Desde Chile para Latinoamérica</p>
+   <h1 id="t-pagina">Evaluación técnico-económica y licitación de equipos</h1>
+   <p class="bajada">Te ayudamos a decidir qué conviene (batería, solar, ambas o ninguna) y a especificar, comparar y comprar los equipos.</p>
+   <div class="acciones">
+    <a class="boton" href="/#contacto">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a>
+    <a class="enlace" href="#licitacion">Ver la matriz de&nbsp;comparación&nbsp;<span aria-hidden="true">→</span></a>
+   </div>
   </div>
-  <nav class="guia-enlaces" aria-label="En esta página">
-   <a class="enlace" href="#responde">Qué responde</a>
-   <a class="enlace" href="#datos">Con qué datos</a>
-   <a class="enlace" href="#informe">Qué entregamos</a>
-   <a class="enlace" href="#preguntas">Preguntas frecuentes</a>
-  </nav>
+  <figure class="cab-int-fig" aria-labelledby="t-indice">
+   <figcaption class="cab-int-cab"><span>SB-EJ-04</span><span>Rev. A</span></figcaption>
+   <div class="cab-int-cuerpo">
+    <p class="cab-int-tit" id="t-indice">Índice de un informe de prefactibilidad</p>
+    <ol class="lamina-indice">
+     <li><span>Antecedentes y datos recibidos</span><span aria-hidden="true">3</span></li>
+     <li><span>Perfil de consumo o generación</span><span aria-hidden="true">5</span></li>
+     <li><span>Alternativas <small>Batería · solar · ambas · ninguna</small></span><span aria-hidden="true">8</span></li>
+     <li><span>Dimensionamiento</span><span aria-hidden="true">11</span></li>
+     <li><span>Conexión</span><span aria-hidden="true">15</span></li>
+     <li><span>Evaluación económica</span><span aria-hidden="true">18</span></li>
+     <li><span>Sensibilidad</span><span aria-hidden="true">23</span></li>
+     <li><span>Riesgos y supuestos</span><span aria-hidden="true">26</span></li>
+     <li><span>Recomendación y próximos pasos</span><span aria-hidden="true">28</span></li>
+    </ol>
+    <p class="lamina-pie">Ejemplo ilustrativo · No corresponde a un cliente</p>
+   </div>
+  </figure>
  </div>
 </section>
 
-<section class="seccion" id="responde" aria-labelledby="t-responde">
+<!-- ================= 01 DE LA DECISIÓN A LA COMPRA ================= -->
+<section class="seccion" id="alcance" aria-labelledby="t-alcance">
  <div class="reticula cabecera">
   <p class="num" aria-hidden="true">01</p>
-  <p class="etiqueta">Qué responde</p>
-  <h2 class="tit" id="t-responde">Qué responde una evaluación técnico-económica</h2>
-  <p class="entrada">Si en tu caso no conviene sumar baterías o solar, la evaluación lo dice.</p>
+  <h2 class="tit" id="t-alcance">De la decisión a la compra</h2>
+  <p class="entrada">Puedes contratar una etapa o todo el proceso.</p>
  </div>
  <div class="reticula">
-  <ul class="encargos">
-   <li>
-    <h3>¿Conviene una batería, una planta solar o ambas?</h3>
-    <p>Alternativas comparadas con los mismos supuestos, incluida la de dejar todo como está.</p>
-   </li>
-   <li>
-    <h3>¿De qué tamaño?</h3>
-    <p>Potencia y energía de cada alternativa, a partir de tu perfil de consumo o de generación.</p>
-   </li>
-   <li>
-    <h3>¿De dónde sale el beneficio?</h3>
-    <p>Qué fuentes de valor aplican en tu caso y cuáles no: recorte de punta, desplazamiento de energía, respaldo o servicios de red, según tu tarifa, tu contrato o la regulación del país.</p>
-   </li>
-   <li>
-    <h3>¿Qué datos pesan más?</h3>
-    <p>Cómo cambia el resultado con los supuestos que más influyen: precios, perfil de carga, degradación y costos.</p>
-   </li>
+  <ul class="hacemos con-etapa">
+   <li><p class="etapa">Decidir</p><h3>Evaluación técnico-económica</h3><p>Qué alternativa conviene, de qué tamaño y qué datos pesan más.</p></li>
+   <li><p class="etapa">Especificar</p><h3>Pliego técnico y bases</h3><p>Desempeño, seguridad, garantías, pruebas y criterios para evaluar las ofertas.</p></li>
+   <li><p class="etapa">Especificar</p><h3>Consultas técnicas</h3><p>Enviamos el pliego y respondemos las consultas de los fabricantes que participan en tu compra.</p></li>
+   <li><p class="etapa">Comparar</p><h3>Comparación de ofertas</h3><p>Todas las ofertas en una matriz, con una recomendación por escrito.</p></li>
+   <li><p class="etapa">Comprar</p><h3>Garantías y pruebas</h3><p>Revisamos garantías, protocolos y resultados de las pruebas de fábrica y de&nbsp;sitio.</p></li>
+   <li><p class="etapa">En cualquier etapa</p><h3>Revisión técnica de un proyecto o de una oferta</h3><p>Lo que ya tienes, frente a tus requisitos, con observaciones por escrito.</p></li>
   </ul>
+  <p class="entregables"><span>Entregables</span>Informe&nbsp;de&nbsp;prefactibilidad&nbsp;· Pliego&nbsp;técnico&nbsp;y&nbsp;bases&nbsp;· Matriz&nbsp;de&nbsp;comparación&nbsp;· Informe&nbsp;de&nbsp;revisión</p>
+  <p class="nota-unica">Cada encargo se cotiza por separado. El acompañamiento en terreno se define en cada propuesta.</p>
  </div>
 </section>
 
-<section class="seccion fondo-suave" id="datos" aria-labelledby="t-datos">
+<!-- ================= 02 LICITACIÓN: MATRIZ SB-EJ-03 CON LOS CRITERIOS ================= -->
+<section class="seccion fondo-suave" id="licitacion" aria-labelledby="t-licitacion">
  <div class="reticula cabecera">
   <p class="num" aria-hidden="true">02</p>
-  <p class="etiqueta">Datos</p>
-  <h2 class="tit" id="t-datos">Con qué datos se hace</h2>
-  <p class="entrada">Si te falta algo, empezamos con lo que tengas y te decimos qué conviene medir.</p>
+  <h2 class="tit" id="t-licitacion">Todas las ofertas en los mismos términos</h2>
+  <p class="entrada">La oferta con más energía instalada no es la que entrega más energía útil al año 10.</p>
  </div>
  <div class="reticula">
-  <ul class="encargos">
-   <li><h3>Consumo o generación</h3><p>Un perfil de al menos 12 meses, mejor cada 15 minutos o por hora. Si no existe, facturas o recibos, y una medición cuando haga falta.</p></li>
-   <li><h3>Tarifa, contrato o reglas del mercado</h3><p>Cómo se te cobra la energía y la potencia, o cómo se remuneran la energía y los servicios en el mercado de tu país.</p></li>
-   <li><h3>Costos de referencia</h3><p>Inversión, operación y reposición de equipos, con su fuente y su fecha. Si ya tienes ofertas de fabricantes, se usan esas.</p></li>
-   <li><h3>Supuestos técnicos</h3><p>Eficiencia, ventana de uso, degradación esperada y ciclos por día, declarados en el informe.</p></li>
-  </ul>
+  <div class="matriz-criterios">
+   <div class="lamina lamina-grande">
+    <p class="lamina-cab"><span>SB-EJ-03</span><span>Rev. A</span></p>
+    <h3>Matriz de comparación de ofertas</h3>
+    <div class="lamina-tabla">
+     <table>
+      <caption class="oculto">Matriz de comparación de ofertas</caption>
+      <thead><tr><th scope="col">Oferta</th><th scope="col"><abbr title="Oferta A">A</abbr></th><th scope="col"><abbr title="Oferta B">B</abbr></th><th scope="col"><abbr title="Oferta C">C</abbr></th></tr></thead>
+      <tbody>
+       <tr><th scope="row">Energía instalada (MWh)</th><td>11,5</td><td>11,2</td><td>12,0</td></tr>
+       <tr><th scope="row">Garantía de capacidad al año 10</th><td>83 %</td><td>83 %</td><td>78 %</td></tr>
+       <tr class="destacada"><th scope="row">Energía útil al año 10 (MWh)</th><td>8,0</td><td>7,8</td><td>7,8</td></tr>
+       <tr><th scope="row">Eficiencia de ida y vuelta (CA)</th><td>86 %</td><td>88 %</td><td>85 %</td></tr>
+       <tr><th scope="row">Ampliación incluida</th><td>Sí</td><td>No</td><td>No</td></tr>
+       <tr><th scope="row">Disponibilidad garantizada</th><td>Sí</td><td>Sí</td><td>No</td></tr>
+       <tr><th scope="row">Criterios de aceptación FAT/SAT</th><td>Sí</td><td>Parcial</td><td>No</td></tr>
+       <tr><th scope="row">Plazo de entrega (semanas)</th><td>24</td><td>30</td><td>20</td></tr>
+       <tr><th scope="row">Servicio técnico en el país</th><td>Sí</td><td>Sí</td><td>No</td></tr>
+      </tbody>
+     </table>
+    </div>
+    <p class="lamina-pie">Ejemplo ilustrativo · Ofertas y datos ficticios</p>
+   </div>
+   <div class="criterios">
+    <h3>Qué miramos en cada oferta</h3>
+    <dl>
+     <div><dt>Energía útil</dt><dd>En continua o en alterna, antes o después del transformador.</dd></div>
+     <div><dt>Eficiencia</dt><dd>Con o sin la climatización y los demás auxiliares.</dd></div>
+     <div><dt>Garantía de capacidad</dt><dd>Según ciclos, estado de carga y temperatura.</dd></div>
+     <div><dt>Ampliación (<i lang="en">augmentation</i>)</dt><dd>Si se suman módulos y quién los paga.</dd></div>
+     <div><dt>Disponibilidad garantizada</dt><dd>Con repuestos y servicio técnico en el país.</dd></div>
+     <div><dt>Pruebas FAT/SAT</dt><dd>Criterios de aceptación en fábrica y en sitio.</dd></div>
+    </dl>
+    <p class="entrada"><b>El precio</b> se compara junto con lo que el equipo entrega con los años.</p>
+   </div>
+  </div>
  </div>
 </section>
 
-<section class="seccion seccion-breve" id="informe" aria-labelledby="t-informe">
- <div class="reticula metodo-breve">
-  <div>
-   <h2 class="tit" id="t-informe">Qué entregamos</h2>
-   <p class="entrada">Un informe de prefactibilidad que compara las alternativas, explica los supuestos y recomienda si seguir, con qué tamaño y qué falta para decidir.</p>
-   <p class="cta-linea"><a class="enlace" href="/ingenieria#estimador">Estima el tamaño de tu batería <span aria-hidden="true">→</span></a></p>
-  </div>
-  <div class="lamina matriz-breve">
-   <p class="lamina-cab"><span>SB-EJ-04</span><span>Rev. A</span></p>
-   <h3>Índice de un informe de prefactibilidad</h3>
-   <ol class="lamina-indice">
-    <li><span>Antecedentes y datos recibidos</span><span aria-hidden="true">3</span></li>
-    <li><span>Perfil de demanda</span><span aria-hidden="true">5</span></li>
-    <li><span>Alternativas</span><span aria-hidden="true">8</span></li>
-    <li><span>Dimensionamiento</span><span aria-hidden="true">11</span></li>
-    <li><span>Conexión</span><span aria-hidden="true">15</span></li>
-    <li><span>Riesgos y supuestos</span><span aria-hidden="true">18</span></li>
-    <li><span>Próximos pasos</span><span aria-hidden="true">20</span></li>
-   </ol>
-   <p class="lamina-pie">Ejemplo ilustrativo · La extensión depende del proyecto</p>
-  </div>
- </div>
-</section>
-
+<!-- ================= 03 PREGUNTAS ================= -->
 <section class="seccion" id="preguntas" aria-labelledby="t-preguntas">
  <div class="reticula cabecera">
   <p class="num" aria-hidden="true">03</p>
-  <p class="etiqueta">Preguntas</p>
-  <h2 class="tit" id="t-preguntas">Preguntas frecuentes sobre la evaluación técnico-económica</h2>
+  <h2 class="tit" id="t-preguntas">Preguntas frecuentes</h2>
  </div>
  <div class="reticula">
   <div class="faq">
-   <details open>
-    <summary>¿Qué es una evaluación técnico-económica?</summary>
-    <p>Un estudio que compara alternativas técnicas por su costo y por su beneficio esperado, con los supuestos explícitos. Responde si conviene seguir con un proyecto, con qué tamaño y qué datos faltan para decidir.</p>
+   <details>
+    <summary><span>¿Cómo se calcula el beneficio de una batería?</span></summary>
+    <p>Se simula la operación cada 15 minutos o por hora con tu perfil de consumo o generación, comparando lo que pagas o recibes con y sin batería: cargo por potencia, costo de la energía de carga con sus pérdidas, energía solar aprovechada o servicios remunerados, con la degradación año a año. Se restan inversión, operación y reposiciones, en valor presente.</p>
    </details>
-   <details open>
-    <summary>¿Cómo se calcula el beneficio de una batería?</summary>
-    <p>Se simula la operación de la batería hora a hora, o cada 15 minutos, con tu perfil de consumo o de generación, y se compara lo que pagas o recibes con y sin batería: el cargo por potencia, el costo de la energía (incluida la que se compra para cargarla y sus pérdidas), la energía solar que se aprovecha o los servicios que se remuneran, con la degradación año a año. A esa diferencia se le restan la inversión, la operación y las reposiciones, en valor presente.</p>
+   <details>
+    <summary><span>¿Qué es el LCOS?</span></summary>
+    <p>Es el costo nivelado del almacenamiento: el valor presente de los costos de un sistema durante su vida útil (inversión, operación, reposiciones y, según el método, la energía para cargarlo), dividido por el valor presente de la energía que entrega. Sirve para comparar alternativas, pero no reemplaza el análisis de los ingresos o ahorros de cada caso.</p>
    </details>
-   <details open>
-    <summary>¿Qué es el LCOS?</summary>
-    <p>El costo nivelado del almacenamiento (LCOS, por su sigla en inglés): el valor presente de los costos de un sistema de almacenamiento durante su vida útil (inversión, operación, reposiciones y, según la metodología, la energía para cargarlo), dividido por el valor presente de la energía que entrega. Sirve para comparar alternativas, pero no reemplaza el análisis de los ingresos o ahorros de cada caso.</p>
+   <details>
+    <summary><span>¿La evaluación incluye cotizaciones de equipos?</span></summary>
+    <p>No. Usa costos de referencia publicados, citados con su fuente y su fecha, o las ofertas que ya tengas. Los precios firmes llegan en la licitación, cuando los fabricantes responden al pliego técnico.</p>
    </details>
-   <details open>
-    <summary>¿La evaluación puede concluir que no conviene invertir?</summary>
-    <p>Sí. Si ninguna alternativa se justifica con tus datos, el informe lo dice y explica qué tendría que cambiar para que convenga.</p>
+   <details>
+    <summary><span>¿Qué son las pruebas FAT y SAT?</span></summary>
+    <p>La FAT (prueba de aceptación en fábrica) verifica el equipo antes del despacho. La SAT (prueba de aceptación en sitio) verifica en terreno, con el equipo ya instalado, que el sistema cumple lo especificado; según la norma o el contrato, se hace antes o durante la puesta en marcha.</p>
    </details>
-   <details open>
-    <summary>¿La evaluación incluye cotizaciones de equipos?</summary>
-    <p>Usa costos de referencia con su fuente y su fecha. Si quieres precios firmes, el paso siguiente es <a href="/especificacion-tecnica-licitaciones">especificar los equipos y pedir ofertas</a> a fabricantes, algo que también hacemos.</p>
+   <details>
+    <summary><span>¿Qué equipos cubren?</span></summary>
+    <p>Según el proyecto: módulos e inversores solares, baterías y su sistema de gestión (BMS), conversores (PCS), transformadores, interruptores y protecciones, y el sistema de gestión de energía (EMS).</p>
    </details>
   </div>
-  <p class="cta-linea">Más preguntas sobre baterías y proyectos. <a class="enlace" href="/ingenieria#preguntas">Ver las preguntas frecuentes de la guía <span aria-hidden="true">→</span></a></p>
  </div>
 </section>
 
-<section class="seccion seccion-breve fondo-suave" aria-labelledby="t-otros">
+<!-- ================= CIERRE ================= -->
+<section class="seccion fondo-azul cierre" id="hablemos" aria-labelledby="t-cierre">
  <div class="reticula">
-  <h2 class="tit" id="t-otros">Otros servicios</h2>
-  <nav class="guia-enlaces" aria-label="Otros servicios">
-   <a class="enlace" href="/ingenieria-bess">Ingeniería BESS</a>
-   <a class="enlace" href="/ingenieria-solar-fotovoltaica">Ingeniería solar fotovoltaica</a>
-   <a class="enlace" href="/sistemas-hibridos-microrredes">Sistemas híbridos y microrredes</a>
-   <a class="enlace" href="/estudios-de-conexion">Estudios de conexión a la red</a>
-   <a class="enlace" href="/especificacion-tecnica-licitaciones">Especificación técnica y licitaciones</a>
-   <a class="enlace" href="/diagnostico-renovacion">Diagnóstico de renovación (Chile)</a>
+  <div class="cierre-texto">
+   <h2 class="tit" id="t-cierre">¿Vas a evaluar un proyecto o&nbsp;a&nbsp;licitar equipos?</h2>
+   <p class="cierre-bajada">Cuéntanos dónde es y qué quieres resolver. ¿Ya tienes ofertas? Te&nbsp;las revisamos por escrito.</p>
+   <p class="cierre-accion"><a class="boton claro" href="/#contacto">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a></p>
+  </div>
+  <div class="a-mano">
+   <h3>Qué tener a mano</h3>
+   <ul>
+    <li><b>Para evaluar</b> 12&nbsp;meses de consumo o generación, cada 15&nbsp;minutos o por hora (o tus facturas), y tu tarifa, contrato o reglas del mercado.</li>
+    <li><b>Para licitar o revisar ofertas</b> Qué equipos, para qué proyecto y las ofertas que ya recibiste.</li>
+   </ul>
+  </div>
+  <nav class="cierre-otros" aria-labelledby="t-otros">
+   <h3 class="cierre-otros-tit" id="t-otros">Otros servicios</h3>
+   <ul class="tarjetas">
+    <li><a class="tarjeta" href="/ingenieria-bess"><span class="tarjeta-tit">Ingeniería BESS</span><span class="tarjeta-txt">Para qué sirve la batería, de qué tamaño y cómo se conecta.</span></a></li>
+    <li><a class="tarjeta" href="/ingenieria-solar-fotovoltaica"><span class="tarjeta-tit">Solar, híbridos y microrredes</span><span class="tarjeta-txt">Plantas solares, híbridos y microrredes.</span></a></li>
+    <li><a class="tarjeta" href="/estudios-de-conexion"><span class="tarjeta-tit">Estudios de conexión</span><span class="tarjeta-txt">Los estudios que pide el operador para conectar a la red.</span></a></li>
+   </ul>
   </nav>
  </div>
 </section>
 
-<section class="seccion fondo-azul" id="hablemos" aria-labelledby="t-hablemos">
- <div class="reticula cabecera">
-  <p class="etiqueta">Hablemos</p>
-  <h2 class="tit" id="t-hablemos">¿Quieres saber si te conviene una batería o una planta solar?</h2>
-  <p class="entrada">Cuéntanos dónde es y qué quieres resolver. Puedes empezar con los datos que ya tienes. También puedes escribirnos a <!--email_off--><a href="mailto:contacto@solutionandbess.com?subject=Evaluaci%C3%B3n%20t%C3%A9cnico-econ%C3%B3mica">contacto@solutionandbess.com</a><!--/email_off-->.</p>
- </div>
- <div class="reticula">
-  <p class="cta-linea"><a class="boton claro" href="/#f-nombre">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a></p>
- </div>
-</section>
 </main>
 
+<!-- comun:pie -->
 <footer class="pie">
  <div class="reticula">
   <div class="pie-marca">
@@ -339,22 +360,31 @@
 <path d="M103 2 L67 78 L88 78 L73 138 L113 56 L91 56 Z" fill="#D39B22" stroke="#07121B" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>
 </svg></span>
    <p class="ln">SOLUTION <i>&amp;</i> <b>BESS</b></p>
-   <p>Solution &amp; BESS (Solution and BESS): ingeniería en energía y almacenamiento. Empresa en formación, con base en Chile.</p>
-  </div>
-  <nav class="pie-enlaces" aria-label="Enlaces del pie">
-   <a href="/">Inicio</a>
-   <a href="/#proyectos">Servicios</a>
-   <a href="/ingenieria">Ingeniería</a>
-   <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
-   <a href="/privacidad">Privacidad y cookies</a>
-  </nav>
-  <div class="pie-contacto">
+   <p>Ingeniería en energía y almacenamiento. Empresa en formación, con base en Chile.</p>
    <p><!--email_off--><a href="mailto:contacto@solutionandbess.com">contacto@solutionandbess.com</a><!--/email_off--></p>
-   <p><a href="https://www.instagram.com/solutionandbess/" target="_blank" rel="noopener">Instagram @solutionandbess</a></p>
   </div>
-  <p class="pie-nota">Imágenes de referencia con licencia de uso comercial. Ilustraciones propias. © 2026 Solution &amp; BESS.</p>
+  <nav class="pie-col pie-servicios" aria-labelledby="pie-servicios-t">
+   <p class="pie-tit" id="pie-servicios-t">Servicios</p>
+   <ul>
+    <li><a href="/ingenieria-bess">Ingeniería BESS</a></li>
+    <li><a href="/ingenieria-solar-fotovoltaica">Solar, híbridos y microrredes</a></li>
+    <li><a href="/estudios-de-conexion">Estudios de conexión</a></li>
+    <li><a href="/evaluacion-tecnico-economica">Evaluación y licitación de equipos</a></li>
+    <li><a href="/ingenieria">Guía de ingeniería</a></li>
+    <li><a href="/diagnostico-renovacion">Diagnóstico en Chile</a></li>
+   </ul>
+  </nav>
+  <nav class="pie-col pie-sitio" aria-labelledby="pie-sitio-t">
+   <p class="pie-tit" id="pie-sitio-t">Sitio</p>
+   <ul>
+    <li><a href="/privacidad">Privacidad y cookies</a></li>
+    <li><a href="https://www.instagram.com/solutionandbess/" target="_blank" rel="noopener">Instagram @solutionandbess<span class="oculto"> (se abre en otra pestaña)</span></a></li>
+   </ul>
+  </nav>
+  <p class="pie-nota">©&nbsp;2026 Solution &amp; BESS.</p>
  </div>
 </footer>
+<!-- /comun:pie -->
 
 </body>
 </html>

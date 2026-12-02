@@ -113,9 +113,13 @@ b, strong { font-weight: 600; }
 .boton[disabled]:hover { background: var(--azul); border-color: var(--azul); }
 .boton[disabled]:hover .fl { transform: none; }
 .boton.claro[disabled]:hover { background: #FFFFFF; border-color: #FFFFFF; color: var(--azul); }
+/* Enlace secundario. En línea (no flex): la flecha sigue a la última palabra en vez de quedar colgada contra
+   el borde cuando el texto ocupa dos renglones. Escribir «palabra&nbsp;<span aria-hidden="true">→</span>».
+   El relleno vertical mantiene el área táctil de 44 px; dentro de un flex o grid el enlace se vuelve bloque
+   y el mismo relleno le da su alto. */
 .enlace {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
-  font-weight: 600; color: var(--azul);
+  display: inline; padding-block: 10px; line-height: 1.4;
+  font-weight: 600; color: var(--azul); text-wrap: pretty;
   text-decoration: underline; text-decoration-color: var(--verde); text-decoration-thickness: 1.5px; text-underline-offset: 6px;
 }
 .enlace:hover { color: var(--verde); }
@@ -143,18 +147,18 @@ b, strong { font-weight: 600; }
 .barra.solida .ln b { color: var(--verde); }
 
 .menu { display: none; }
-.barra-boton { display: none; background: transparent; border-color: rgba(255, 255, 255, .7); }
+/* El botón de la barra se ve siempre, también en el celular y en las barras .estatica (plan, sección 4). */
+.barra-boton { margin-left: auto; background: transparent; border-color: rgba(255, 255, 255, .7); }
 .barra-boton:hover { background: #FFFFFF; border-color: #FFFFFF; color: var(--azul); }
 .barra.solida .barra-boton { background: var(--azul); border-color: var(--azul); color: #FFFFFF; }
 .barra.solida .barra-boton:hover { background: var(--verde); border-color: var(--verde); }
-@media (min-width: 600px) { .barra-boton { display: inline-flex; margin-left: auto; } }
 .bb-c { display: none; }
 @media (max-width: 599px) {
-  .js .barra.solida:not(.estatica) .ln { display: none; }
-  .js .barra.solida:not(.estatica) .barra-boton { display: inline-flex; margin-left: auto; }
   .bb-l { display: none; }
   .bb-c { display: inline; }
 }
+/* En el celular angosto el isotipo basta: el nombre completo no entra junto al botón y al menú. */
+@media (max-width: 479px) { .barra .ln { display: none; } }
 
 .menu-movil { position: static; }
 .menu-movil summary {
@@ -198,7 +202,9 @@ b, strong { font-weight: 600; }
 .portada.portada-breve { min-height: 0; }
 .portada-breve .portada-cuerpo { padding-top: clamp(125px, 18vh, 190px); }
 .portada-breve .portada-texto { grid-column: 1 / -1; max-width: 54rem; }
-.portada-breve .titular { font-size: clamp(2.55rem, 6.1vw, 5.5rem); }
+/* H1 de la portada: nunca más chico que un H2 ni que el H1 interior, en ningún ancho (plan, 3.2). De 40,8 px en el
+   celular a 88 px desde unos 980 px; repartido en renglones parejos (text-wrap: balance) en todos los anchos. */
+.portada-breve .titular { font-size: clamp(2.55rem, .6rem + 8vw, 5.5rem); text-wrap: balance; }
 .portada-breve .portada-pie { padding-top: 30px; }
 .seccion.seccion-breve { padding-block: clamp(42px, 7vw, 90px); }
 .seccion-breve .reticula { row-gap: 22px; }
@@ -213,8 +219,8 @@ b, strong { font-weight: 600; }
 .metodo-breve .entrada { margin-top: 12px; }
 .matriz-breve summary { min-height: 44px; font-weight: 600; cursor: pointer; }
 .matriz-breve[open] summary { margin-bottom: 16px; }
-.chile-breve { background: #F8F6F1; }
-.contacto-breve .reticula > .formulario-caja { grid-column: 1 / -1; max-width: 54rem; }
+/* Fuera el beige de .chile-breve y el override que dejaba el formulario de la portada recostado a la
+   izquierda: el contacto usa las 2 columnas de «REDISEÑO 2026-12 · contacto en 2 columnas». */
 .contacto-breve .reticula > p:last-child a { color: inherit; overflow-wrap: anywhere; }
 .guia-enlaces { display: flex; flex-wrap: wrap; gap: 14px 26px; }
 .rotulo-diagrama { font: 500 27px 'IBM Plex Sans', sans-serif; fill: #5B6B78; }
@@ -373,7 +379,10 @@ b, strong { font-weight: 600; }
   .num { grid-column: 1 / span 2; grid-row: 2 / span 3; height: 0; font-size: 148px; line-height: .76; }
   .cabecera .etiqueta { grid-column: 3 / -1; grid-row: 2; text-align: left; align-self: start; }
   .cabecera .tit { grid-column: 3 / span 9; grid-row: 3; font-size: clamp(2.4rem, 3.7vw, 3.4rem); margin-top: 14px; }
-  .entrada { grid-column: 3 / span 7; grid-row: 4; font-size: 19px; margin-top: 22px; }
+  .entrada { font-size: 19px; margin-top: 22px; }
+  /* La ubicación en la columna 3, fila 4 vale solo dentro de la cabecera numerada: fuera de ella el
+     párrafo sigue al título (antes caía debajo del botón en la portada y en la guía). */
+  .cabecera .entrada { grid-column: 3 / span 7; grid-row: 4; }
 }
 
 /* ---------- 01 proyectos ---------- */
@@ -385,12 +394,6 @@ b, strong { font-weight: 600; }
   margin-bottom: 10px; text-wrap: balance;
 }
 .encargos p { color: var(--cuerpo); max-width: 38em; }
-/* Entregas típicas: una línea de texto y no fichas, que se confundían con filtros. El rótulo y los puntos
-   son sólo visuales: la lista ya lleva su nombre en aria-label. */
-.entregas { margin-top: 14px; max-width: 38em; font-size: 14.5px; line-height: 1.5; color: var(--mut); }
-.entregas::before { content: "Entregas típicas: "; content: "Entregas típicas: " / ""; font-weight: 600; color: var(--verde); }
-.entregas li { display: inline; }
-.entregas li:not(:last-child)::after { content: "\0000a0· "; content: "\0000a0· " / ""; }
 @media (min-width: 860px) {
   .encargos { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--canal) * 2); }
   .encargos > li:nth-last-child(2) { border-bottom: 1px solid var(--linea); }
@@ -427,11 +430,26 @@ b, strong { font-weight: 600; }
 .uso-texto dl > div { border-top: 1px solid var(--linea); padding: 12px 0 14px; }
 .uso-texto dt { font: 600 14px/1.4 var(--txt); color: var(--verde); margin-bottom: 4px; }
 .uso-texto dd { color: var(--cuerpo); font-size: 16.5px; line-height: 1.5; }
+/* Celular: las 5 pestañas en una sola fila que se desliza, en lugar de 5 botones apilados de anchos distintos.
+   El borde derecho se desvanece para avisar que hay más. js/usos.js mueve el foco con las flechas y el
+   navegador lleva la pestaña enfocada a la vista. El relleno vertical deja ver el contorno del foco. */
+@media (max-width: 619px) {
+  .usos-tabs {
+    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--margen)); padding: 6px var(--margen) 8px; scroll-padding-inline: var(--margen);
+    margin-block: -6px -8px; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent);
+  }
+  .usos-tab { flex: 0 0 auto; min-height: 44px; scroll-snap-align: start; white-space: nowrap; }
+}
 @media (min-width: 1000px) {
   .usos { margin-top: 56px; }
   .usos-tab { font-size: 15.5px; min-height: 54px; }
-  .uso { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; padding: 40px 40px 34px; align-items: start; }
-  .uso-texto h3 { font-size: 34px; margin-bottom: 20px; }
+  /* El texto se centra contra la curva (en BESS la columna de texto es más baja que el gráfico). */
+  .uso { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; padding: 40px 40px 34px; align-items: center; }
+  /* H3 del panel en la escala del plan (22 a 27 px): repite la pestaña activa, así que no compite con ella. */
+  .uso-texto h3 { font-size: 24px; margin-bottom: 16px; }
   .uso-texto .alias { margin: -10px 0 20px; }
   .uso-texto dl > div { padding: 16px 0 18px; }
   .uso-texto dd { font-size: 17px; }
@@ -464,7 +482,8 @@ b, strong { font-weight: 600; }
 .viz-llave-descarga, .viz-llave-carga { width: 12px; height: 12px; border: 1px solid; }
 .viz-llave-descarga { background: #F1E6CF; border-color: var(--viz-2); }
 .viz-llave-carga { background: #D8E2F0; border-color: var(--viz-3); }
-.viz-leyenda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; line-height: 1.3; color: var(--tinta); }
+/* Leyenda en 2 columnas fijas (2 + 2): antes quedaba en 3 + 1 con un ítem solo en el segundo renglón. */
+.viz-leyenda { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 6px 24px; margin-top: 10px; font-size: 13px; line-height: 1.3; color: var(--tinta); }
 .viz-leyenda li { display: inline-flex; align-items: center; gap: 8px; }
 .viz-acciones { margin-top: 6px; }
 .viz-ver-datos {
@@ -542,15 +561,18 @@ b, strong { font-weight: 600; }
 .llave.reserva { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .8) 0 2px, transparent 2px 5px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }
 .predim-aviso { min-height: 1.5em; margin-top: 12px; font-size: 14px; color: #FFD0C7; }
 .predim-salida .boton { width: 100%; margin-top: 6px; }
-@media (max-width: 719px) { .predim-salida .boton { justify-content: space-between; text-align: left; padding: 10px 18px; line-height: 1.2; } }
 .supuestos { font-size: 14px; line-height: 1.55; color: var(--sobre-azul-mut); border-top: 1px solid rgba(255, 255, 255, .22); padding-top: 16px; max-width: 74em; }
 .supuestos b { color: #FFFFFF; font-weight: 600; }
 @media (min-width: 720px) {
   .predim-salida { padding: 28px 30px 30px; }
   .predim-salida .boton { width: auto; }
 }
+/* Desde 1000 px el estimador va en las columnas 3 a 12 de la sección numerada: los datos en la 3–7 y el
+   resultado en la 8–12. La cifra principal se ajusta al ancho del resultado para entrar en un renglón. */
 @media (min-width: 1000px) {
-  .predim { margin-top: 56px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; row-gap: 36px; align-items: start; }
+  .predim { margin-top: 56px; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--canal); row-gap: 36px; align-items: start; }
+  .predim-entradas { padding-right: calc(var(--canal) * 1.5); }
+  .predim-cifras .principal dd { font-size: clamp(52px, 5.8vw, 76px); }
   .supuestos { grid-column: 1 / -1; }
 }
 
@@ -608,11 +630,22 @@ b, strong { font-weight: 600; }
 .lamina-datos > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; border-bottom: 1px dotted #B9C7CE; font-size: 13.5px; line-height: 1.35; }
 .lamina-datos dt { color: var(--mut); }
 .lamina-datos dd { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.lamina-graf { width: 100%; height: auto; margin-top: 14px; }
+/* Gráfico de lámina (viewBox de 270): hasta 320 px, centrado, para que sus rótulos no se agranden en las
+   láminas anchas (2×2 de la guía). */
+.lamina-graf { width: 100%; max-width: 320px; height: auto; margin: 14px auto 0; }
 .g-t { font: 500 12px var(--mono); fill: var(--tinta); }
 .g-e { font: 500 12px var(--mono); fill: var(--mut); }
-.lamina-unifilar { max-width: 320px; margin: 4px auto 0; }
-.lamina-tabla { overflow-x: auto; }
+/* Unifilar de lámina (viewBox de 300): a 320 px como máximo y, si la lámina es angosta (carrusel del celular,
+   2 columnas en tableta), usa también el relleno lateral de la lámina para no bajar de escala 1 (rótulos de
+   12 px en pantalla). --ancho es el tope de cada lámina. */
+.sld.lamina-unifilar {
+  --ancho: 320px;
+  width: min(var(--ancho), calc(100% + 28px)); max-width: none;
+  margin: 4px 0 0 max(-14px, calc((100% - var(--ancho)) / 2));
+}
+/* position: relative contiene el <caption class="oculto"> (posición absoluta) dentro de la lámina: sin esto, en
+   un carrusel el caption se ubicaba fuera del contenedor con desplazamiento y desbordaba la página. */
+.lamina-tabla { position: relative; overflow-x: auto; }
 .lamina-tabla table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; line-height: 1.3; font-variant-numeric: tabular-nums; }
 .lamina-tabla th:first-child { width: 58%; }
 .lamina-tabla th, .lamina-tabla td { padding: 7px 8px 7px 0; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
@@ -624,10 +657,15 @@ b, strong { font-weight: 600; }
 .lamina-indice li::before { content: counter(capitulo); flex: none; min-width: 12px; font: 500 12px var(--mono); color: var(--verde); }
 .lamina-indice li span:first-of-type { flex: 1; }
 .lamina-indice li span:last-child { font: 500 12px var(--mono); color: var(--mut); }
-.lamina-pie { margin-top: auto; padding-top: 16px; font: 500 12px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--mut); }
+.lamina-pie { margin-top: auto; padding-top: 16px; font: 500 12px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--mut); text-wrap: balance; }
+/* Las 4 láminas en 2×2 desde 720 px (en la compu, dentro de las columnas 3 a 12): cada una de unos 520 px, así
+   la matriz SB-EJ-03 y el índice SB-EJ-04 entran sin partir cada fila en dos renglones. */
 @media (min-width: 720px) { .laminas { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1000px) { .laminas { margin-top: 56px; gap: 28px; } }
-@media (min-width: 1280px) { .laminas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; } }
+/* Guía (#entregables): SB-EJ-03 tiene 9 filas y va en láminas de 315 a 377 px hasta 1179 px (carrusel, 2×2 en
+   tableta y en las columnas 3 a 12). Con la primera columna al 58 % las de las ofertas medían 39 a 48 px y
+   «Parcial» se pegaba al «No» de la columna C; al 46 % miden 50 a 62 px. */
+@media (max-width: 1179px) { .laminas .lamina-tabla th:first-child { width: 46%; } }
 .cta-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 24px; font: 600 17px/1.4 var(--txt); color: var(--tinta); }
 @media (min-width: 1000px) { .cta-linea { margin-top: 36px; font-size: 19px; } }
 
@@ -684,7 +722,7 @@ b, strong { font-weight: 600; }
 .sld .senal { stroke: var(--verde); stroke-width: 1.2; }
 .sld .senal path, .sld .senal-l { stroke: var(--verde); stroke-width: 1.2; stroke-dasharray: 4 3.4; stroke-linecap: butt; }
 .sld .cajetin rect, .sld .cajetin path { stroke-width: 1.2; }
-/* El flujo de energía queda quieto y oculto por defecto: se anima sólo si la persona lo pide con el botón
+/* El flujo de energía queda quieto y oculto por defecto: se anima solo si la persona lo pide con el botón
    (js/base.js agrega .en-marcha a .plano). */
 .sld .pulso { vector-effect: none; stroke: var(--dorado); stroke-width: 3.2; stroke-dasharray: 12 98; opacity: 0; animation: flujo 2.8s linear infinite paused; }
 .plano.en-marcha .pulso { opacity: 1; animation-play-state: running; }
@@ -849,24 +887,33 @@ b, strong { font-weight: 600; }
   .chile .enlace { grid-column: 10 / -1; grid-row: 1 / span 2; align-self: center; justify-self: end; margin: 0; }
 }
 
-/* ---------- 09 preguntas ---------- */
+/* ---------- preguntas (.faq) ----------
+   Siempre cerradas (<details> sin open), con «+» y «−». El texto del summary va en un <span>; además el
+   summary es un bloque (no flex), así un <i> o un <abbr> dentro del título nunca lo parte en columnas.
+   Respuestas de 60 palabras como máximo. */
 .faq { margin-top: 26px; }
 .faq details { border-top: 1px solid var(--linea); }
 .faq details:last-child { border-bottom: 1px solid var(--linea); }
 .faq summary {
-  display: flex; align-items: center; justify-content: space-between; gap: 18px;
-  min-height: 62px; padding: 14px 0; cursor: pointer; list-style: none;
-  font: 700 18px/1.28 var(--tit); font-stretch: 104%; letter-spacing: -.008em; color: var(--azul);
+  display: block; position: relative;
+  min-height: 62px; padding: 17px 44px 17px 0; cursor: pointer; list-style: none;
+  font: 700 18px/1.28 var(--tit); font-stretch: 104%; letter-spacing: -.008em; color: var(--azul); text-wrap: pretty;
 }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; flex: none; width: 24px; text-align: center; font: 500 24px/1 var(--mono); color: var(--verde); }
-.faq details[open] summary::after { content: "−"; }
+/* El «+» y el «−» son solo visuales: el texto alternativo vacío los deja fuera del nombre accesible de la
+   pregunta (sin él, el lector de pantalla dice «¿…? más»). La primera declaración es para los navegadores que
+   no entienden la barra. */
+.faq summary::after {
+  content: "+"; content: "+" / ""; position: absolute; right: 0; top: 50%; width: 24px; margin-top: -12px;
+  text-align: center; font: 500 24px/1 var(--mono); color: var(--verde);
+}
+.faq details[open] summary::after { content: "−"; content: "−" / ""; }
 .faq summary:hover { color: var(--verde); }
 .faq details p { padding: 0 40px 24px 0; color: var(--cuerpo); max-width: 46em; }
 .faq details p a { color: var(--azul); text-underline-offset: 3px; }
 @media (min-width: 1000px) {
-  .faq { grid-column: 3 / span 9; margin-top: 56px; }
-  .faq summary { font-size: 21px; min-height: 72px; }
+  .faq { grid-column: 3 / -1; margin-top: 56px; }
+  .faq summary { font-size: 21px; min-height: 72px; padding-block: 21px; }
 }
 
 /* ---------- 10 contacto ---------- */
@@ -928,21 +975,33 @@ b, strong { font-weight: 600; }
   .despues { position: sticky; top: calc(var(--alto-barra) + 24px); }
 }
 
-/* ---------- pie ---------- */
+/* ---------- pie ----------
+   Pie nuevo en 3 columnas (piezas/pie.html): marca · Servicios · Sitio. .pie-enlaces y .pie-contacto
+   quedan para las páginas que todavía no pasaron al pie nuevo. */
 .pie { background: var(--oscuro); color: #B8C7D0; padding: 40px 0 28px; font-size: 14.5px; line-height: 1.6; }
 .pie .reticula { row-gap: 26px; }
 .pie-marca .iso { width: 52px; margin-bottom: 12px; }
 .pie-marca .ln { color: #FFFFFF; margin-bottom: 10px; }
-.pie-marca p:last-child { max-width: 26em; }
+.pie-marca p:not(.ln) { max-width: 26em; }
 .pie-enlaces { display: grid; }
 .pie a { display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; text-decoration: none; overflow-wrap: anywhere; }
 .pie a:hover { text-decoration: underline; text-decoration-color: var(--verde-claro); text-underline-offset: 4px; }
+.pie-tit { font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #6EC3CF; margin-bottom: 4px; }
+.pie-col ul { display: grid; }
+.pie-col li a { min-height: 40px; }
+@media (max-width: 859px) { .pie-sitio ul { display: flex; flex-wrap: wrap; column-gap: 28px; } }
 .pie-nota { border-top: 1px solid rgba(255, 255, 255, .16); padding-top: 18px; font-size: 13px; color: #93A6B2; }
+@media (min-width: 480px) and (max-width: 859px) {
+  .pie-servicios { grid-column: 1 / span 7; }
+  .pie-sitio { grid-column: 8 / -1; }
+}
 @media (min-width: 860px) {
   .pie { padding: 64px 0 32px; }
+  .pie .reticula { row-gap: 40px; }
   .pie-marca { grid-column: 1 / span 5; }
-  .pie-enlaces { grid-column: 7 / span 3; }
-  .pie-contacto { grid-column: 10 / -1; }
+  .pie-enlaces, .pie-servicios { grid-column: 7 / span 3; }
+  .pie-contacto, .pie-sitio { grid-column: 10 / -1; }
+  .pie-col li a { min-height: 36px; }
 }
 
 /* ---------- páginas interiores ---------- */
@@ -1007,6 +1066,901 @@ b, strong { font-weight: 600; }
   .despues-chile { grid-column: 3 / -1; margin-top: 48px; padding: 26px 28px 20px; }
   .nosotros { grid-column: 3 / span 8; margin-top: 56px; }
   .nosotros .destacado { font-size: 30px; }
+}
+
+/* =====================================================================================================
+   REDISEÑO 2026-12 · COMPONENTES COMUNES (PLAN.md, sección 4)
+   Uso y marcado mínimo de cada componente: piezas/COMPONENTES.md. Sin atributos style= (CSP).
+   ===================================================================================================== */
+
+/* ---------- arreglos de maquetación (revisión del 30/11) ----------
+   1) El H1 interior nunca es más chico que un H2 (53 px en compu): de 64 a 72 px desde 1000 px.
+   2) En las secciones numeradas, todo lo que no es el número va de la columna 3 a la 12, igual que el título:
+      botones, enlaces, notas, preguntas y también las piezas de la guía (estimador, láminas y países). La única
+      excepción son las 3 configuraciones de solar entre 1000 y 1179 px (ver .configs).
+   3) Todos los H2 (.tit) a la misma escala desde 1000 px (53 px en compu), también los de las secciones sin
+      número (portada, contacto, banda del dato, cierre, 404), que quedaban en 45 px. La única excepción es la
+      franja Chile compacta de la portada (.chile-franja). */
+h1.tit { font-size: clamp(2.3rem, 9.4vw, 3.6rem); line-height: 1.02; letter-spacing: -.025em; }
+@media (min-width: 1000px) {
+  .tit { font-size: clamp(2.4rem, 3.7vw, 3.4rem); }
+  h1.tit { font-size: clamp(4rem, 4.8vw, 4.5rem); }
+  .cabecera + .reticula > :is(p, .cta-linea, .acciones, .nota, .nota-unica, .entregables, .enlace, .boton, .faq, .hacemos, .usos, .tarjetas, .predim, .laminas, .latam) { grid-column: 3 / -1; }
+}
+
+/* ---------- contacto en 2 columnas (.contacto-breve, portada) ----------
+   Sección sin número: texto en las columnas 1 a 5 y formulario en la 7 a la 12. Hasta tres hijos de texto
+   (título, «Qué pasa después» y la línea del correo) quedan a la izquierda, uno debajo del otro. */
+.contacto-breve .despues { margin-top: 4px; }
+@media (min-width: 1000px) {
+  .contacto-breve .reticula { grid-template-rows: auto auto auto 1fr; align-items: start; }
+  .contacto-breve .reticula > :not(.formulario-caja) { grid-column: 1 / span 5; }
+  .contacto-breve .reticula > .formulario-caja { grid-column: 7 / -1; grid-row: 1 / -1; margin-top: 0; }
+}
+
+/* ---------- sección de 2 columnas sin número (.dos-col) ----------
+   Texto en las columnas 1 a 6 y la pieza visual (lámina, cifra, formulario) en la 7 a la 12. */
+.dos-col .reticula { row-gap: 28px; align-items: center; }
+.dos-col .tit + p, .dos-col .tit + .entrada { margin-top: 16px; }
+.col-texto > * + .acciones, .col-texto > * + .cta-linea { margin-top: 24px; }
+@media (min-width: 1000px) {
+  .dos-col .col-texto { grid-column: 1 / span 6; }
+  .dos-col .col-visual { grid-column: 7 / -1; }
+  .dos-col.visual-izq .col-visual { grid-column: 1 / span 6; grid-row: 1; }
+  .dos-col.visual-izq .col-texto { grid-column: 8 / -1; grid-row: 1; }
+}
+
+/* ---------- cabecera interior (.cab-int) ----------
+   2 columnas: ceja mono, H1, bajada de hasta 30 palabras, botón y un enlace secundario a la izquierda; a la
+   derecha, el dibujo técnico propio sobre papel de plano, enmarcado como una lámina. Fondo --suave (o
+   blanco con .fondo-blanco). En el celular el dibujo va debajo del texto, en su versión baja (.dib-angosto). */
+.cab-int { background: var(--suave); padding: 28px 0 40px; }
+.cab-int.fondo-blanco { background: #FFFFFF; }
+.cab-int .reticula { row-gap: 32px; align-items: center; }
+.cab-int-texto { min-width: 0; }
+.cab-int .ceja { margin-bottom: 16px; }
+.cab-int h1 {
+  font-family: var(--tit); font-weight: 800; font-stretch: 100%;
+  font-size: clamp(2.3rem, 9.6vw, 3.6rem); line-height: 1; letter-spacing: -.028em;
+  color: var(--azul); text-wrap: balance; margin-bottom: 20px;
+}
+.cab-int .bajada { color: var(--cuerpo); max-width: 30em; margin-bottom: 28px; }
+.cab-int .acciones { gap: 4px 28px; }
+.cab-int-fig {
+  min-width: 0; margin: 0;
+  background-color: #FFFFFF;
+  background-image: linear-gradient(rgba(10, 44, 74, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(10, 44, 74, .05) 1px, transparent 1px);
+  background-size: 24px 24px; background-position: -1px -1px;
+  border: 1px solid var(--azul); box-shadow: 6px 6px 0 rgba(10, 44, 74, .09);
+}
+.cab-int-cab {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 8px 14px 7px; background: #FFFFFF; border-bottom: 1px solid var(--azul);
+  font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mut);
+}
+.cab-int-fig .sld { padding: 16px 12px 14px; }
+/* Lámina chica en lugar de un dibujo (p. ej. evaluación): contenido de lámina dentro de .cab-int-cuerpo. El
+   título puede ser un p.cab-int-tit (la figura lo usa como nombre con aria-labelledby): en la cabecera la
+   lámina va antes del primer h2 y un h3 ahí saltaría un nivel (h1 → h3). */
+.cab-int-cuerpo { background: #FFFFFF; padding: 16px 18px 16px; }
+.cab-int-cuerpo h3, .cab-int-cuerpo .cab-int-tit { font: 700 19px/1.2 var(--tit); font-stretch: 104%; letter-spacing: -.01em; color: var(--azul); margin-bottom: 12px; text-wrap: balance; }
+@media (min-width: 1180px) {
+  .cab-int-cuerpo { padding: 22px 24px 20px; }
+  .cab-int-cuerpo h3, .cab-int-cuerpo .cab-int-tit { font-size: 21px; margin-bottom: 14px; }
+}
+/* Dos versiones del dibujo: .dib-angosto (baja, de izquierda a derecha) en el celular y .dib-ancho (la
+   completa) desde 720 px.
+   - Hasta 719 px: el dibujo angosto debajo del texto, con rótulos de 13 unidades (12 px en pantalla a 390 px).
+   - De 720 a 1179 px: una columna (la columna de texto no alcanza para un H1 de 64 px al lado del dibujo). El
+     marco ocupa todo el ancho y el dibujo ancho va centrado a su escala de compu (unos 640 px): ni corrido a la
+     izquierda ni agrandado. La lámina chica (evaluación) y la maqueta (diagnóstico) van centradas, de 600 px.
+   - Desde 1180 px: 2 columnas, texto en la 1–6 y figura en la 7–12, en todas las variantes. */
+.dib-ancho { display: none; }
+@media (max-width: 719px) {
+  .cab-int-fig .dib-angosto { padding-inline: 8px; }
+  .cab-int-fig .dib-angosto .rot text:not(.letra):not(.cifra) { font-size: 13px; }
+}
+@media (min-width: 720px) {
+  .dib-ancho { display: block; }
+  .dib-angosto { display: none; }
+}
+/* Un dibujo ancho de más de 620 unidades (el unifilar de la guía, de 702) queda bajo escala 0,9 en la columna 7–12:
+   con .rotulos-14 sus rótulos miden 14 unidades (12 px en pantalla). El SVG tiene que dejarles lugar: ver
+   COMPONENTES.md, «Cambios del 02/12». */
+.sld.rotulos-14 text:not(.letra):not(.cifra) { font-size: 14px; }
+@media (min-width: 720px) and (max-width: 1179px) {
+  .cab-int-fig .dib-ancho { max-width: 640px; margin-inline: auto; padding: 22px 12px 18px; }
+  .con-lamina .cab-int-fig, .cab-int-fig.dx-hojas { justify-self: center; width: 100%; max-width: 600px; }
+  .cab-int-fig.dx-hojas { margin-right: 10px; }
+}
+@media (min-width: 1000px) {
+  .cab-int { padding: 56px 0 76px; }
+  .cab-int h1 { font-size: clamp(4rem, 4.8vw, 4.5rem); margin-bottom: 24px; }
+}
+@media (min-width: 1180px) {
+  .cab-int-texto { grid-column: 1 / span 6; }
+  .cab-int-fig { grid-column: 7 / -1; }
+  /* Relleno lateral de 14 px: un dibujo de 600 unidades queda a escala 1 (rótulos de 12 px) a 1440 px. */
+  .cab-int-fig .sld { padding: 22px 14px 18px; }
+}
+
+/* ---------- qué hacemos (.hacemos): 6 tarjetas de texto en 3×2 ----------
+   No son enlaces: filete fino y sin flecha, para no confundirse con las tarjetas-enlace. */
+.hacemos { display: grid; margin-top: 30px; }
+.hacemos > li { padding: 16px 0 20px; border-top: 1px solid var(--linea); min-width: 0; }
+.hacemos h3 {
+  font: 700 20px/1.15 var(--tit); font-stretch: 106%; letter-spacing: -.012em; color: var(--azul);
+  margin-bottom: 6px; text-wrap: balance;
+}
+.hacemos p { font-size: 16px; line-height: 1.5; color: var(--cuerpo); }
+@media (min-width: 620px) { .hacemos { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--canal) * 1.5); } }
+@media (min-width: 1000px) {
+  .hacemos { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(var(--canal) * 2); margin-top: 56px; }
+  .hacemos > li { padding: 24px 0 28px; }
+  .hacemos h3 { font-size: 24px; margin-bottom: 10px; }
+  .hacemos p { font-size: 17px; }
+}
+
+/* ---------- línea mono de entregables (.entregables): una sola por sección ---------- */
+.entregables {
+  margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--linea);
+  font: 500 12px/1.75 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mut); text-wrap: pretty;
+}
+.entregables > span:first-child { color: var(--verde); margin-right: 10px; }
+.fondo-azul .entregables { border-top-color: rgba(255, 255, 255, .22); color: var(--sobre-azul-mut); }
+.fondo-azul .entregables > span:first-child { color: var(--cielo); }
+/* Hasta 719 px la lista pasa de 2 renglones: el rótulo sigue en mono verde, en su propia línea, y la lista va
+   en Plex Sans de 15 px (un párrafo largo en mayúsculas espaciadas se lee mal). Desde 720 px, la línea mono. */
+@media (max-width: 719px) {
+  .entregables { font: 500 15px/1.5 var(--txt); letter-spacing: 0; text-transform: none; color: var(--cuerpo); }
+  .entregables > span:first-child {
+    display: block; margin: 0 0 4px;
+    font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  }
+  .fondo-azul .entregables { color: var(--sobre-azul); }
+}
+
+/* ---------- nota única de honestidad (.nota-unica): una por bloque, en la entrada o al pie de la figura ---------- */
+.nota-unica { display: flex; align-items: baseline; gap: 10px; margin-top: 16px; max-width: 60em; font-size: 13px; line-height: 1.45; color: var(--mut); }
+.nota-unica::before { content: ""; flex: none; width: 18px; height: 2px; background: var(--dorado); transform: translateY(-4px); }
+.fondo-azul .nota-unica { color: var(--sobre-azul-mut); }
+/* En el celular el filete va arriba y la nota usa todo el ancho: así entra en dos renglones (plan, 3.2: ningún
+   texto gris de 13 px pasa de dos renglones) en lugar de tres. */
+@media (max-width: 619px) {
+  .nota-unica { display: block; }
+  .nota-unica::before { display: block; margin-bottom: 8px; transform: none; }
+  /* .nota-larga: una línea fija del plan que no se puede acortar y en el celular pasa de dos renglones (estudios,
+     decisión 7: «Calidad de energía y estudios dinámicos…», 117 caracteres, 3 renglones a 390 y 360 px). Deja
+     de ser gris chico (plan, 3.2) y se lee como texto de 14 px. */
+  .nota-unica.nota-larga { font-size: 14px; color: var(--cuerpo); }
+  .fondo-azul .nota-unica.nota-larga { color: var(--sobre-azul); }
+}
+@media (min-width: 1000px) { .nota-unica { margin-top: 20px; } }
+
+/* ---------- tarjetas-enlace (.tarjetas) ----------
+   La tarjeta entera es el enlace: filete verde de 2 px, número opcional, título, una línea y flecha.
+   3 columnas por defecto desde 1000 px; .de-2 y .de-4 cambian la cantidad. Sobre azul son claras. */
+.tarjetas { display: grid; gap: 14px; }
+.reticula > .tarjetas { margin-top: 30px; }
+.tarjetas + p, .tarjetas + .cta-linea, .tarjetas + .acciones { margin-top: 22px; }
+.tarjetas > li { display: flex; min-width: 0; }
+.tarjeta {
+  position: relative; flex: 1; display: grid; align-content: start; gap: 6px;
+  padding: 18px 44px 22px 0; border-top: 2px solid var(--verde);
+  color: var(--tinta); text-decoration: none;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+.tarjeta::after {
+  content: "→"; content: "→" / "";
+  position: absolute; right: 4px; top: 17px;
+  font: 500 22px/1 var(--txt); color: var(--verde); transition: transform .18s ease;
+}
+.tarjeta-num { font: 800 34px/.9 var(--tit); font-stretch: 62%; letter-spacing: -.01em; color: var(--verde); margin-bottom: 8px; }
+.tarjeta-tit { display: block; font: 700 21px/1.18 var(--tit); font-stretch: 106%; letter-spacing: -.012em; color: var(--azul); text-wrap: balance; }
+.tarjeta-txt { display: block; font-size: 16px; line-height: 1.45; color: var(--cuerpo); }
+.tarjeta:hover { border-top-color: var(--azul); }
+.tarjeta:hover .tarjeta-tit { color: var(--verde); }
+.tarjeta:hover::after { transform: translateX(4px); }
+.fondo-azul .tarjeta { background: #FFFFFF; padding: 14px 46px 18px 18px; border-top-color: var(--verde-claro); }
+.fondo-azul .tarjeta::after { right: 16px; top: 15px; }
+.fondo-azul .tarjeta:hover { background: #F2F6F7; border-top-color: var(--dorado); }
+@media (min-width: 620px) {
+  .tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--canal) * 1.5); row-gap: 20px; }
+  /* Tarjetas alineadas por fila (subgrid): en cada fila de la grilla, los números, los títulos y las líneas
+     arrancan a la misma altura aunque un título ocupe más renglones que otro. Cada tarjeta ocupa 2 filas de la
+     grilla (título y línea) o 3 si lleva número (portada). */
+  .tarjetas > li { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+  .tarjetas > li:has(> .tarjeta > .tarjeta-num) { grid-row: span 3; }
+  .tarjeta { grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: 6px; }
+}
+/* «Otros servicios» del cierre en tableta: 3 tarjetas en 2 columnas dejaban la tercera sola; va a todo el ancho. */
+@media (min-width: 620px) and (max-width: 999px) {
+  .cierre .tarjetas:not(.de-4) > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .tarjetas { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(var(--canal) * 2); }
+  .tarjetas.de-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tarjetas.de-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: calc(var(--canal) * 1.5); }
+  /* En el cierre (tarjetas claras con texto de 2 renglones) 4 en fila quedan angostas: 2×2 en todos los anchos. */
+  .cierre .tarjetas.de-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--canal) * 2); }
+  .reticula > .tarjetas { margin-top: 48px; }
+  .tarjetas + p, .tarjetas + .cta-linea, .tarjetas + .acciones { margin-top: 28px; }
+  .tarjeta { padding: 22px 48px 26px 0; }
+  .tarjeta::after { top: 21px; }
+  .tarjeta-tit { font-size: 23px; }
+  .fondo-azul .tarjeta { padding: 22px 52px 26px 24px; }
+  .fondo-azul .tarjeta::after { right: 22px; top: 21px; }
+}
+
+/* ---------- cierre (.cierre): banda azul final de cada página ----------
+   Una pregunta como título y un botón; «Qué tener a mano» en 3 o 4 renglones; «Otros servicios» en
+   3 tarjetas-enlace claras. Reemplaza «Otros servicios», «Hablemos» y «Si después quieres ir más allá». */
+.cierre .reticula { row-gap: 40px; align-items: start; }
+.cierre-texto { min-width: 0; }
+.cierre-bajada { margin-top: 16px; max-width: 30em; font-size: 17px; line-height: 1.55; color: var(--sobre-azul); }
+.cierre-accion { margin-top: 26px; }
+.a-mano { border-top: 3px solid var(--dorado); padding-top: 14px; min-width: 0; }
+.a-mano h3, .cierre-otros-tit {
+  font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cielo);
+}
+.a-mano h3 { margin-bottom: 4px; }
+.a-mano li {
+  position: relative; padding: 11px 0 11px 26px; border-top: 1px solid rgba(255, 255, 255, .2);
+  font-size: 16px; line-height: 1.45; color: #FFFFFF; text-wrap: pretty;
+}
+.a-mano li:first-child { border-top: 0; }
+.a-mano li::before { content: ""; position: absolute; left: 0; top: 21px; width: 12px; height: 2px; background: #6EC3CF; }
+/* Rótulo opcional del renglón («Si eres una empresa»), en su propia línea. */
+.a-mano li b { display: block; margin-bottom: 2px; font-weight: 600; color: var(--cielo); }
+.cierre-otros { min-width: 0; }
+.cierre-otros-tit { margin-bottom: 14px; }
+@media (max-width: 719px) { .cierre-accion .boton { width: 100%; } }
+@media (min-width: 1000px) {
+  .cierre .reticula { row-gap: 60px; }
+  .cierre-texto { grid-column: 1 / span 6; }
+  /* La columna derecha arranca en la 7, como la figura de la cabecera interior y el formulario de contacto. */
+  .a-mano { grid-column: 7 / -1; margin-top: 8px; }
+  .cierre-otros { grid-column: 1 / -1; }
+  .cierre-bajada { font-size: 19px; margin-top: 22px; }
+  .cierre-accion { margin-top: 32px; }
+  .a-mano li { font-size: 17px; }
+}
+
+/* ---------- rótulos mono de las piezas (metadatos: plan, 3.2) ----------
+   El mismo rótulo que .ceja y .etiqueta, para los subtítulos y datos de cada pieza: Plex Mono de 12 px en
+   mayúsculas, en verde (en celeste sobre azul). Cada pieza agrega solo su margen o su color. */
+.dx-sub, .normas-linea h3, .matriz-criterios .criterios h3, .para-t, .pasos .paso-cuando, .hacemos.con-etapa .etapa,
+.supuestos-t, .lamina-indice small, .doc-tabla .donde {
+  font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--verde);
+}
+
+/* ---------- lámina grande (.lamina.lamina-grande) ----------
+   La matriz SB-EJ-03 abierta como pieza principal de una sección: la portada («Así se ve lo que entregamos») y
+   evaluación (#licitacion). Las láminas con el mismo código tienen el mismo contenido en todo el sitio. La fila
+   clave de una tabla de lámina va en tr.destacada: solo el fondo y el peso cambian. Para que el fondo no quede
+   pegado al texto sin correr el rótulo de esa fila, en una tabla con fila destacada todas las filas llevan el
+   mismo relleno de 8 px a la izquierda. */
+.lamina-grande { padding-bottom: 16px; }
+.lamina-tabla tr.destacada > * { background: #E6F0F2; color: var(--azul); }
+.lamina-tabla tr.destacada th { font-weight: 600; }
+.lamina-tabla:has(tr.destacada) tr > :first-child { padding-left: 8px; }
+.lamina-tabla tr.destacada td { font-weight: 700; }
+@media (max-width: 619px) {
+  /* Celdas más juntas y la primera columna un poco más angosta: «Parcial» entra sin desplazar la tabla. */
+  .lamina-grande .lamina-tabla th:first-child { width: 54%; }
+  .lamina-grande .lamina-tabla th, .lamina-grande .lamina-tabla td { padding-block: 6px; }
+  .lamina-grande .lamina-tabla td { padding-right: 4px; }
+}
+@media (min-width: 1000px) {
+  .lamina-grande { padding: 0 24px 18px; }
+  .lamina-grande .lamina-cab { margin: 0 -24px; padding-inline: 24px; }
+  .lamina-grande h3 { font-size: 22px; margin: 20px 0 14px; }
+  .lamina-grande .lamina-tabla table { font-size: 14.5px; }
+  .lamina-grande .lamina-tabla th, .lamina-grande .lamina-tabla td { padding-block: 8px; }
+}
+/* Compu chica (1000 a 1179 px): la lámina grande mide 430 a 460 px. Con la primera columna al 58 %, en
+   evaluación «Parcial» quedaba a 6 px del «No» y «año 10» dejaba el «10» solo; al 50 % hay 10 px o más. */
+@media (min-width: 1000px) and (max-width: 1179px) {
+  .lamina-grande .lamina-tabla th:first-child { width: 50%; }
+}
+/* Rótulos de fila en dos renglones parejos: «Servicio técnico / en el país», no «… en el / país». */
+.lamina-tabla tbody th { text-wrap: balance; }
+/* Renglón secundario de un capítulo de .lamina-indice («Batería · solar · ambas · ninguna»), en su propia línea. */
+.lamina-indice small { display: block; margin-top: 3px; }
+
+/* ---------- pasos en línea de tiempo (ol.pasos) ----------
+   Guía (método, 6 pasos) y diagnóstico («Cómo funciona», 5 pasos). Número en un círculo, título (h3, o
+   p.paso-tit si la lista va bajo un rótulo h3), dato mono opcional (.paso-cuando) y una frase. Vertical en el
+   celular; 3 por fila desde 720 px; todos en una sola fila desde 1180 px. El paso previo al contrato
+   (.paso-previo) lleva el círculo lleno. --hueco es el espacio entre pasos: la línea lo cruza hasta el
+   círculo siguiente. */
+.pasos { --hueco: 24px; margin-top: 30px; }
+.pasos > li { position: relative; min-width: 0; padding: 0 0 26px 54px; }
+.pasos > li::before { content: ""; position: absolute; left: 17px; top: 38px; bottom: 2px; width: 2px; background: var(--linea); }
+.pasos > li:last-child { padding-bottom: 0; }
+.pasos > li:last-child::before { content: none; }
+.paso-n {
+  position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 36px; height: 36px;
+  border: 2px solid var(--verde); border-radius: 50%; background: #FFFFFF;
+  font: 800 23px/1 var(--tit); font-stretch: 62%; color: var(--verde);
+}
+.paso-previo .paso-n { background: var(--azul); border-color: var(--azul); color: #FFFFFF; }
+.pasos h3, .pasos .paso-tit { margin-top: 0; padding-top: 6px; font: 700 19px/1.2 var(--tit); font-stretch: 100%; letter-spacing: -.01em; color: var(--azul); text-wrap: balance; }
+.pasos p { margin-top: 6px; max-width: 34em; font-size: 15.5px; line-height: 1.45; color: var(--cuerpo); text-wrap: pretty; }
+.dx-sub + .pasos { margin-top: 20px; }
+@media (min-width: 720px) {
+  .pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--hueco); row-gap: 40px; margin-top: 40px; }
+  .pasos > li, .pasos > li:last-child { padding: 54px 0 0; }
+  .pasos > li::before { left: 44px; right: calc(-1 * var(--hueco)); top: 17px; bottom: auto; width: auto; height: 2px; }
+  .pasos > li:nth-child(3n)::before { content: none; }
+  .pasos h3, .pasos .paso-tit { padding-top: 0; }
+  .pasos p { font-size: 15px; }
+  .dx-sub + .pasos { margin-top: 24px; }
+}
+@media (min-width: 1000px) {
+  .reticula > .pasos { grid-column: 3 / -1; margin-top: 60px; }
+}
+@media (min-width: 1180px) {
+  .pasos { --hueco: 20px; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .pasos > li:nth-child(3n)::before { content: ""; }
+  .pasos > li:last-child::before { content: none; }
+}
+
+/* =====================================================================================================
+   REDISEÑO 2026-12 · PIEZAS DE CADA PÁGINA
+   Integradas el 02/12/2026 desde piezas/estilos-pedidos/*.css. Lo que se repetía entre páginas quedó arriba
+   como componente común: rótulos mono, lámina grande, pasos, el título de la lámina chica de la cabecera
+   (.cab-int-tit), el pie de lámina equilibrado, la escala única de los H2 y el carrusel (al final del archivo).
+   ===================================================================================================== */
+
+/* ---------- PORTADA (/) ---------- */
+/* Cabecera con foto: sin el rótulo bajo el botón; «Pausar video» chico y a la derecha. */
+.inicio-breve .portada-rotulos { justify-content: flex-end; margin-bottom: 0; }
+
+/* Servicios: 4 tarjetas-enlace numeradas. La línea de cada tarjeta es el nombre del servicio: se lee como
+   rótulo, no como párrafo. */
+.servicios-portada .tarjeta-txt { font-weight: 600; color: var(--verde); }
+.servicios-portada .tarjeta:hover .tarjeta-txt { color: var(--azul); }
+.servicios-portada .tarjeta-tit { text-wrap: pretty; }
+.servicios-portada .reticula > .tarjetas { margin-top: 12px; }
+.servicios-portada .ver-guia { margin-top: 4px; }
+@media (min-width: 620px) {
+  /* La flecha va en el renglón del número: el título puede usar todo el ancho de la tarjeta. */
+  .servicios-portada .tarjeta { padding-right: 16px; }
+  .servicios-portada .tarjeta-num { font-size: 40px; }
+}
+@media (min-width: 1000px) {
+  .seccion.servicios-portada { padding-block: 84px 72px; }
+  .servicios-portada .reticula > .tarjetas { margin-top: 20px; }
+  .servicios-portada .tarjetas + .ver-guia { margin-top: 6px; }
+  .servicios-portada .tarjeta { padding-bottom: 18px; }
+  .servicios-portada .tarjeta-tit { font-size: 25px; }
+}
+@media (max-width: 619px) {
+  /* En el celular, número a la izquierda y texto a la derecha: 4 tarjetas en menos alto. */
+  .servicios-portada .tarjeta { grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; row-gap: 4px; padding: 16px 40px 18px 0; }
+  .servicios-portada .tarjeta-num { grid-row: 1 / span 2; margin: 0; font-size: 32px; padding-top: 2px; }
+  .servicios-portada .tarjeta::after { top: 18px; }
+  .servicios-portada .tarjeta-tit { font-size: 20px; }
+}
+
+/* Así se ve lo que entregamos: texto a la izquierda y la lámina SB-EJ-03 (.lamina-grande) a la derecha. */
+.entregable-portada .acciones { margin-top: 18px; flex-direction: column; align-items: flex-start; gap: 0; }
+@media (min-width: 1000px) {
+  .entregable-portada .col-texto { grid-column: 1 / span 5; }
+  .entregable-portada .col-visual { grid-column: 7 / -1; }
+}
+
+/* Franja Chile compacta (.chile-franja), fondo blanco: pregunta y frase a la izquierda, la cifra con su fuente
+   en mono a la derecha y el botón debajo del texto (en el celular, al final). */
+.seccion.chile-franja { padding-block: 40px 44px; }
+.chile-franja .reticula { row-gap: 22px; }
+.chile-franja .ceja { margin-bottom: 10px; }
+.chile-franja .tit { font-size: clamp(1.6rem, 6.6vw, 2.15rem); line-height: 1.08; }
+.chile-frase { margin-top: 10px; color: var(--cuerpo); }
+.chile-dato { padding-top: 14px; border-top: 2px solid var(--dorado); min-width: 0; }
+.chile-cifra { display: flex; align-items: center; gap: 16px; }
+/* Cifra grande en Archivo condensada: la misma de 2.507 MW en la franja de la portada y en el diagnóstico. */
+.chile-cifra strong, .dx-cifra { font-family: var(--tit); font-weight: 800; font-stretch: 62%; letter-spacing: -.01em; white-space: nowrap; }
+.chile-cifra strong span, .dx-cifra span { font-size: .4em; font-stretch: 75%; letter-spacing: .01em; }
+.chile-cifra strong { flex: none; font-size: clamp(3.6rem, 17vw, 5.4rem); line-height: .8; color: var(--verde); }
+.chile-cifra-txt { font-size: 15.5px; line-height: 1.4; color: var(--cuerpo); text-wrap: pretty; }
+.chile-fuente { margin-top: 12px; font: 500 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mut); }
+.chile-fuente a { color: var(--azul); text-underline-offset: 3px; }
+.chile-accion .boton { width: 100%; }
+@media (min-width: 620px) { .chile-accion .boton { width: auto; } }
+@media (min-width: 1000px) {
+  .seccion.chile-franja { padding-block: 44px 48px; }
+  .chile-franja .reticula { row-gap: 22px; align-items: center; }
+  .chile-franja .tit { font-size: 2rem; font-stretch: 104%; text-wrap: wrap; }
+  .chile-texto { grid-column: 1 / span 7; grid-row: 1; }
+  .chile-accion { grid-column: 1 / span 7; grid-row: 2; }
+  .chile-dato { grid-column: 8 / -1; grid-row: 1 / span 2; align-self: center; padding: 6px 0 4px 32px; border-top: 0; border-left: 2px solid var(--dorado); }
+  .chile-cifra-txt { font-size: 16px; }
+}
+/* Entre 1000 y 1279 px la columna de la cifra es angosta: la frase va debajo del número y no en 6 renglones. */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .chile-cifra { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+/* Contacto: «Agregar más datos (opcional)» (.mas-datos). Un <details> dentro del formulario, sin JS nuevo:
+   cargo, teléfono, etapa y escala quedan plegados. */
+.mas-datos { border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); min-width: 0; }
+.mas-datos > summary {
+  position: relative; display: block; min-height: 48px; padding: 13px 36px 13px 0; cursor: pointer; list-style: none;
+  font: 600 15px/1.4 var(--txt); color: var(--azul);
+}
+.mas-datos > summary::-webkit-details-marker { display: none; }
+.mas-datos > summary::after {
+  content: "+"; content: "+" / ""; position: absolute; right: 4px; top: 50%; margin-top: -11px;
+  font: 500 22px/1 var(--mono); color: var(--verde);
+}
+.mas-datos[open] > summary::after { content: "−"; content: "−" / ""; }
+.mas-datos > summary:hover { color: var(--verde); }
+.mas-datos > .campos { padding: 4px 0 20px; }
+@media (min-width: 1000px) {
+  .contacto-breve .despues { margin-top: 28px; }
+}
+
+/* ---------- SOLAR, HÍBRIDOS Y MICRORREDES (/ingenieria-solar-fotovoltaica) ---------- */
+/* Tres configuraciones como láminas (.configs, sección #hibridos): un esquema propio (svg.sld.config-dib), su
+   título y una frase. Celular y tableta: carrusel (.carrusel.hasta-1000, al final del archivo). Desde 1000 px,
+   3 columnas: de la 1 a la 12 hasta 1179 px (en la 3–12 los rótulos del dibujo quedarían bajo 10 px) y de la
+   3 a la 12 desde 1180 px, alineadas con el título. */
+.configs { margin-top: 30px; }
+.configs > .lamina { padding-bottom: 20px; }
+.configs .lamina h3 { margin: 14px 0 6px; }
+/* Hasta 280 px; si la lámina es más angosta (3 columnas entre 1000 y 1179 px), usa 8 px del relleno lateral de
+   cada lado para no bajar de escala 1 (rótulos de 12 px). */
+.config-dib { width: min(280px, calc(100% + 16px)); max-width: none; margin: 18px 0 2px max(-8px, calc((100% - 280px) / 2)); }
+.config-txt { font-size: 16px; line-height: 1.5; color: var(--cuerpo); text-wrap: pretty; }
+.configs + .nota-unica { margin-top: 10px; }
+@media (min-width: 1000px) {
+  .configs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 56px; }
+  .configs + .nota-unica { margin-top: 26px; }
+}
+@media (min-width: 1180px) {
+  .cabecera + .reticula > .configs { grid-column: 3 / -1; }
+}
+/* Letra dentro de un símbolo (la «G» del grupo electrógeno), más grande que los rótulos de 12. */
+.sld .letra { font: 600 18px/1 var(--mono); fill: var(--azul); }
+
+/* ---------- ESTUDIOS DE CONEXIÓN (/estudios-de-conexion) · prefijo ec- ---------- */
+/* Globos numerados del unifilar de la cabecera (1–4: dónde mira cada estudio). El 4 (estudios dinámicos, solo
+   si el operador los pide) va hueco y punteado. La falla del cortocircuito, en dorado. */
+.sld .ec-globo circle { fill: var(--verde); stroke: #FFFFFF; stroke-width: 2; }
+.sld .ec-globo text { font: 800 15px/1 var(--tit); font-stretch: 62%; letter-spacing: 0; fill: #FFFFFF; }
+.sld .ec-globo.ec-condicional circle { fill: #FFFFFF; stroke: var(--verde); stroke-width: 1.5; stroke-dasharray: 3 2.4; }
+.sld .ec-globo.ec-condicional text { fill: var(--verde); }
+.sld .ec-falla { stroke: var(--dorado); stroke-width: 2.2; }
+
+/* Sección 02: lámina SB-EJ-02 y tabla de países. En el documento va primero la lámina SB-EJ-02 (la pieza visual)
+   y después la tabla. Celular: carrusel si .ec-piezas lleva .carrusel (la lámina primero) o, sin .carrusel, una
+   debajo de la otra. Tableta: una debajo de la otra, la lámina primero (460 px, centrada). Desde 1000 px, lado a
+   lado en las columnas 3 a 12, con el mismo alto: entre 1000 y 1179 px mitad y mitad (con 4 columnas el unifilar
+   bajaba de escala 1 y sus rótulos quedaban en 10 px), y desde 1180 px el unifilar en 4 columnas y la tabla en 6.
+   Dentro de las láminas no hay nada que reciba foco, así que el orden de tabulación no cambia. */
+.ec-piezas { display: grid; gap: 22px; margin-top: 30px; align-items: start; }
+.ec-piezas .lamina-unifilar { --ancho: 340px; margin-bottom: 8px; }
+/* Una debajo de la otra (tableta, y el celular cuando .ec-piezas no lleva .carrusel): primero la lámina SB-EJ-02,
+   que es la pieza visual, y después la tabla larga. */
+@media (max-width: 719px) {
+  .ec-piezas:not(.carrusel) > .ec-lamina-sld { order: -1; }
+}
+@media (min-width: 720px) and (max-width: 999px) {
+  .ec-piezas > .ec-lamina-sld { order: -1; justify-self: center; width: 100%; max-width: 460px; }
+}
+@media (min-width: 1000px) {
+  .ec-piezas {
+    grid-column: 3 / -1; margin-top: 56px; align-items: stretch;
+    grid-template-columns: repeat(10, minmax(0, 1fr)); column-gap: var(--canal);
+  }
+  .ec-piezas > .ec-lamina-sld { grid-column: 1 / span 5; grid-row: 1; }
+  .ec-piezas > .ec-lamina-paises { grid-column: 6 / span 5; grid-row: 1; }
+  .ec-piezas .lamina-unifilar { margin-block: auto; padding-block: 12px; }
+}
+@media (min-width: 1180px) {
+  .ec-piezas > .ec-lamina-sld { grid-column: 1 / span 4; }
+  .ec-piezas > .ec-lamina-paises { grid-column: 5 / span 6; }
+}
+
+/* Tabla de países (.ec-tabla), dentro de una lámina. Se arma según el ancho de su lámina (contenedor ec-paises),
+   no de la pantalla: desde 460 px de lámina, tabla fina de 4 columnas (país, operador, regulador y norma de
+   conexión); más angosta (celular y la columna de 1000 a 1179 px), cada fila es una ficha con el rótulo en gris
+   (atributo data-rot). Los anchos dejan el 43 % para la norma, que es la columna más larga. */
+.ec-lamina-paises { container: ec-paises / inline-size; }
+.ec-tabla { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.4; color: var(--cuerpo); }
+.ec-tabla th, .ec-tabla td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
+.ec-tabla th:last-child, .ec-tabla td:last-child { padding-right: 0; }
+.ec-tabla thead th {
+  padding-top: 0; padding-bottom: 8px; border-bottom-color: var(--azul);
+  font: 500 12px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mut);
+}
+.ec-tabla tbody th { font: 700 16px/1.25 var(--tit); font-stretch: 104%; letter-spacing: -.008em; color: var(--azul); }
+.ec-tabla tbody tr:last-child > * { border-bottom: 0; }
+.ec-tabla .ec-extra { display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; color: var(--mut); }
+.ec-tabla .ec-nw { white-space: nowrap; }   /* un código de norma no se parte en el guion («ex-SEE 61/1992») */
+@container ec-paises (min-width: 460px) {
+  .ec-tabla thead th:nth-child(1) { width: 17%; }
+  .ec-tabla thead th:nth-child(2) { width: 21%; }
+  .ec-tabla thead th:nth-child(3) { width: 19%; }
+}
+@container ec-paises (max-width: 459.98px) {
+  .ec-tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ec-tabla, .ec-tabla tbody, .ec-tabla tr, .ec-tabla th, .ec-tabla td { display: block; }
+  .ec-tabla tbody tr { padding: 10px 0 9px; border-bottom: 1px solid var(--linea); }
+  .ec-tabla tbody tr:last-child { border-bottom: 0; }
+  .ec-tabla tbody th, .ec-tabla td { border: 0; }
+  .ec-tabla tbody th { padding: 0 0 3px; }
+  /* El rótulo va a la izquierda, fuera del flujo, así el contenido mixto (texto, <span>) queda en un bloque. */
+  .ec-tabla td { position: relative; padding: 2px 0 2px 78px; }
+  .ec-tabla td::before {
+    content: attr(data-rot); position: absolute; left: 0; top: 2px;
+    font: 500 12px/20px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--mut);
+  }
+}
+
+/* ---------- EVALUACIÓN Y LICITACIÓN (/evaluacion-tecnico-economica) ---------- */
+/* Cabecera interior con lámina chica (.cab-int.con-lamina): desde 1180 px, las mismas columnas que las demás
+   cabeceras (texto en la 1–6, lámina en la 7–12). El H1 largo («Evaluación técnico-económica y licitación de
+   equipos») va a 64 px y en un corte de Archivo un poco más angosto (86 %), así queda en 3 renglones (4 entre
+   1180 y 1279 px) en lugar de 5. En el celular, la lámina más baja. */
+@media (max-width: 619px) {
+  .con-lamina .cab-int-cuerpo { padding: 14px 16px 14px; }
+  .con-lamina .cab-int-cuerpo .cab-int-tit { font-size: 17px; margin-bottom: 8px; }
+  .con-lamina .cab-int-cuerpo .lamina-indice { font-size: 13.5px; }
+  .con-lamina .cab-int-cuerpo .lamina-indice li { padding-block: 5px; }
+  .con-lamina .cab-int-cuerpo .lamina-pie { padding-top: 12px; }
+}
+@media (min-width: 1180px) {
+  .cab-int.con-lamina h1 { font-size: 4rem; font-stretch: 86%; }
+}
+
+/* Rótulo de etapa en «Qué hacemos» (decidir → especificar → comparar → comprar), apoyado sobre el filete de
+   cada tarjeta como el rótulo de una cota. Tapa el filete con el color del fondo de la sección. */
+.hacemos.con-etapa > li { padding-top: 0; }
+.hacemos.con-etapa .etapa { display: inline-block; margin-bottom: 6px; padding-right: 12px; background: #FFFFFF; transform: translateY(-50%); }
+.fondo-suave .hacemos.con-etapa .etapa { background: var(--suave); }
+@media (min-width: 1000px) { .hacemos.con-etapa .etapa { margin-bottom: 8px; } }
+
+/* Matriz con criterios (.matriz-criterios, sección #licitacion). Celular: la lámina primero y los criterios
+   debajo, cada uno en un solo párrafo. Desde 1000 px, en la columna 3 a la 12: lámina a la izquierda y
+   criterios a la derecha, con el rótulo arriba y la condición abajo. */
+.matriz-criterios { display: grid; gap: 34px; margin-top: 30px; min-width: 0; }
+.matriz-criterios .criterios { min-width: 0; }
+.matriz-criterios .criterios h3 { padding-bottom: 10px; border-bottom: 2px solid var(--azul); }
+.matriz-criterios .criterios dl > div { padding: 11px 0 12px; border-bottom: 1px solid var(--linea); font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.matriz-criterios .criterios dt { display: inline; font-weight: 600; color: var(--azul); }
+.matriz-criterios .criterios dt::after { content: " · "; content: " · " / ""; font-weight: 400; color: var(--mut); }
+.matriz-criterios .criterios dd { display: inline; color: var(--cuerpo); }
+@media (min-width: 1000px) {
+  .matriz-criterios {
+    grid-column: 3 / -1; margin-top: 56px;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: calc(var(--canal) * 2); align-items: start;
+  }
+  .matriz-criterios .criterios { padding-top: 2px; }
+  .matriz-criterios .criterios dl > div { padding: 13px 0 14px; }
+  .matriz-criterios .criterios dt { display: block; font: 700 19px/1.25 var(--tit); font-stretch: 104%; letter-spacing: -.008em; }
+  .matriz-criterios .criterios dt::after { content: none; }
+  .matriz-criterios .criterios dd { display: block; margin-top: 3px; line-height: 1.45; }
+}
+
+/* ---------- GUÍA DE INGENIERÍA (/ingenieria) ---------- */
+/* Accesos por perfil en la cabecera interior (.para): «Para: empresas · desarrolladores · distribuidoras»
+   debajo del botón, con área táctil de 44 px en cada enlace. */
+.para {
+  display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px;
+  margin-top: 26px; padding-top: 4px; border-top: 1px solid var(--linea);
+  font-size: 16px; line-height: 1.4; color: var(--mut);
+}
+.para-t { margin-right: 4px; }
+.para a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-weight: 600; color: var(--azul);
+  text-decoration: underline; text-decoration-color: var(--verde); text-decoration-thickness: 1.5px; text-underline-offset: 5px;
+}
+.para a:hover { color: var(--verde); }
+/* En el celular el rótulo va en su renglón y los puntos se ocultan: si un enlace baja, no queda un «·» colgado. */
+@media (max-width: 599px) {
+  .para { column-gap: 22px; padding-top: 12px; }
+  .para-t { flex-basis: 100%; }
+  .para > span[aria-hidden] { display: none; }
+}
+@media (min-width: 1000px) { .para { margin-top: 32px; } }
+
+/* Supuestos del estimador en 4 renglones (div.supuestos > dl): un rótulo y 4 pares dt/dd. 2 columnas en
+   tableta, 4 en compu. */
+.predim .supuestos { max-width: none; }
+.supuestos-t { color: var(--cielo); }
+.supuestos dl { margin-top: 4px; }
+.supuestos dl > div { padding: 12px 0 13px; border-bottom: 1px solid rgba(255, 255, 255, .14); min-width: 0; }
+.supuestos dt { font-weight: 600; font-size: 15px; line-height: 1.4; color: #FFFFFF; }
+.supuestos dd { margin-top: 2px; font-size: 15px; line-height: 1.5; color: var(--sobre-azul); text-wrap: pretty; }
+@media (min-width: 720px) {
+  .supuestos dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+}
+@media (min-width: 1000px) {
+  .supuestos dl { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 28px; margin-top: 8px; }
+  .supuestos dl > div { padding: 0 0 2px; border-bottom: 0; }
+}
+
+/* Referencias por país sobre fondo claro (.latam.latam-claro): el mapa de mosaicos y la ficha sobre blanco (la
+   guía ya usa sus 2 bandas azules: estimador y cierre). Un solo selector: la lista en el celular y el mapa
+   desde 720 px. De la columna 3 a la 12 desde 1000 px (regla común de las secciones numeradas). */
+.latam-claro .mapa-clave { margin: 0 0 14px; color: var(--cuerpo); }
+.latam-claro .pais { background: #FFFFFF; border-color: rgba(10, 44, 74, .38); color: var(--azul); }
+.latam-claro .pais:hover { background: var(--suave); border-color: var(--azul); }
+.latam-claro .pais.es-actual { background: var(--azul); border-color: var(--azul); color: #FFFFFF; }
+.latam-claro .latam-lista span { color: var(--verde); }
+.latam-claro .latam-lista select { border-color: var(--azul); }
+.latam-claro .ficha { border-top-color: var(--linea); }
+.latam-claro.con-selector .ficha { border-top-color: var(--azul); }
+.latam-claro .ficha h3 { color: var(--azul); }
+.latam-claro .iso2 { color: var(--verde); border-color: rgba(22, 99, 114, .45); }
+.latam-claro .dato { color: var(--cuerpo); }
+.latam-claro .dato strong { color: var(--verde); }
+.latam-claro .fuente { color: var(--mut); }
+.latam-claro .fuente a { color: var(--azul); text-decoration-color: var(--verde); }
+.latam-claro .fuente a:hover { text-decoration-color: var(--azul); }
+.latam-claro .vocab > div { border-top-color: var(--linea); }
+.latam-claro .vocab dt { color: var(--mut); }
+.latam-claro .vocab dd { color: var(--tinta); }
+.latam-claro ~ .latam-pie { color: var(--mut); }
+.latam-claro ~ .latam-pie a { color: var(--azul); text-decoration-color: var(--verde); }
+@media (max-width: 719px) {
+  .latam-claro.con-selector .mapa, .latam-claro.con-selector .mapa-clave { display: none; }
+}
+@media (min-width: 1000px) {
+  .latam-claro { column-gap: 56px; }
+  .latam-claro.con-selector .fichas { min-height: 500px; }
+}
+/* Entre 1000 y 1179 px, en las columnas 3 a 12 (como el resto de la sección), el mapa usa casillas de 48 px y
+   la cifra baja a 83 px: la ficha conserva unos 360 px y la cifra entra en un renglón. */
+@media (min-width: 1000px) and (max-width: 1179px) {
+  .latam-claro { column-gap: 40px; }
+  .latam-claro .mapa { --casilla: 48px; }
+  .latam-claro .dato strong { font-size: 5.2rem; }
+  .latam-claro .dato strong.frase { font-size: 3.4rem; }
+}
+
+/* Normas en una línea (.normas-linea): rótulo mono, una fila de códigos y, pegada, la aclaración «Marcos de
+   diseño, no certificaciones». */
+.normas-linea { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 40px; padding-top: 18px; border-top: 2px solid var(--azul); }
+.normas-linea h3 { flex-basis: 100%; }
+.normas-linea ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.normas-linea li { padding: 7px 10px 6px; background: var(--suave); border: 1px solid var(--linea); font: 500 13px/1.25 var(--mono); letter-spacing: .02em; color: var(--azul); white-space: nowrap; }
+.normas-linea p { font-size: 15.5px; line-height: 1.45; font-weight: 600; color: var(--tinta); }
+@media (min-width: 1000px) {
+  .normas-linea { grid-column: 3 / -1; margin-top: 64px; }
+}
+
+/* ---------- DIAGNÓSTICO DE RENOVACIÓN (/diagnostico-renovacion) · prefijo dx- ---------- */
+/* Cabecera: maqueta del informe SB-DX-01 en la figura de .cab-int. .dx-hojas dibuja una segunda hoja detrás,
+   corrida arriba a la derecha, solo con sombras. .dx-informe es un contenedor: la maqueta se arma según su
+   propio ancho (en el celular quedan el precio, la curva del día y qué negociar). */
+.cab-int-fig.dx-hojas {
+  margin: 10px 10px 0 0;
+  box-shadow: 6px 6px 0 rgba(10, 44, 74, .09), 10px -10px 0 -1px #FFFFFF, 10px -10px 0 0 var(--azul);
+}
+.dx-informe { container-type: inline-size; color: var(--tinta); }
+.dx-inf-cab { padding-bottom: 10px; border-bottom: 1px solid var(--azul); }
+.dx-inf-tit { font: 700 19px/1.15 var(--tit); font-stretch: 104%; letter-spacing: -.01em; color: var(--azul); }
+.dx-inf-sub { margin-top: 4px; font: 500 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mut); }
+.dx-inf-bloque { padding: 10px 0 12px; border-bottom: 1px solid var(--linea); min-width: 0; }
+.dx-inf-h {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+  font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--verde);
+}
+.dx-inf-h span, .dx-inf-pie b {
+  flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px;
+  border: 1px solid var(--verde); font: 500 11px/1 var(--mono); letter-spacing: 0; color: var(--verde);
+}
+.dx-inf-fila { display: grid; gap: 6px 22px; align-items: center; }
+.dx-inf-fila > * { min-width: 0; }
+.dx-inf-datos > div { padding: 5px 0; font-size: 13px; }
+.dx-inf-datos > div:last-child { border-bottom: 0; }
+.dx-inf-graf { width: 100%; height: auto; margin-top: 4px; overflow: visible; }
+.dx-g-t, .dx-g-e, .dx-g-v { font: 500 12px var(--mono); letter-spacing: .02em; }
+.dx-g-t { fill: var(--tinta); }
+.dx-g-e { fill: var(--mut); }
+.dx-g-v { fill: var(--verde); }
+.dx-inf-lista li { position: relative; padding: 3px 0 3px 18px; font-size: 13.5px; line-height: 1.35; color: var(--tinta); }
+.dx-inf-lista li::before { content: ""; position: absolute; left: 0; top: .85em; width: 10px; height: 2px; background: var(--verde); }
+.dx-inf-pie {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 10px;
+  font: 500 12px/1.4 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--mut);
+}
+.dx-inf-pie > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+.dx-inf-pie > span:last-child { flex: none; }
+/* Maqueta angosta (celular): la curva va debajo del precio y se ocultan las filas que la curva ya rotula
+   (potencias) y el bloque 3. Desde 440 px de maqueta (tableta y compu) va completa, en 2 columnas. */
+@container (max-width: 439px) {
+  .dx-informe .dx-inf-ancho { display: none; }   /* gana a .lamina-datos > div { display: flex } */
+}
+@container (min-width: 440px) {
+  .dx-inf-fila { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .dx-inf-bloque.dx-inf-fila { align-items: start; }
+}
+@media (min-width: 1180px) {
+  .cab-int-fig.dx-hojas { margin: 14px 14px 0 0; box-shadow: 6px 6px 0 rgba(10, 44, 74, .09), 14px -14px 0 -1px #FFFFFF, 14px -14px 0 0 var(--azul); }
+  .dx-inf-tit { font-size: 22px; }
+  .dx-inf-bloque { padding: 14px 0 16px; }
+  .dx-inf-datos > div { font-size: 13.5px; padding: 6px 0; }
+}
+
+/* Banda del dato (.dx-dato, fondo azul, sin número): H2 con el porqué, la cifra de 2.507 MW a la izquierda y
+   dos barras con datos reales a la derecha (años anteriores contra 2026, con su fuente). Debajo, las 3 cosas a
+   revisar en columnas. */
+.dx-dato .reticula { align-items: end; }
+.dx-dato .ceja { color: var(--cielo); }
+.dx-dato .tit { margin-top: 12px; max-width: 19em; }
+.dx-cifra-bloque, .dx-barras-bloque { min-width: 0; margin-top: 34px; }
+.dx-cifra { font-size: clamp(5.2rem, 28vw, 9.6rem); line-height: .84; color: #FFFFFF; }
+.dx-cifra span { margin-left: .1em; color: var(--cielo); }
+.dx-cifra-txt { margin-top: 16px; max-width: 24em; font-size: 17px; line-height: 1.5; color: var(--sobre-azul); text-wrap: pretty; }
+.dx-barras { display: grid; gap: 18px; }
+.dx-barras dt { margin-bottom: 8px; font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--cielo); }
+/* La columna de la cifra tiene el mismo ancho en las dos filas, así las barras quedan en proporción. */
+.dx-barras dd { display: grid; grid-template-columns: minmax(0, 1fr) 6.4rem; align-items: center; column-gap: 14px; }
+.dx-pista { display: block; height: 26px; }
+.dx-barra { display: block; height: 100%; background: rgba(255, 255, 255, .3); }
+.dx-barra.dx-b-antes { width: 71.4%; }   /* 1.790 / 2.507 */
+.dx-barra.dx-b-2026 { width: 100%; background: var(--verde-claro); }
+.dx-barras b { font: 800 28px/1 var(--tit); font-stretch: 62%; color: #FFFFFF; text-align: right; white-space: nowrap; }
+.dx-dato .fuente { margin-top: 22px; }
+/* Las dos líneas de fuente del dato (Coordinador y «Otra medida: ACERA…») se leen como un solo bloque. */
+.dx-dato .fuente + .fuente { margin-top: 8px; }
+.dx-palancas-tit { margin-top: 48px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .3); }
+.dx-palancas { display: grid; margin-top: 6px; }
+.dx-palancas li { position: relative; min-width: 0; padding: 14px 0 16px 54px; border-top: 1px solid rgba(255, 255, 255, .18); }
+.dx-palancas li:first-child { border-top: 0; }
+.dx-palancas .n { position: absolute; left: 0; top: 14px; font: 800 46px/.8 var(--tit); font-stretch: 62%; color: var(--verde-claro); }
+.dx-palancas h3 { margin-bottom: 6px; font: 700 22px/1.15 var(--tit); font-stretch: 106%; letter-spacing: -.012em; color: #FFFFFF; }
+.dx-palancas p { font-size: 16px; line-height: 1.5; color: var(--sobre-azul); text-wrap: pretty; }
+@media (min-width: 1000px) {
+  .dx-dato .tit { grid-column: 1 / span 9; margin-top: 16px; }
+  .dx-cifra-bloque { grid-column: 1 / span 6; margin-top: 60px; }
+  .dx-barras-bloque { grid-column: 7 / -1; margin-top: 60px; }
+  .dx-cifra-txt { font-size: 19px; }
+  .dx-barras dd { grid-template-columns: minmax(0, 1fr) 7.8rem; column-gap: 18px; }
+  .dx-pista { height: 34px; }
+  .dx-barras b { font-size: 34px; }
+  .dx-palancas-tit { margin-top: 80px; padding-top: 28px; }
+  .dx-palancas { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(var(--canal) * 2); margin-top: 22px; }
+  .dx-palancas li { padding: 0 0 0 66px; border-top: 0; }
+  .dx-palancas .n { top: 0; font-size: 62px; }
+  .dx-palancas h3 { font-size: 26px; margin-bottom: 10px; }
+  .dx-palancas p { font-size: 17px; }
+}
+
+/* Qué recibes (sección numerada): .dx-recibe agrupa el contenido en la columna 3 a la 12. Un rótulo mono
+   (.dx-sub), «Cómo funciona», sobre ol.pasos (el componente común de pasos). Las reglas de .dx-partes («El
+   informe te dice») salieron el 02/12: ninguna página las usaba. */
+.dx-recibe { min-width: 0; }
+.dx-sub { margin-top: 36px; }
+.dx-recibe .nota-unica { margin-top: 32px; }
+.dx-recibe .acciones { margin-top: 26px; }
+@media (min-width: 1000px) {
+  .dx-recibe { grid-column: 3 / -1; }
+  .dx-sub { margin-top: 56px; }
+  .dx-recibe .nota-unica { margin-top: 44px; }
+  .dx-recibe .acciones { margin-top: 32px; }
+}
+
+/* «Cómo funciona» (5 pasos): en filas de 3 quedaba partido en 3 + 2, con la línea cortada en el paso 3. De 720 a
+   1179 px va vertical, como en el celular; desde 1180 px, los 5 en una fila. */
+@media (min-width: 720px) and (max-width: 1179px) {
+  .dx-recibe .pasos { display: block; }
+  .dx-recibe .pasos > li { padding: 0 0 26px 54px; }
+  .dx-recibe .pasos > li:last-child { padding-bottom: 0; }
+  .dx-recibe .pasos > li::before { content: ""; left: 17px; right: auto; top: 38px; bottom: 2px; width: 2px; height: auto; }
+  .dx-recibe .pasos > li:last-child::before { content: none; }
+  .dx-recibe .pasos h3, .dx-recibe .pasos .paso-tit { padding-top: 6px; }
+}
+
+/* Contacto (#solicitar): el de la portada (.contacto-breve). Título, entrada y correo van juntos en
+   .dx-sol-texto (columnas 1 a 5); en la compu ocupa todo el alto del formulario y queda fijo arriba mientras se
+   completa. */
+.dx-sol-texto { min-width: 0; }
+.dx-solicitar .alt { margin-top: 22px; }
+@media (min-width: 1000px) {
+  .dx-solicitar .dx-sol-texto { grid-row: 1 / -1; align-self: start; }
+}
+@media (min-width: 1000px) and (min-height: 760px) {
+  .dx-solicitar .dx-sol-texto { position: sticky; top: calc(var(--alto-barra) + 32px); }
+}
+
+/* ---------- PRIVACIDAD (/privacidad) Y 404 ---------- */
+/* Documento legal en filas (.doc-legal): número (columna 1), título (2 a 4) y texto (5 a 12), con filetes finos
+   entre filas. En el celular, número y título en una línea y el texto debajo. Los títulos son h2 (orden
+   h1 → h2) con tamaño de H3: es un documento, no una sección de venta. */
+.doc-legal { padding: 32px 0 48px; }
+.doc-art {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 10px; align-items: baseline;
+  padding: 18px 0 22px; border-top: 1px solid var(--linea); min-width: 0;
+}
+.doc-art:first-child { border-top: 2px solid var(--azul); }
+.doc-num { font: 800 30px/.9 var(--tit); font-stretch: 62%; letter-spacing: -.01em; color: var(--verde); }
+.doc-art h2 { font: 800 22px/1.15 var(--tit); font-stretch: 106%; letter-spacing: -.012em; color: var(--azul); text-wrap: balance; }
+.doc-cuerpo { grid-column: 1 / -1; min-width: 0; }
+.doc-cuerpo > * + * { margin-top: 12px; }
+/* Medida común de texto (48rem, unos 85 caracteres): párrafos, renglones de la lista y sus filetes terminan en
+   la misma vertical. La tabla usa todo el ancho. */
+.doc-cuerpo p { color: var(--cuerpo); max-width: 48rem; text-wrap: pretty; }
+.doc-cuerpo b { color: var(--tinta); }
+.doc-cuerpo a:not(.boton):not(.enlace) { color: var(--azul); text-decoration-color: var(--verde); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.doc-cuerpo a:not(.boton):not(.enlace):hover { color: var(--verde); }
+.doc-lista > li { position: relative; padding: 12px 0 12px 24px; border-top: 1px solid var(--linea); color: var(--cuerpo); text-wrap: pretty; max-width: 48rem; }
+.doc-lista > li:first-child { border-top: 0; padding-top: 0; }
+.doc-lista > li::before { content: ""; position: absolute; left: 0; top: 25px; width: 12px; height: 2px; background: var(--verde); }
+.doc-lista > li:first-child::before { top: 13px; }
+/* Aparte después de la lista (el estimador): cierra la lista con un filete, en gris de 16 px. */
+.doc-cuerpo .doc-aparte { margin-top: 0; padding-top: 14px; border-top: 1px solid var(--linea); font-size: 16px; line-height: 1.55; color: var(--mut); }
+/* Tabla «Servicio · Para qué · Dónde». En el celular cada fila es una ficha: el servicio, debajo el lugar en mono
+   verde y después el «para qué» (td.para-que); los encabezados quedan para lectores de pantalla. Desde 720 px,
+   tabla de 3 columnas con filetes finos. */
+.doc-tabla { min-width: 0; }
+.doc-tabla table { width: 100%; border-collapse: collapse; }
+.doc-tabla tbody th { font: 700 20px/1.2 var(--tit); font-stretch: 104%; letter-spacing: -.01em; color: var(--azul); text-align: left; }
+.doc-tabla td { color: var(--cuerpo); font-size: 17px; line-height: 1.55; text-align: left; }
+@media (max-width: 719px) {
+  .doc-tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .doc-tabla tbody tr { display: grid; row-gap: 4px; padding: 14px 0 16px; border-top: 1px solid var(--linea); }
+  .doc-tabla tbody tr:first-child { padding-top: 0; border-top: 0; }
+  .doc-tabla th, .doc-tabla td { display: block; padding: 0; }
+  .doc-tabla .donde { grid-row: 2; }
+  .doc-tabla .para-que { grid-row: 3; margin-top: 2px; }
+}
+@media (min-width: 720px) {
+  .doc-tabla table { table-layout: fixed; }
+  .doc-tabla thead th {
+    padding: 0 20px 10px 0; border-bottom: 2px solid var(--azul); text-align: left; vertical-align: bottom;
+    font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--verde);
+  }
+  .doc-tabla thead th:nth-child(1) { width: 21%; }
+  .doc-tabla thead th:nth-child(3) { width: 23%; }
+  .doc-tabla tbody th, .doc-tabla td { padding: 16px 20px 18px 0; border-bottom: 1px solid var(--linea); vertical-align: baseline; }
+  .doc-tabla tr > :last-child { padding-right: 0; }
+}
+@media (min-width: 1000px) {
+  .doc-legal { padding: 56px 0 88px; }
+  .doc-art { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--canal); padding: 26px 0 30px; }
+  .doc-num { grid-column: 1; font-size: 46px; }
+  .doc-art h2 { grid-column: 2 / span 3; font-size: 25px; }
+  .doc-cuerpo { grid-column: 5 / -1; grid-row: 1; }
+}
+/* Cifra grande dentro de un dibujo (.sld text.cifra, la 404): Archivo condensada verde, como los números de
+   sección; es el único texto del dibujo que no va en mono. */
+.sld text.cifra { font: 800 64px/1 var(--tit); font-stretch: 62%; letter-spacing: -.01em; fill: var(--verde); }
+
+/* ---------- carrusel (.carrusel) · común, al final para ganar a la grilla de cada pieza ----------
+   Varias láminas en una fila con desplazamiento horizontal y encastre: una entera y el borde de la siguiente a
+   la vista (plan, 3.4: «en el celular, carrusel horizontal si hay varias»). Llega a los bordes de la pantalla
+   sin desbordar la página. Hasta 719 px. La variante .hasta-1000 sigue en carrusel en la tableta (las 3
+   configuraciones de solar: en 3 columnas sus dibujos quedarían ilegibles). Lo usan la guía (.laminas),
+   estudios (.ec-piezas) y solar (.configs). */
+@media (max-width: 719px) {
+  /* position: relative: lo que vaya oculto con .oculto (posición absoluta) queda dentro del carrusel y no
+     desborda la página. */
+  .carrusel {
+    position: relative;
+    display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(88%, 340px); gap: 14px;
+    margin-inline: calc(-1 * var(--margen)); padding: 2px var(--margen) 16px; scroll-padding-inline: var(--margen);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  }
+  .carrusel > * { scroll-snap-align: start; }
+  /* El carrusel llega a los bordes de la pantalla: con tabindex="0", su contorno de foco va por dentro. */
+  .carrusel:focus-visible { outline-offset: -3px; }
+}
+@media (min-width: 720px) and (max-width: 999px) {
+  .carrusel.hasta-1000 {
+    position: relative;
+    display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(86%, 340px); gap: 16px;
+    margin-inline: calc(-1 * var(--margen)); padding: 2px var(--margen) 16px; scroll-padding-inline: var(--margen);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  }
+  .carrusel.hasta-1000 > * { scroll-snap-align: start; }
+  .carrusel.hasta-1000:focus-visible { outline-offset: -3px; }
 }
 
 /* ---------- movimiento ---------- */

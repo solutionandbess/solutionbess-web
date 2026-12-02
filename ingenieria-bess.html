@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@800&display=swap">
 <link rel="stylesheet" href="/estilos.css">
 <script src="/js/base.js" defer></script>
+<script src="/js/usos.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,7 +39,7 @@
       "name": "Ingeniería de proyectos de almacenamiento con baterías (BESS)",
       "description": "Ingeniería de proyectos de almacenamiento con baterías (BESS) en Latinoamérica: dimensionamiento, conexión, especificación y comparación de ofertas.",
       "inLanguage": "es",
-      "dateModified": "2026-11-30",
+      "dateModified": "2026-12-02",
       "isPartOf": {
         "@id": "https://solutionandbess.com/#sitio"
       },
@@ -54,7 +55,7 @@
       "@id": "https://solutionandbess.com/ingenieria-bess#servicio",
       "name": "Ingeniería de proyectos de almacenamiento con baterías (BESS)",
       "serviceType": "Ingeniería de sistemas de almacenamiento de energía con baterías",
-      "description": "Caso de uso y dimensionamiento, ingeniería conceptual, básica y de detalle, estudios de conexión, especificación técnica, comparación de ofertas y apoyo en pruebas y puesta en marcha de sistemas BESS.",
+      "description": "Caso de uso y dimensionamiento, ingeniería conceptual, básica y de detalle, criterios de seguridad, estudios de conexión, especificación técnica, comparación de ofertas y revisión de los protocolos y resultados de las pruebas de sistemas BESS.",
       "url": "https://solutionandbess.com/ingenieria-bess",
       "provider": {
         "@type": "Organization",
@@ -94,34 +95,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "¿Qué incluye la ingeniería de un BESS?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Según la etapa: el caso de uso y el dimensionamiento, la ingeniería conceptual y básica (arquitectura, diagrama unifilar y disposición de equipos), los estudios de conexión, la especificación técnica y la comparación de ofertas, y el apoyo en la obra, las pruebas y la puesta en marcha. Puedes contratar una etapa o varias."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué diferencia hay entre un BESS y un SAE?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Un BESS es un tipo de SAE. SAE (sistema de almacenamiento de energía) es el término de la normativa chilena e incluye otras tecnologías, como el bombeo hidráulico; BESS es la sigla en inglés de un sistema de almacenamiento con baterías. En Colombia la norma habla de SAEB."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué diferencia hay entre un BESS stand-alone y uno junto a una planta solar?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Un BESS stand-alone se conecta únicamente a la red y opera según las reglas del mercado o de su contrato. Uno junto a una planta solar comparte con ella el punto de conexión y puede guardar la energía que la planta no puede inyectar. Cambian la conexión, la operación y el régimen comercial, según el país."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "¿De qué tamaño debe ser la batería?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Depende de para qué la uses y de cómo es tu consumo o tu generación. Para recortar un pico corto de demanda máxima, el punto de partida habitual es de 1 a 2 horas. Si tu tarifa o tu contrato cobra la demanda en horas de punta, la batería tiene que sostener la descarga durante toda esa ventana (en Chile, cuatro horas por la tarde), y la duración puede acercarse a 4 horas. La energía instalada se elige algo mayor que la útil, para seguir entregándola con los años."
+            "text": "Depende del uso y de tu consumo o generación. Para recortar un pico corto, se parte de 1 a 2 horas. Si se cobra la demanda en horas de punta (en Chile, 4 horas por la tarde), la duración puede acercarse a 4 horas. La energía instalada se elige mayor que la útil, para sostenerla con los años."
           }
         },
         {
@@ -134,10 +111,26 @@
         },
         {
           "@type": "Question",
+          "name": "¿Qué diferencia hay entre un BESS stand-alone y uno junto a una planta solar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un BESS stand-alone se conecta únicamente a la red y opera según las reglas del mercado o de su contrato. Uno junto a una planta solar comparte con ella el punto de conexión y puede guardar la energía que la planta no puede inyectar. Cambian la conexión, la operación y el régimen comercial, según el país."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué diferencia hay entre un BESS y un SAE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un BESS es un tipo de SAE. SAE (sistema de almacenamiento de energía) es el término de la normativa chilena e incluye otras tecnologías, como el bombeo hidráulico; BESS es la sigla en inglés de un sistema de almacenamiento con baterías. En Colombia la norma habla de SAEB."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "¿Qué normas se usan como referencia para diseñar un BESS?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Según el país y el proyecto: IEC 62933-5-2, IEC 62619, IEC 63056, UL 9540, UL 9540A, UL 1973 y NFPA 855 para la seguridad de baterías y sistemas, e IEEE 1547, IEEE 2800 o la norma técnica de cada país para la conexión. Son marcos de diseño, no certificaciones de nuestra firma."
+            "text": "Según el país y el proyecto: IEC 62933-5-2, IEC 62619, IEC 63056, UL 9540, UL 9540A, UL 1973 y NFPA 855 para la seguridad de baterías y sistemas, e IEEE 1547 o IEEE 2800 para la conexión. Son marcos de diseño, no certificaciones de nuestra firma. Además, el proyecto debe cumplir la norma de conexión que exige cada país."
           }
         }
       ]
@@ -148,6 +141,17 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
+<!-- Simbología eléctrica propia (IEC), la misma de la guía, para el dibujo de la cabecera -->
+<svg class="simbolos" width="0" height="0" aria-hidden="true" focusable="false">
+ <defs>
+  <g id="s-int"><path d="M0 0V8M-3.6 4.4l7.2 7.2M3.6 4.4l-7.2 7.2M0 34V26L-9.5 9.5"/></g>
+  <g id="s-sec"><path d="M0 0V8M-5 8H5M0 34V26L-9.5 9.5"/></g>
+  <g id="s-tr"><path d="M0 0V5M0 39V44"/><circle cx="0" cy="15" r="10"/><circle cx="0" cy="29" r="10"/></g>
+  <g id="s-inv"><rect class="relleno" x="-20" y="-20" width="40" height="40"/><path d="M-20 20L20 -20M-14 -12h10M4 11q2.5 -5 5 0t5 0"/><path d="M-14 -8h10" stroke-dasharray="2.5 1.25"/></g>
+  <g id="s-bat"><path d="M-9 -10H9M-9 5H9"/><path d="M-4.5 -5H4.5M-4.5 10H4.5" stroke-width="3.2"/><path d="M0 -5V5" stroke-dasharray="1.6 2.2"/></g>
+ </defs>
+</svg>
+<!-- comun:cabecera -->
 <header class="barra solida estatica" id="barra">
  <div class="barra-fila">
   <a class="marca" href="/" aria-label="Solution &amp; BESS, inicio">
@@ -171,211 +175,274 @@
   </a>
 
   <nav class="menu" aria-label="Navegación principal">
-   <a href="/#proyectos">Proyectos</a>
-   <a href="/ingenieria">Ingeniería</a>
+   <a href="/#servicios">Servicios</a>
+   <a href="/ingenieria">Guía de ingeniería</a>
    <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
   </nav>
 
-  <a class="boton chico barra-boton" href="/#f-nombre" aria-label="Cuéntanos tu proyecto"><span class="bb-l">Cuéntanos tu proyecto</span><span class="bb-c">Tu proyecto</span></a>
+  <a class="boton chico barra-boton" href="/#contacto" aria-label="Cuéntanos tu proyecto"><span class="bb-l">Cuéntanos tu proyecto</span><span class="bb-c">Tu proyecto</span></a>
 
   <details class="menu-movil">
    <summary><span class="rayas" aria-hidden="true"></span>Menú</summary>
    <nav class="menu-movil-panel" aria-label="Navegación móvil">
-    <a href="/#proyectos">Proyectos</a>
-    <a href="/ingenieria">Ingeniería</a>
+    <a href="/#servicios">Servicios</a>
+    <a href="/ingenieria">Guía de ingeniería</a>
     <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
-    <a class="boton" href="/#f-nombre">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a>
+    <a class="boton" href="/#contacto">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a>
    </nav>
   </details>
  </div>
 </header>
+<!-- /comun:cabecera -->
 
 <main id="contenido">
-<section class="seccion seccion-breve fondo-suave" aria-labelledby="t-servicio">
+
+<!-- ================= CABECERA INTERIOR ================= -->
+<section class="cab-int" aria-labelledby="t-pagina">
  <div class="reticula">
-  <div>
-   <h1 class="tit" id="t-servicio">Ingeniería de proyectos de almacenamiento con baterías (BESS)</h1>
-   <p class="entrada">En Solution &amp; BESS hacemos la ingeniería de proyectos de almacenamiento de energía con baterías (BESS) para empresas, desarrolladores, distribuidoras e inversionistas. Definimos la solución de almacenamiento que conviene a tu proyecto: para qué sirve la batería, de qué tamaño, cómo se conecta y cómo se compra, ya sea sola (<i lang="en">stand-alone</i>) o junto a una planta solar. Trabajamos desde Chile para proyectos en Latinoamérica, de un gabinete industrial a una planta a escala de red.</p>
+  <div class="cab-int-texto">
+   <p class="ceja">Servicio · Desde Chile para Latinoamérica</p>
+   <h1 id="t-pagina">Ingeniería BESS: almacenamiento con baterías</h1>
+   <p class="bajada">Definimos para qué sirve la batería, de qué tamaño, cómo se conecta y cómo se compra, sola (<i lang="en">stand-alone</i>) o junto a una planta solar.</p>
+   <div class="acciones">
+    <a class="boton" href="/#contacto">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a>
+    <a class="enlace" href="/ingenieria#estimador">Estima el tamaño de tu&nbsp;batería&nbsp;<span aria-hidden="true">→</span></a>
+   </div>
   </div>
-  <nav class="guia-enlaces" aria-label="En esta página">
-   <a class="enlace" href="#alcance">Qué incluye</a>
-   <a class="enlace" href="#usos">Usos de una batería</a>
-   <a class="enlace" href="#etapas">Etapas de la ingeniería</a>
-   <a class="enlace" href="#datos">Datos para empezar</a>
-   <a class="enlace" href="#preguntas">Preguntas frecuentes</a>
-  </nav>
+  <figure class="cab-int-fig">
+   <figcaption class="cab-int-cab"><span>Esquema de conexión</span><span>Sin escala</span></figcaption>
+   <!-- Dibujo de compu: de los contenedores al punto de conexión, de arriba abajo -->
+   <svg class="sld dib-ancho" viewBox="0 12 576 410" role="img" aria-label="Esquema de un sistema de baterías conectado a la red. Tres contenedores de baterías se unen en corriente continua y llegan al conversor (PCS). De ahí, un transformador de baja a media tensión, un interruptor de media tensión y la medición llevan al punto de conexión con la red. El sistema de gestión de energía (EMS) coordina las baterías, el conversor y la medición.">
+    <g class="zona"><rect x="24" y="40" width="312" height="166" rx="2"/></g>
+    <g class="senal">
+     <path d="M446 250V87H316M446 172H200M446 284V334H244"/>
+     <rect class="relleno" x="380" y="250" width="132" height="34" rx="2"/>
+     <text class="grupo" x="446" y="271" text-anchor="middle">EMS · CONTROL</text>
+     <text x="344" y="80">BMS</text>
+    </g>
+    <g class="pot">
+     <rect class="cont" x="44" y="56" width="80" height="62" rx="3"/>
+     <rect class="cont" x="140" y="56" width="80" height="62" rx="3"/>
+     <rect class="cont" x="236" y="56" width="80" height="62" rx="3"/>
+     <path class="cont" d="M44 64H124M140 64H220M236 64H316"/>
+     <use href="#s-bat" x="84" y="87"/><use href="#s-bat" x="180" y="87"/><use href="#s-bat" x="276" y="87"/>
+     <path d="M84 97V140M180 97V140M276 97V140M180 140V152M180 192V228M180 272V282M180 316V360M180 376V412M172.5 403L180 412L187.5 403"/>
+     <path class="barra-bt" d="M70 140H290"/>
+     <use href="#s-inv" x="180" y="172"/>
+     <use href="#s-tr" x="180" y="228"/>
+     <use href="#s-int" x="180" y="282"/>
+     <circle cx="180" cy="334" r="5.5"/>
+     <path d="M185.5 334H204M191 338.5l3 -9M195.5 338.5l3 -9"/>
+     <rect class="relleno" x="204" y="322" width="40" height="24"/>
+     <circle cx="180" cy="368" r="8"/><circle class="oro" cx="180" cy="368" r="3.2"/>
+    </g>
+    <g class="rot">
+     <text class="grupo" x="24" y="30">CONTENEDORES DE BATERÍAS</text>
+     <text x="150" y="176" text-anchor="end">CONVERSOR (PCS)</text>
+     <text x="160" y="254" text-anchor="end">TRANSFORMADOR BT/MT</text>
+     <text x="160" y="303" text-anchor="end">INTERRUPTOR MT</text>
+     <text x="160" y="338" text-anchor="end">MEDICIÓN</text>
+     <text x="224" y="338" text-anchor="middle">kWh</text>
+     <text class="fuerte" x="160" y="372" text-anchor="end">PUNTO DE CONEXIÓN</text>
+     <text x="160" y="408" text-anchor="end">A LA RED</text>
+    </g>
+    <g class="leyenda">
+     <path d="M380 372H412"/><text x="424" y="376">POTENCIA</text>
+     <path class="senal-l" d="M380 394H412"/><text x="424" y="398">CONTROL Y MEDICIÓN</text>
+    </g>
+   </svg>
+   <!-- Dibujo de celular: la misma cadena, de izquierda a derecha y más baja -->
+   <svg class="sld dib-angosto" viewBox="0 0 358 170" role="img" aria-label="Esquema de un sistema de baterías conectado a la red. Dos contenedores de baterías llegan en corriente continua al conversor (PCS) y de ahí, por un transformador y un interruptor, al punto de conexión con la red.">
+    <g class="zona"><rect x="4" y="24" width="112" height="140" rx="2"/></g>
+    <g class="pot">
+     <rect class="cont" x="16" y="34" width="60" height="50" rx="3"/>
+     <rect class="cont" x="16" y="102" width="60" height="50" rx="3"/>
+     <path class="cont" d="M16 41H76M16 109H76"/>
+     <use href="#s-bat" x="46" y="61"/><use href="#s-bat" x="46" y="129"/>
+     <path d="M76 61H96M76 129H96M96 95H124M164 95H180M224 95H236M270 95H300M316 95H346M337 87.5L346 95L337 102.5"/>
+     <path class="barra-bt" d="M96 52V138"/>
+     <use href="#s-inv" x="144" y="95"/>
+     <use href="#s-tr" transform="translate(180 95) rotate(-90)"/>
+     <use href="#s-int" transform="translate(236 95) rotate(-90)"/>
+     <circle cx="308" cy="95" r="8"/><circle class="oro" cx="308" cy="95" r="3.2"/>
+    </g>
+    <g class="rot">
+     <text class="grupo" x="4" y="15">BATERÍAS</text>
+     <text x="144" y="64" text-anchor="middle">PCS</text>
+     <text x="253" y="64" text-anchor="middle">INTERRUPTOR</text>
+     <text x="354" y="72" text-anchor="end">RED</text>
+     <text x="202" y="132" text-anchor="middle">TRANSFORMADOR</text>
+     <text class="fuerte" x="354" y="124" text-anchor="end">PUNTO DE</text>
+     <text class="fuerte" x="354" y="138" text-anchor="end">CONEXIÓN</text>
+    </g>
+   </svg>
+  </figure>
  </div>
 </section>
 
+<!-- ================= 01 QUÉ HACEMOS ================= -->
 <section class="seccion" id="alcance" aria-labelledby="t-alcance">
  <div class="reticula cabecera">
   <p class="num" aria-hidden="true">01</p>
-  <p class="etiqueta">Alcance</p>
   <h2 class="tit" id="t-alcance">Qué incluye la ingeniería de un BESS</h2>
-  <p class="entrada">Puedes contratar una etapa o toda la ingeniería del BESS. Cada encargo se cotiza por separado y cierra con entregables por escrito.</p>
+  <p class="entrada">Puedes contratar un encargo o toda la ingeniería del BESS.</p>
  </div>
  <div class="reticula">
-  <ol class="encargos">
-   <li>
-    <h3>Caso de uso y dimensionamiento</h3>
-    <p>Qué hará la batería en tu proyecto y qué potencia (MW) y energía (MWh) necesita, considerando los ciclos por día y la degradación esperada.</p>
-    <ul class="entregas" aria-label="Entregas típicas"><li>Memoria de dimensionamiento</li><li>Alternativas comparadas</li></ul>
-   </li>
-   <li>
-    <h3>Ingeniería conceptual y básica</h3>
-    <p>Arquitectura, acople en corriente continua o alterna, conversor (PCS), transformación, diagrama unifilar y disposición de contenedores o gabinetes.</p>
-    <ul class="entregas" aria-label="Entregas típicas"><li>Diagrama unifilar</li><li>Planos y memorias</li><li>Bases de diseño</li></ul>
-   </li>
-   <li>
-    <h3>Conexión a la red</h3>
-    <p>Los estudios y requisitos que pida el operador o la distribuidora para conectar el BESS: flujos, cortocircuito, protecciones y, en proyectos a escala de red, la respuesta del conversor.</p>
-    <ul class="entregas" aria-label="Entregas típicas"><li>Informes de estudio</li><li>Expediente de conexión</li></ul>
-   </li>
-   <li>
-    <h3>Especificación técnica y apoyo en la compra</h3>
-    <p>Pliego técnico de baterías, conversor y sistema de gestión de energía (EMS), consultas a fabricantes y comparación de ofertas con criterios iguales para todas.</p>
-    <ul class="entregas" aria-label="Entregas típicas"><li>Pliego técnico</li><li>Matriz de comparación</li><li>Recomendación</li></ul>
-   </li>
-   <li>
-    <h3>Seguridad y normas de referencia</h3>
-    <p>Criterios de seguridad de las baterías y del sistema según el país y el proyecto, con normas internacionales como referencia de diseño.</p>
-    <ul class="entregas" aria-label="Entregas típicas"><li>Criterios de diseño</li><li>Requisitos del pliego</li></ul>
-   </li>
-   <li>
-    <h3>Detalle, obra y puesta en marcha</h3>
-    <p>Planos para construir, apoyo durante la obra, pruebas en fábrica y en sitio, y habilitación ante el operador cuando corresponde.</p>
-    <ul class="entregas" aria-label="Entregas típicas"><li>Planos para construir</li><li>Protocolos y actas de prueba</li></ul>
-   </li>
-  </ol>
+  <ul class="hacemos">
+   <li><h3>Caso de uso y dimensionamiento</h3><p>Qué hará la batería y qué potencia (MW) y energía (MWh) necesita con los años.</p></li>
+   <li><h3>Ingeniería conceptual y básica</h3><p>Arquitectura, acople, conversor y unifilar. Sirve para decidir, estimar costos, licitar y tramitar la conexión.</p></li>
+   <li><h3>Seguridad</h3><p>Criterios de seguridad de las baterías y del sistema, y sus requisitos en el pliego.</p></li>
+   <li><h3>Conexión a la red</h3><p>Flujos de carga, cortocircuito y protecciones que pidan el operador o la distribuidora.</p></li>
+   <li><h3>Especificación y compra</h3><p>Pliego de baterías, conversor y EMS. Respondemos las consultas de los fabricantes y comparamos ofertas.</p></li>
+   <li><h3>Ingeniería de detalle y pruebas</h3><p>Planos y memorias de cálculo para construir y licitar. Revisamos protocolos y resultados de pruebas.</p></li>
+  </ul>
+  <p class="entregables"><span>Entregables</span>Memoria de dimensionamiento · Diagrama&nbsp;unifilar · Pliego&nbsp;técnico · Planos para&nbsp;construir</p>
+  <p class="nota-unica">Cada encargo se cotiza por separado. El acompañamiento en terreno se define en cada propuesta.</p>
  </div>
 </section>
 
+<!-- ================= 02 USOS (componente de la guía: js/usos.js) ================= -->
 <section class="seccion fondo-suave" id="usos" aria-labelledby="t-usos">
  <div class="reticula cabecera">
   <p class="num" aria-hidden="true">02</p>
-  <p class="etiqueta">Usos</p>
   <h2 class="tit" id="t-usos">Para qué sirve una batería en tu proyecto</h2>
-  <p class="entrada">Cada uso cambia el tamaño, la operación y el negocio de la batería. Estos son los que más se estudian en Chile y en Argentina.</p>
+  <p class="entrada">Cada uso cambia el tamaño, la operación y el negocio de la batería.</p>
  </div>
  <div class="reticula">
-  <ul class="encargos">
-   <li><h3>Recorte de punta (<i lang="en">peak shaving</i>)</h3><p>Baja la demanda que registra el medidor en los horarios que se cobran: en Chile, la demanda máxima leída o la demanda en horas de punta; en Argentina, la potencia contratada en pico. La ingeniería fija la potencia, la duración y el umbral de descarga.</p></li>
-   <li><h3>Desplazamiento de energía</h3><p>Guarda energía en los bloques horarios baratos y la usa en los caros, o compra y vende en el mercado mayorista donde está permitido. Se definen los ciclos por día, la energía útil y la degradación esperada.</p></li>
-   <li><h3>Solar con almacenamiento</h3><p>Aprovecha la energía solar que se perdería por límites de inyección o por vertimiento, y la entrega cuando más vale. Se definen el acople y la relación entre la potencia solar y la de la batería.</p></li>
-   <li><h3>Respaldo de cargas críticas</h3><p>Sostiene los procesos que no toleran cortes. Se definen las cargas críticas, la autonomía, el tiempo de transferencia y si el sistema opera en isla.</p></li>
-   <li><h3>Servicios de red</h3><p>Control de frecuencia y de tensión donde la regulación lo remunera; en Chile, como servicios complementarios. Se define si el conversor sigue a la red (<i lang="en">grid-following</i>) o la forma (<i lang="en">grid-forming</i>), y las pruebas de habilitación.</p></li>
-  </ul>
-  <p class="cta-linea"><a class="enlace" href="/ingenieria#usos">Ver cómo opera cada uso en la guía <span aria-hidden="true">→</span></a></p>
+  <div class="usos" data-usos>
+
+   <section class="uso" id="uso-recorte" data-uso>
+    <div class="uso-texto">
+     <h3>Recorte de punta</h3>
+     <p class="alias">También se dice <i lang="en">peak shaving</i>.</p>
+     <dl>
+      <div><dt>Qué hace</dt><dd>Busca bajar la demanda que registra el medidor en los horarios que se cobran.</dd></div>
+      <div><dt>Qué definimos</dt><dd>Potencia, duración y umbral de descarga.</dd></div>
+     </dl>
+    </div>
+    <figure class="viz" data-viz="recorte" hidden>
+     <p class="viz-titulo">Demanda de una planta durante un día <span>kW</span></p>
+    </figure>
+   </section>
+
+   <section class="uso" id="uso-desplazamiento" data-uso>
+    <div class="uso-texto">
+     <h3>Desplazamiento de energía</h3>
+     <dl>
+      <div><dt>Qué hace</dt><dd>Guarda energía en los bloques horarios baratos y la usa en los caros, o compra y vende en el mercado mayorista donde está permitido.</dd></div>
+      <div><dt>Qué definimos</dt><dd>Ciclos por día, energía útil y degradación esperada.</dd></div>
+     </dl>
+    </div>
+    <figure class="viz" data-viz="desplazamiento" hidden>
+     <p class="viz-titulo">Compra de energía a la red durante un día <span>kW</span></p>
+    </figure>
+   </section>
+
+   <section class="uso" id="uso-solar" data-uso>
+    <div class="uso-texto">
+     <h3>Solar con almacenamiento</h3>
+     <dl>
+      <div><dt>Qué hace</dt><dd>Guarda la energía solar que se perdería por límites de inyección o por vertimiento, y la entrega más tarde.</dd></div>
+      <div><dt>Qué definimos</dt><dd>El acople y la relación entre la potencia solar y la de la batería.</dd></div>
+     </dl>
+    </div>
+    <figure class="viz" data-viz="solar" hidden>
+     <p class="viz-titulo">Parque solar con límite de inyección <span>MW</span></p>
+    </figure>
+   </section>
+
+   <section class="uso" id="uso-respaldo" data-uso>
+    <div class="uso-texto">
+     <h3>Respaldo y continuidad</h3>
+     <dl>
+      <div><dt>Qué hace</dt><dd>Sostiene los procesos que no toleran cortes.</dd></div>
+      <div><dt>Qué definimos</dt><dd>Cargas críticas, autonomía, tiempo de transferencia y operación en isla.</dd></div>
+     </dl>
+    </div>
+    <figure class="viz" data-viz="respaldo" hidden>
+     <p class="viz-titulo">Suministro a la carga crítica durante un corte <span>kW</span></p>
+    </figure>
+   </section>
+
+   <section class="uso" id="uso-red" data-uso>
+    <div class="uso-texto">
+     <h3>Servicios de red</h3>
+     <dl>
+      <div><dt>Qué hace</dt><dd>Control de frecuencia y de tensión donde la regulación lo remunera; en Chile, como servicios complementarios.</dd></div>
+      <div><dt>Qué definimos</dt><dd>Si el conversor sigue a la red (<i lang="en">grid-following</i>) o la forma (<i lang="en">grid-forming</i>), y los requisitos de las pruebas del operador.</dd></div>
+     </dl>
+    </div>
+    <figure class="viz" data-viz="red" hidden>
+     <p class="viz-titulo">Frecuencia del sistema tras la salida de una central <span>desviación en Hz</span></p>
+    </figure>
+   </section>
+
+  </div>
+  <p class="nota-unica">Curvas ilustrativas: no corresponden a un cliente, a un sistema real ni a un resultado garantizado.</p>
  </div>
 </section>
 
-<section class="seccion" id="etapas" aria-labelledby="t-etapas">
- <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">03</p>
-  <p class="etiqueta">Etapas</p>
-  <h2 class="tit" id="t-etapas">Qué define cada etapa de la ingeniería de un BESS</h2>
-  <p class="entrada">La revisión inicial es previa al contrato y termina con una propuesta. Después, cada etapa precisa más el proyecto.</p>
- </div>
- <div class="reticula">
-  <ol class="encargos">
-   <li>
-    <h3>Ingeniería conceptual</h3>
-    <p>Uso, potencia y energía, acople en alterna o en continua, ubicación y punto de conexión. Sirve para decidir si seguir y estimar el costo.</p>
-    <ul class="entregas" aria-label="Entregas típicas"><li>Memoria de dimensionamiento</li><li>Arquitectura</li></ul>
-   </li>
-   <li>
-    <h3>Ingeniería básica</h3>
-    <p>Diagrama unifilar, disposición de equipos, criterios de seguridad y de protecciones, y especificación principal. Sirve para cotizar, licitar y tramitar la conexión.</p>
-    <ul class="entregas" aria-label="Entregas típicas"><li>Bases de diseño</li><li>Pliego técnico</li></ul>
-   </li>
-   <li>
-    <h3>Ingeniería de detalle</h3>
-    <p>Planos para construir, memorias de cálculo, listas de materiales y protocolos de prueba. Sirve para construir y poner en marcha.</p>
-    <ul class="entregas" aria-label="Entregas típicas"><li>Planos para construir</li><li>Protocolos de prueba</li></ul>
-   </li>
-  </ol>
-  <p class="cta-linea"><a class="enlace" href="/ingenieria#metodo">Ver las seis etapas de un proyecto en la guía <span aria-hidden="true">→</span></a></p>
- </div>
-</section>
-
-<section class="seccion fondo-suave" id="datos" aria-labelledby="t-datos">
- <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">04</p>
-  <p class="etiqueta">Para empezar</p>
-  <h2 class="tit" id="t-datos">Qué datos sirven para dimensionar una batería</h2>
-  <p class="entrada">Si te falta algo, empezamos con lo que tengas.</p>
- </div>
- <div class="reticula">
-  <ul class="encargos">
-   <li><h3>Si eres una empresa</h3><p>El perfil de consumo de un año, idealmente cada 15 minutos, las facturas, la tarifa o el contrato y la potencia conectada.</p></li>
-   <li><h3>Si desarrollas un parque o una planta</h3><p>Ubicación y punto de conexión, potencia prevista, etapa del proyecto y, si existen, el perfil de generación y el límite de inyección.</p></li>
-  </ul>
-  <p class="cta-linea"><a class="enlace" href="/ingenieria#estimador">Estima el tamaño de tu batería <span aria-hidden="true">→</span></a></p>
- </div>
-</section>
-
+<!-- ================= 03 PREGUNTAS ================= -->
 <section class="seccion" id="preguntas" aria-labelledby="t-preguntas">
  <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">05</p>
-  <p class="etiqueta">Preguntas</p>
-  <h2 class="tit" id="t-preguntas">Preguntas frecuentes sobre ingeniería BESS</h2>
+  <p class="num" aria-hidden="true">03</p>
+  <h2 class="tit" id="t-preguntas">Preguntas frecuentes</h2>
  </div>
  <div class="reticula">
   <div class="faq">
-   <details open>
-    <summary>¿Qué incluye la ingeniería de un BESS?</summary>
-    <p>Según la etapa: el caso de uso y el dimensionamiento, la ingeniería conceptual y básica (arquitectura, diagrama unifilar y disposición de equipos), los estudios de conexión, la especificación técnica y la comparación de ofertas, y el apoyo en la obra, las pruebas y la puesta en marcha. Puedes contratar una etapa o varias.</p>
+   <details>
+    <summary><span>¿De qué tamaño debe ser la batería?</span></summary>
+    <p>Depende del uso y de tu consumo o generación. Para recortar un pico corto, se parte de 1 a 2 horas. Si se cobra la demanda en horas de punta (en Chile, 4 horas por la tarde), la duración puede acercarse a 4 horas. La energía instalada se elige mayor que la útil, para sostenerla con los años.</p>
    </details>
-   <details open>
-    <summary>¿Qué diferencia hay entre un BESS y un SAE?</summary>
-    <p>Un BESS es un tipo de SAE. SAE (sistema de almacenamiento de energía) es el término de la normativa chilena e incluye otras tecnologías, como el bombeo hidráulico; BESS es la sigla en inglés de un sistema de almacenamiento con baterías. En Colombia la norma habla de SAEB.</p>
-   </details>
-   <details open>
-    <summary>¿Qué diferencia hay entre un BESS <i lang="en">stand-alone</i> y uno junto a una planta solar?</summary>
-    <p>Un BESS <i lang="en">stand-alone</i> se conecta únicamente a la red y opera según las reglas del mercado o de su contrato. Uno junto a una planta solar comparte con ella el punto de conexión y puede guardar la energía que la planta no puede inyectar. Cambian la conexión, la operación y el régimen comercial, según el país.</p>
-   </details>
-   <details open>
-    <summary>¿De qué tamaño debe ser la batería?</summary>
-    <p>Depende de para qué la uses y de cómo es tu consumo o tu generación. Para recortar un pico corto de demanda máxima, el punto de partida habitual es de 1 a 2 horas. Si tu tarifa o tu contrato cobra la demanda en horas de punta, la batería tiene que sostener la descarga durante toda esa ventana (en Chile, cuatro horas por la tarde), y la duración puede acercarse a 4 horas. La energía instalada se elige algo mayor que la útil, para seguir entregándola con los años.</p>
-   </details>
-   <details open>
-    <summary>¿Cuánto dura una batería?</summary>
+   <details>
+    <summary><span>¿Cuánto dura una batería?</span></summary>
     <p>La capacidad útil baja con los años y con los ciclos. Cuánto y cuándo depende de la química, la temperatura, la profundidad de descarga y los ciclos por día; la garantía de cada fabricante lo fija para un uso determinado. Por eso el dimensionamiento considera una reserva de energía y las garantías se comparan año a año.</p>
    </details>
-   <details open>
-    <summary>¿Qué normas se usan como referencia para diseñar un BESS?</summary>
-    <p>Según el país y el proyecto: IEC 62933-5-2, IEC 62619, IEC 63056, UL 9540, UL 9540A, UL 1973 y NFPA 855 para la seguridad de baterías y sistemas, e IEEE 1547, IEEE 2800 o la norma técnica de cada país para la conexión. Son marcos de diseño, no certificaciones de nuestra firma.</p>
+   <details>
+    <summary><span>¿Qué diferencia hay entre un BESS <i lang="en">stand-alone</i> y uno junto a una planta solar?</span></summary>
+    <p>Un BESS <i lang="en">stand-alone</i> se conecta únicamente a la red y opera según las reglas del mercado o de su contrato. Uno junto a una planta solar comparte con ella el punto de conexión y puede guardar la energía que la planta no puede inyectar. Cambian la conexión, la operación y el régimen comercial, según el país.</p>
+   </details>
+   <details>
+    <summary><span>¿Qué diferencia hay entre un BESS y un SAE?</span></summary>
+    <p>Un BESS es un tipo de SAE. SAE (sistema de almacenamiento de energía) es el término de la normativa chilena e incluye otras tecnologías, como el bombeo hidráulico; BESS es la sigla en inglés de un sistema de almacenamiento con baterías. En Colombia la norma habla de SAEB.</p>
+   </details>
+   <details>
+    <summary><span>¿Qué normas se usan como referencia para diseñar un BESS?</span></summary>
+    <p>Según el país y el proyecto: IEC 62933-5-2, IEC 62619, IEC 63056, UL 9540, UL 9540A, UL 1973 y NFPA 855 para la seguridad de baterías y sistemas, e IEEE 1547 o IEEE 2800 para la conexión. Son marcos de diseño, no certificaciones de nuestra firma. Además, el proyecto debe cumplir la norma de conexión que exige cada país.</p>
    </details>
   </div>
-  <p class="cta-linea">Más preguntas sobre baterías, potencia y energía. <a class="enlace" href="/ingenieria#preguntas">Ver las preguntas frecuentes de la guía <span aria-hidden="true">→</span></a></p>
  </div>
 </section>
 
-<section class="seccion seccion-breve fondo-suave" aria-labelledby="t-otros">
+<!-- ================= CIERRE ================= -->
+<section class="seccion fondo-azul cierre" id="hablemos" aria-labelledby="t-cierre">
  <div class="reticula">
-  <h2 class="tit" id="t-otros">Otros servicios</h2>
-  <nav class="guia-enlaces" aria-label="Otros servicios">
-   <a class="enlace" href="/ingenieria-solar-fotovoltaica">Ingeniería solar fotovoltaica</a>
-   <a class="enlace" href="/sistemas-hibridos-microrredes">Sistemas híbridos y microrredes</a>
-   <a class="enlace" href="/estudios-de-conexion">Estudios de conexión a la red</a>
-   <a class="enlace" href="/especificacion-tecnica-licitaciones">Especificación técnica y licitaciones</a>
-   <a class="enlace" href="/evaluacion-tecnico-economica">Evaluación técnico-económica</a>
+  <div class="cierre-texto">
+   <h2 class="tit" id="t-cierre">¿Tienes un proyecto de baterías?</h2>
+   <p class="cierre-bajada">Cuéntanos dónde es y qué necesitas resolver. Si te falta algún dato, empezamos con lo que tengas.</p>
+   <p class="cierre-accion"><a class="boton claro" href="/#contacto">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a></p>
+  </div>
+  <div class="a-mano">
+   <h3>Qué tener a mano</h3>
+   <ul>
+    <li><b>Si eres una empresa</b> Consumo de 12 meses, idealmente cada 15 minutos, facturas, tarifa o contrato y potencia conectada.</li>
+    <li><b>Si desarrollas un parque o una planta</b> Ubicación, punto de conexión, potencia, etapa y, si existen, perfil de generación y límite de inyección.</li>
+   </ul>
+  </div>
+  <nav class="cierre-otros" aria-labelledby="t-otros">
+   <h3 class="cierre-otros-tit" id="t-otros">Otros servicios</h3>
+   <ul class="tarjetas">
+    <li><a class="tarjeta" href="/ingenieria-solar-fotovoltaica"><span class="tarjeta-tit">Solar, híbridos y microrredes</span><span class="tarjeta-txt">Plantas solares, híbridos y microrredes.</span></a></li>
+    <li><a class="tarjeta" href="/estudios-de-conexion"><span class="tarjeta-tit">Estudios de conexión</span><span class="tarjeta-txt">Los estudios que pide el operador para conectar a la red.</span></a></li>
+    <li><a class="tarjeta" href="/evaluacion-tecnico-economica"><span class="tarjeta-tit">Evaluación y licitación de equipos</span><span class="tarjeta-txt">Decidir qué conviene y comparar ofertas con los mismos criterios.</span></a></li>
+   </ul>
   </nav>
  </div>
 </section>
 
-<section class="seccion fondo-azul" id="hablemos" aria-labelledby="t-hablemos">
- <div class="reticula cabecera">
-  <p class="etiqueta">Hablemos</p>
-  <h2 class="tit" id="t-hablemos">¿Tienes un proyecto de baterías?</h2>
-  <p class="entrada">Cuéntanos dónde es y qué necesitas resolver. Puedes empezar con los datos que ya tienes. También puedes escribirnos a <!--email_off--><a href="mailto:contacto@solutionandbess.com?subject=Proyecto%20BESS">contacto@solutionandbess.com</a><!--/email_off-->.</p>
- </div>
- <div class="reticula">
-  <p class="cta-linea"><a class="boton claro" href="/#f-nombre">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a></p>
- </div>
-</section>
 </main>
 
+<!-- comun:pie -->
 <footer class="pie">
  <div class="reticula">
   <div class="pie-marca">
@@ -388,22 +455,31 @@
 <path d="M103 2 L67 78 L88 78 L73 138 L113 56 L91 56 Z" fill="#D39B22" stroke="#07121B" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>
 </svg></span>
    <p class="ln">SOLUTION <i>&amp;</i> <b>BESS</b></p>
-   <p>Solution &amp; BESS (Solution and BESS): ingeniería en energía y almacenamiento. Empresa en formación, con base en Chile.</p>
-  </div>
-  <nav class="pie-enlaces" aria-label="Enlaces del pie">
-   <a href="/">Inicio</a>
-   <a href="/#proyectos">Servicios</a>
-   <a href="/ingenieria">Ingeniería</a>
-   <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
-   <a href="/privacidad">Privacidad y cookies</a>
-  </nav>
-  <div class="pie-contacto">
+   <p>Ingeniería en energía y almacenamiento. Empresa en formación, con base en Chile.</p>
    <p><!--email_off--><a href="mailto:contacto@solutionandbess.com">contacto@solutionandbess.com</a><!--/email_off--></p>
-   <p><a href="https://www.instagram.com/solutionandbess/" target="_blank" rel="noopener">Instagram @solutionandbess</a></p>
   </div>
-  <p class="pie-nota">Imágenes de referencia con licencia de uso comercial. Ilustraciones propias. © 2026 Solution &amp; BESS.</p>
+  <nav class="pie-col pie-servicios" aria-labelledby="pie-servicios-t">
+   <p class="pie-tit" id="pie-servicios-t">Servicios</p>
+   <ul>
+    <li><a href="/ingenieria-bess">Ingeniería BESS</a></li>
+    <li><a href="/ingenieria-solar-fotovoltaica">Solar, híbridos y microrredes</a></li>
+    <li><a href="/estudios-de-conexion">Estudios de conexión</a></li>
+    <li><a href="/evaluacion-tecnico-economica">Evaluación y licitación de equipos</a></li>
+    <li><a href="/ingenieria">Guía de ingeniería</a></li>
+    <li><a href="/diagnostico-renovacion">Diagnóstico en Chile</a></li>
+   </ul>
+  </nav>
+  <nav class="pie-col pie-sitio" aria-labelledby="pie-sitio-t">
+   <p class="pie-tit" id="pie-sitio-t">Sitio</p>
+   <ul>
+    <li><a href="/privacidad">Privacidad y cookies</a></li>
+    <li><a href="https://www.instagram.com/solutionandbess/" target="_blank" rel="noopener">Instagram @solutionandbess<span class="oculto"> (se abre en otra pestaña)</span></a></li>
+   </ul>
+  </nav>
+  <p class="pie-nota">©&nbsp;2026 Solution &amp; BESS.</p>
  </div>
 </footer>
+<!-- /comun:pie -->
 
 </body>
 </html>

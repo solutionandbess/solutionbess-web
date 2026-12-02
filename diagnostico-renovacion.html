@@ -33,6 +33,24 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      "@id": "https://solutionandbess.com/diagnostico-renovacion#pagina",
+      "url": "https://solutionandbess.com/diagnostico-renovacion",
+      "name": "Diagnóstico de renovación del contrato eléctrico para clientes libres en Chile",
+      "description": "Clientes libres en Chile: revisamos contrato, facturas y potencia antes de renovar y te decimos qué negociar y si convienen baterías o solar.",
+      "inLanguage": "es-CL",
+      "dateModified": "2026-12-02",
+      "isPartOf": {
+        "@id": "https://solutionandbess.com/#sitio"
+      },
+      "about": {
+        "@id": "https://solutionandbess.com/diagnostico-renovacion#servicio"
+      },
+      "breadcrumb": {
+        "@id": "https://solutionandbess.com/diagnostico-renovacion#migas"
+      }
+    },
+    {
       "@type": "Service",
       "name": "Diagnóstico de renovación del contrato eléctrico",
       "serviceType": "Revisión de contrato eléctrico de cliente libre",
@@ -86,18 +104,10 @@
         },
         {
           "@type": "Question",
-          "name": "¿Por qué el diagnóstico es pagado?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Porque es trabajo real: leemos tu contrato y tus facturas y te entregamos un informe con recomendaciones concretas. Antes de agendar te enviamos el alcance y el valor por escrito."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "¿Necesito tener curvas de consumo o mediciones?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Para el diagnóstico basta el contrato y las últimas facturas. Si hace falta medir, te lo decimos en el informe."
+            "text": "No. Para el diagnóstico bastan el contrato y las últimas facturas."
           }
         },
         {
@@ -105,7 +115,7 @@
           "name": "¿Me van a querer vender baterías sí o sí?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Si en tu caso no conviene sumar baterías o solar, el informe lo dice."
+            "text": "No. Si en tu caso no conviene sumar baterías o solar, el informe lo dice. Y si no hace falta cambiar nada, también te lo decimos."
           }
         },
         {
@@ -115,6 +125,14 @@
             "@type": "Answer",
             "text": "No damos cifras sin ver tus facturas. El diagnóstico sirve justamente para saber dónde hay espacio y dónde no."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué hacen con mi contrato y mis facturas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Los usamos para preparar tu consulta o prestar el servicio. Si tus documentos son confidenciales, escríbenos antes de enviarlos y acordamos cómo compartirlos. Más detalles en nuestra página de privacidad y cookies."
+          }
         }
       ]
     }
@@ -123,12 +141,19 @@
 </script>
 </head>
 <body>
-
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-
+<!-- comun:cabecera -->
 <header class="barra solida estatica" id="barra">
  <div class="barra-fila">
   <a class="marca" href="/" aria-label="Solution &amp; BESS, inicio">
+   <span class="iso iso-oscuro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 140" aria-hidden="true" focusable="false">
+<defs><linearGradient id="borde-sb-oscuro" x1="0" y1="0" x2="190" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.5" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#3A9BAA"/></linearGradient></defs>
+<rect x="8" y="28" width="162" height="84" rx="16" fill="none" stroke="url(#borde-sb-oscuro)" stroke-width="9"/>
+<rect x="174" y="52" width="11" height="36" rx="4" fill="#3A9BAA"/>
+<text x="40" y="93" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="64" fill="#FFFFFF">S</text>
+<text x="139" y="93" text-anchor="middle" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="64" fill="#3A9BAA">B</text>
+<path d="M103 2 L67 78 L88 78 L73 138 L113 56 L91 56 Z" fill="#D39B22" stroke="#07121B" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>
+</svg></span>
    <span class="iso iso-claro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 140" aria-hidden="true" focusable="false">
 <defs><linearGradient id="borde-sb-claro" x1="0" y1="0" x2="190" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.5" stop-color="#0A2C4A"/><stop offset="0.5" stop-color="#166372"/></linearGradient></defs>
 <rect x="8" y="28" width="162" height="84" rx="16" fill="none" stroke="url(#borde-sb-claro)" stroke-width="9"/>
@@ -140,234 +165,183 @@
    <span class="ln">SOLUTION <i>&amp;</i> <b>BESS</b></span>
   </a>
 
-  <nav class="menu" aria-label="Secciones">
-   <a href="#diagnostico">Diagnóstico</a>
-   <a href="#como">Cómo funciona</a>
-   <a href="#nosotros">Por qué nosotros</a>
-   <a href="#preguntas">Preguntas</a>
-   <a href="/">Ingeniería para Latinoamérica</a>
+  <nav class="menu" aria-label="Navegación principal">
+   <a href="/#servicios">Servicios</a>
+   <a href="/ingenieria">Guía de ingeniería</a>
+   <a href="/diagnostico-renovacion" aria-current="page">Diagnóstico en Chile</a>
   </nav>
 
-  <a class="boton chico barra-boton" href="#contacto">Solicita tu diagnóstico</a>
+  <a class="boton chico barra-boton" href="#solicitar" aria-label="Solicita tu diagnóstico"><span class="bb-l">Solicita tu diagnóstico</span><span class="bb-c">Solicita</span></a>
 
   <details class="menu-movil">
    <summary><span class="rayas" aria-hidden="true"></span>Menú</summary>
-   <nav class="menu-movil-panel" aria-label="Secciones, menú de celular">
-    <a href="#diagnostico">Diagnóstico</a>
-    <a href="#como">Cómo funciona</a>
-    <a href="#nosotros">Por qué nosotros</a>
-    <a href="#preguntas">Preguntas</a>
-    <a href="/">Ingeniería para Latinoamérica</a>
-    <a class="boton" href="#contacto">Solicita tu diagnóstico <span class="fl" aria-hidden="true">→</span></a>
+   <nav class="menu-movil-panel" aria-label="Navegación móvil">
+    <a href="/#servicios">Servicios</a>
+    <a href="/ingenieria">Guía de ingeniería</a>
+    <a href="/diagnostico-renovacion" aria-current="page">Diagnóstico en Chile</a>
+    <a class="boton" href="#solicitar">Solicita tu diagnóstico <span class="fl" aria-hidden="true">→</span></a>
    </nav>
   </details>
  </div>
 </header>
+<!-- /comun:cabecera -->
 
 <main id="contenido">
 
-<section class="portada-clara" aria-labelledby="titular">
+<!-- ================= CABECERA INTERIOR: maqueta del informe ================= -->
+<section class="cab-int" aria-labelledby="t-pagina">
  <div class="reticula">
-  <div class="portada-texto">
-   <p class="ceja">Chile · Para clientes libres</p>
-   <h1 class="titular" id="titular">¿Tu contrato eléctrico vence en 2027?</h1>
-   <p class="bajada">Si tu empresa es cliente libre, llega a la renovación con los números claros. Revisamos tu contrato, tus facturas y cómo se te cobra la potencia, y te decimos qué conviene negociar: precio, potencia, baterías o solar. Si no hace falta cambiar nada, también te lo decimos.</p>
+  <div class="cab-int-texto">
+   <p class="ceja">Chile · Clientes libres</p>
+   <h1 id="t-pagina">¿Tu contrato eléctrico vence en 2027?</h1>
+   <p class="bajada">Revisamos tu contrato, tus facturas y cómo te cobran la potencia, y te decimos qué conviene negociar antes de renovar.</p>
    <div class="acciones">
-    <a class="boton" href="#contacto">Solicita tu diagnóstico <span class="fl" aria-hidden="true">→</span></a>
-    <a class="enlace" href="#como">Cómo funciona</a>
+    <a class="boton" href="#solicitar">Solicita tu diagnóstico <span class="fl" aria-hidden="true">→</span></a>
+    <a class="enlace" href="#como">Cómo&nbsp;funciona&nbsp;<span aria-hidden="true">→</span></a>
    </div>
   </div>
-  <figure class="ilustracion">
-   <p class="rotulo">Ilustración esquemática</p>
-   <svg role="img" aria-label="Ilustración de un sistema de baterías en contenedor conectado a una planta" viewBox="0 0 952 760" xmlns="http://www.w3.org/2000/svg">
- <defs><clipPath id="hueco"><rect x="56" y="78" width="840" height="262"/></clipPath></defs>
- <path id="cable" d="M760 386 V458 H135 V500 M210 590 H330 M480 590 H640" fill="none" stroke="#166372" stroke-width="7"
-   stroke-linecap="round" stroke-linejoin="round" />
- <g id="cont">
-  <rect x="26" y="40" width="900" height="330" rx="12" fill="#EEF3F5" stroke="#0A2C4A" stroke-width="6"/>
-  <rect x="26" y="40" width="900" height="24" rx="10" fill="#0A2C4A"/>
-  <rect x="56" y="78" width="840" height="262" fill="#0F2F4D"/>
-  <rect x="68.0" y="92" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="78.0" y="102" width="55" height="50" rx="3" fill="#123A5C"/><rect x="78.0" y="106.0" width="55" height="46.0" rx="3" fill="#3FB6A8"/><circle cx="144.0" cy="108" r="5" fill="#D39B22"/><rect x="139.0" y="122" width="10" height="28" rx="2" fill="#2A5578"/><rect x="171.0" y="92" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="181.0" y="102" width="55" height="50" rx="3" fill="#123A5C"/><rect x="181.0" y="109.5" width="55" height="42.5" rx="3" fill="#3FB6A8"/><circle cx="247.0" cy="108" r="5" fill="#D39B22"/><rect x="242.0" y="122" width="10" height="28" rx="2" fill="#2A5578"/><rect x="274.0" y="92" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="284.0" y="102" width="55" height="50" rx="3" fill="#123A5C"/><rect x="284.0" y="104.5" width="55" height="47.5" rx="3" fill="#3FB6A8"/><circle cx="350.0" cy="108" r="5" fill="#D39B22"/><rect x="345.0" y="122" width="10" height="28" rx="2" fill="#2A5578"/><rect x="377.0" y="92" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="387.0" y="102" width="55" height="50" rx="3" fill="#123A5C"/><rect x="387.0" y="108.0" width="55" height="44.0" rx="3" fill="#3FB6A8"/><circle cx="453.0" cy="108" r="5" fill="#D39B22"/><rect x="448.0" y="122" width="10" height="28" rx="2" fill="#2A5578"/><rect x="480.0" y="92" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="490.0" y="102" width="55" height="50" rx="3" fill="#123A5C"/><rect x="490.0" y="112.0" width="55" height="40.0" rx="3" fill="#3FB6A8"/><circle cx="556.0" cy="108" r="5" fill="#D39B22"/><rect x="551.0" y="122" width="10" height="28" rx="2" fill="#2A5578"/><rect x="583.0" y="92" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="593.0" y="102" width="55" height="50" rx="3" fill="#123A5C"/><rect x="593.0" y="107.0" width="55" height="45.0" rx="3" fill="#3FB6A8"/><circle cx="659.0" cy="108" r="5" fill="#D39B22"/><rect x="654.0" y="122" width="10" height="28" rx="2" fill="#2A5578"/><rect x="686.0" y="92" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="696.0" y="102" width="55" height="50" rx="3" fill="#123A5C"/><rect x="696.0" y="109.0" width="55" height="43.0" rx="3" fill="#3FB6A8"/><circle cx="762.0" cy="108" r="5" fill="#D39B22"/><rect x="757.0" y="122" width="10" height="28" rx="2" fill="#2A5578"/><rect x="789.0" y="92" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="799.0" y="102" width="55" height="50" rx="3" fill="#123A5C"/><rect x="799.0" y="105.5" width="55" height="46.5" rx="3" fill="#3FB6A8"/><circle cx="865.0" cy="108" r="5" fill="#D39B22"/><rect x="860.0" y="122" width="10" height="28" rx="2" fill="#2A5578"/><rect x="68.0" y="174" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="78.0" y="184" width="55" height="50" rx="3" fill="#123A5C"/><rect x="78.0" y="193.0" width="55" height="41.0" rx="3" fill="#3FB6A8"/><circle cx="144.0" cy="190" r="5" fill="#D39B22"/><rect x="139.0" y="204" width="10" height="28" rx="2" fill="#2A5578"/><rect x="171.0" y="174" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="181.0" y="184" width="55" height="50" rx="3" fill="#123A5C"/><rect x="181.0" y="189.0" width="55" height="45.0" rx="3" fill="#3FB6A8"/><circle cx="247.0" cy="190" r="5" fill="#D39B22"/><rect x="242.0" y="204" width="10" height="28" rx="2" fill="#2A5578"/><rect x="274.0" y="174" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="284.0" y="184" width="55" height="50" rx="3" fill="#123A5C"/><rect x="284.0" y="187.0" width="55" height="47.0" rx="3" fill="#3FB6A8"/><circle cx="350.0" cy="190" r="5" fill="#D39B22"/><rect x="345.0" y="204" width="10" height="28" rx="2" fill="#2A5578"/><rect x="377.0" y="174" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="387.0" y="184" width="55" height="50" rx="3" fill="#123A5C"/><rect x="387.0" y="190.5" width="55" height="43.5" rx="3" fill="#3FB6A8"/><circle cx="453.0" cy="190" r="5" fill="#D39B22"/><rect x="448.0" y="204" width="10" height="28" rx="2" fill="#2A5578"/><rect x="480.0" y="174" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="490.0" y="184" width="55" height="50" rx="3" fill="#123A5C"/><rect x="490.0" y="188.5" width="55" height="45.5" rx="3" fill="#3FB6A8"/><circle cx="556.0" cy="190" r="5" fill="#D39B22"/><rect x="551.0" y="204" width="10" height="28" rx="2" fill="#2A5578"/><rect x="583.0" y="174" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="593.0" y="184" width="55" height="50" rx="3" fill="#123A5C"/><rect x="593.0" y="192.0" width="55" height="42.0" rx="3" fill="#3FB6A8"/><circle cx="659.0" cy="190" r="5" fill="#D39B22"/><rect x="654.0" y="204" width="10" height="28" rx="2" fill="#2A5578"/><rect x="686.0" y="174" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="696.0" y="184" width="55" height="50" rx="3" fill="#123A5C"/><rect x="696.0" y="189.5" width="55" height="44.5" rx="3" fill="#3FB6A8"/><circle cx="762.0" cy="190" r="5" fill="#D39B22"/><rect x="757.0" y="204" width="10" height="28" rx="2" fill="#2A5578"/><rect x="789.0" y="174" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="799.0" y="184" width="55" height="50" rx="3" fill="#123A5C"/><rect x="799.0" y="186.5" width="55" height="47.5" rx="3" fill="#3FB6A8"/><circle cx="865.0" cy="190" r="5" fill="#D39B22"/><rect x="860.0" y="204" width="10" height="28" rx="2" fill="#2A5578"/><rect x="68.0" y="256" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="78.0" y="266" width="55" height="50" rx="3" fill="#123A5C"/><rect x="78.0" y="272.0" width="55" height="44.0" rx="3" fill="#3FB6A8"/><circle cx="144.0" cy="272" r="5" fill="#D39B22"/><rect x="139.0" y="286" width="10" height="28" rx="2" fill="#2A5578"/><rect x="171.0" y="256" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="181.0" y="266" width="55" height="50" rx="3" fill="#123A5C"/><rect x="181.0" y="269.5" width="55" height="46.5" rx="3" fill="#3FB6A8"/><circle cx="247.0" cy="272" r="5" fill="#D39B22"/><rect x="242.0" y="286" width="10" height="28" rx="2" fill="#2A5578"/><rect x="274.0" y="256" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="284.0" y="266" width="55" height="50" rx="3" fill="#123A5C"/><rect x="284.0" y="273.5" width="55" height="42.5" rx="3" fill="#3FB6A8"/><circle cx="350.0" cy="272" r="5" fill="#D39B22"/><rect x="345.0" y="286" width="10" height="28" rx="2" fill="#2A5578"/><rect x="377.0" y="256" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="387.0" y="266" width="55" height="50" rx="3" fill="#123A5C"/><rect x="387.0" y="271.0" width="55" height="45.0" rx="3" fill="#3FB6A8"/><circle cx="453.0" cy="272" r="5" fill="#D39B22"/><rect x="448.0" y="286" width="10" height="28" rx="2" fill="#2A5578"/><rect x="480.0" y="256" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="490.0" y="266" width="55" height="50" rx="3" fill="#123A5C"/><rect x="490.0" y="273.0" width="55" height="43.0" rx="3" fill="#3FB6A8"/><circle cx="556.0" cy="272" r="5" fill="#D39B22"/><rect x="551.0" y="286" width="10" height="28" rx="2" fill="#2A5578"/><rect x="583.0" y="256" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="593.0" y="266" width="55" height="50" rx="3" fill="#123A5C"/><rect x="593.0" y="270.0" width="55" height="46.0" rx="3" fill="#3FB6A8"/><circle cx="659.0" cy="272" r="5" fill="#D39B22"/><rect x="654.0" y="286" width="10" height="28" rx="2" fill="#2A5578"/><rect x="686.0" y="256" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="696.0" y="266" width="55" height="50" rx="3" fill="#123A5C"/><rect x="696.0" y="274.5" width="55" height="41.5" rx="3" fill="#3FB6A8"/><circle cx="762.0" cy="272" r="5" fill="#D39B22"/><rect x="757.0" y="286" width="10" height="28" rx="2" fill="#2A5578"/><rect x="789.0" y="256" width="89" height="70" rx="6" fill="#0A2C4A"/><rect x="799.0" y="266" width="55" height="50" rx="3" fill="#123A5C"/><rect x="799.0" y="271.0" width="55" height="45.0" rx="3" fill="#3FB6A8"/><circle cx="865.0" cy="272" r="5" fill="#D39B22"/><rect x="860.0" y="286" width="10" height="28" rx="2" fill="#2A5578"/>
-  
-  <rect x="40" y="370" width="60" height="16" fill="#0A2C4A"/><rect x="852" y="370" width="60" height="16" fill="#0A2C4A"/>
- </g>
- <text class="etq rotulo-diagrama" x="30" y="428" text-anchor="start">Módulos de baterías de litio</text>
- <g id="pcs"><rect x="60" y="500" width="150" height="180" rx="10" fill="#0A2C4A"/>
-  <path d="M85 590 q16 -36 32 0 t32 0 t32 0" fill="none" stroke="#3FB6A8" stroke-width="6" stroke-linecap="round"/>
-  <rect x="85" y="625" width="100" height="10" rx="4" fill="#2A5578"/></g>
- <text class="etq rotulo-diagrama" x="135" y="722" text-anchor="middle">Conversor (PCS)</text>
- <g id="trafo"><rect x="330" y="520" width="150" height="140" rx="10" fill="#0A2C4A"/><rect x="342" y="530" width="10" height="120" rx="3" fill="#2A5578"/><rect x="364" y="530" width="10" height="120" rx="3" fill="#2A5578"/><rect x="386" y="530" width="10" height="120" rx="3" fill="#2A5578"/><rect x="408" y="530" width="10" height="120" rx="3" fill="#2A5578"/><rect x="430" y="530" width="10" height="120" rx="3" fill="#2A5578"/><rect x="452" y="530" width="10" height="120" rx="3" fill="#2A5578"/>
-  <rect x="352" y="502" width="20" height="22" rx="3" fill="#D39B22"/><rect x="438" y="502" width="20" height="22" rx="3" fill="#D39B22"/></g>
- <text class="etq rotulo-diagrama" x="405" y="722" text-anchor="middle">Transformador</text>
- <g id="planta"><path d="M640 690 V560 L700 520 V560 L760 520 V560 L820 520 V560 L880 520 V690 Z" fill="#0A2C4A"/><rect x="845" y="470" width="26" height="70" fill="#0A2C4A"/><rect x="660" y="600" width="34" height="34" rx="3" fill="#D39B22" opacity=".9"/><rect x="716" y="600" width="34" height="34" rx="3" fill="#D39B22" opacity=".9"/><rect x="772" y="600" width="34" height="34" rx="3" fill="#D39B22" opacity=".9"/><rect x="828" y="600" width="34" height="34" rx="3" fill="#D39B22" opacity=".9"/></g>
- <text class="etq rotulo-diagrama" x="760" y="722" text-anchor="middle">Tu planta</text>
- <circle cx="760" cy="420" r="9" fill="#D39B22"/><circle cx="560" cy="458" r="9" fill="#D39B22"/><circle cx="330" cy="458" r="9" fill="#D39B22"/><circle cx="135" cy="480" r="9" fill="#D39B22"/><circle cx="270" cy="590" r="9" fill="#D39B22"/><circle cx="560" cy="590" r="9" fill="#D39B22"/>
-</svg>
-   <figcaption class="nota">Baterías en contenedor, conversor, transformador y tu planta.</figcaption>
+  <figure class="cab-int-fig dx-hojas">
+   <figcaption class="cab-int-cab"><span>SB-DX-01 · Rev. A</span><span>Datos ficticios</span></figcaption>
+   <!-- Maqueta propia de la primera de las dos páginas del informe. Todos los valores son ficticios. -->
+   <div class="cab-int-cuerpo dx-informe" role="img" aria-label="Maqueta de la primera página del informe de diagnóstico, con datos ficticios. Muestra qué estás pagando (precio de la energía, potencia contratada y demanda máxima leída), la demanda de un día con las cuatro horas de punta marcadas, qué conviene negociar, si conviene estudiar baterías o solar y qué datos faltan.">
+    <div class="dx-inf-cab">
+     <p class="dx-inf-tit">Diagnóstico de renovación</p>
+     <p class="dx-inf-sub">Cliente libre · Contrato vence en 2027</p>
+    </div>
+    <div class="dx-inf-bloque">
+     <p class="dx-inf-h"><span>1</span>Qué estás pagando</p>
+     <div class="dx-inf-fila">
+      <dl class="lamina-datos dx-inf-datos">
+       <div><dt>Precio de la energía</dt><dd>92&nbsp;USD/MWh</dd></div>
+       <div class="dx-inf-ancho"><dt>Potencia contratada</dt><dd>1.500&nbsp;kW</dd></div>
+       <div class="dx-inf-ancho"><dt>Demanda máx. leída</dt><dd>1.120&nbsp;kW</dd></div>
+      </dl>
+      <svg class="dx-inf-graf" viewBox="0 0 280 118" aria-hidden="true" focusable="false">
+       <rect x="205" y="14" width="43.3" height="90" fill="#166372" fill-opacity=".1"/>
+       <path d="M10 104H270" stroke="#B9C7CE" stroke-width="1"/>
+       <path d="M10 19.6H270" fill="none" stroke="#0A2C4A" stroke-width="1.2" stroke-dasharray="4 3"/>
+       <path d="M10 69.1L31.7 70.25L53.3 70.25L75 65.75L85.8 56.2L96.7 48.9L107.5 44.9L118.3 42.7L129.2 41L140 45.5L150.8 50L161.7 47.2L172.5 48.3L183.3 51.1L194.2 53.4L205 57.9L215.8 59L226.7 59.6L237.5 60.1L248.3 63.5L259.2 66.9L270 68.6V104H10Z" fill="#0A8FA3" fill-opacity=".1"/>
+       <path d="M10 69.1L31.7 70.25L53.3 70.25L75 65.75L85.8 56.2L96.7 48.9L107.5 44.9L118.3 42.7L129.2 41L140 45.5L150.8 50L161.7 47.2L172.5 48.3L183.3 51.1L194.2 53.4L205 57.9L215.8 59L226.7 59.6L237.5 60.1L248.3 63.5L259.2 66.9L270 68.6" fill="none" stroke="#0A8FA3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+       <circle cx="129.2" cy="41" r="4" fill="#B8830F" stroke="#FFFFFF" stroke-width="2"/>
+       <text class="dx-g-t" x="12" y="13">CONTRATADA 1.500 kW</text>
+       <text class="dx-g-t" x="129" y="33" text-anchor="middle">MÁX. 1.120 kW</text>
+       <text class="dx-g-v" x="226.7" y="30" text-anchor="middle">PUNTA</text>
+       <text class="dx-g-v" x="226.7" y="43" text-anchor="middle">4 H</text>
+       <text class="dx-g-e" x="10" y="117">0 H</text>
+       <text class="dx-g-e" x="140" y="117" text-anchor="middle">12 H</text>
+       <text class="dx-g-e" x="270" y="117" text-anchor="end">24 H</text>
+      </svg>
+     </div>
+    </div>
+    <div class="dx-inf-bloque dx-inf-fila">
+     <div>
+      <p class="dx-inf-h"><span>2</span>Qué negociar</p>
+      <ul class="dx-inf-lista"><li>Precio y fórmula de reajuste</li><li>Potencia contratada: 1.200&nbsp;kW</li></ul>
+     </div>
+     <div class="dx-inf-ancho">
+      <p class="dx-inf-h"><span>3</span>Baterías o solar</p>
+      <ul class="dx-inf-lista"><li>Baterías: estudiar para la punta</li><li>Solar: no por ahora</li></ul>
+     </div>
+    </div>
+    <p class="dx-inf-pie"><span><b>4</b>Falta: curva cada 15 min</span><span>Pág. 1 / 2</span></p>
+   </div>
   </figure>
  </div>
 </section>
 
-<section class="seccion fondo-suave" aria-labelledby="t-palancas">
+<!-- ================= EL DATO Y LAS 3 COSAS A REVISAR (azul, sin número) ================= -->
+<section class="seccion fondo-azul dx-dato" id="antes-de-renovar" aria-labelledby="t-dato">
+ <div class="reticula">
+  <p class="ceja">Chile · Baterías en el sistema eléctrico</p>
+  <h2 class="tit" id="t-dato">Vas a negociar en un sistema muy distinto al de cuando firmaste</h2>
+  <div class="dx-cifra-bloque">
+   <p class="dx-cifra">2.507<span>MW</span></p>
+   <p class="dx-cifra-txt">Es lo que se conectó en baterías al sistema eléctrico chileno en 2026: más que en todos los años anteriores juntos.</p>
+  </div>
+  <div class="dx-barras-bloque">
+   <dl class="dx-barras">
+    <div><dt>Años anteriores</dt><dd><span class="dx-pista"><span class="dx-barra dx-b-antes"></span></span><b>1.790 MW</b></dd></div>
+    <div><dt>2026, hasta el 23 de noviembre</dt><dd><span class="dx-pista"><span class="dx-barra dx-b-2026"></span></span><b>2.507 MW</b></dd></div>
+   </dl>
+   <p class="fuente">Fuente: Coordinador Eléctrico Nacional, <a href="https://infotecnica.coordinador.cl/instalaciones/compensadores-activos" target="_blank" rel="noopener">Infotécnica<span class="oculto"> (se abre en otra pestaña)</span></a>, al&nbsp;23/11/2026</p>
+   <p class="fuente">Otra medida: <a href="https://cdn.acera.cl/wp-content/uploads/2026/11/2026-10-Boletin-Estadisticas-ACERA.pdf" target="_blank" rel="noopener">ACERA<span class="oculto"> (se abre en otra pestaña)</span></a> informa 3.672&nbsp;MW en operación a octubre de&nbsp;2026.</p>
+  </div>
+  <p class="ceja dx-palancas-tit">Antes de renovar, revisa tres cosas</p>
+  <ol class="dx-palancas">
+   <li><span class="n" aria-hidden="true">1</span><h3>Precio</h3><p>Cuánto pagas por la energía, cómo se reajusta y qué condiciones del contrato conviene renegociar.</p></li>
+   <li><span class="n" aria-hidden="true">2</span><h3>Potencia</h3><p>Con demanda máxima leída, un solo pico puede definir el cargo de todo el mes. Con potencia contratada, puedes pagar kW que no usas.</p></li>
+   <li><span class="n" aria-hidden="true">3</span><h3>Horario</h3><p>Mover consumo de horario, o sumar baterías (BESS) o solar, cambia cuándo y cuánto le compras a la red.</p></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ================= 01 QUÉ RECIBES (un solo bloque de proceso) ================= -->
+<section class="seccion" id="diagnostico" aria-labelledby="t-recibes">
  <div class="reticula cabecera">
   <p class="num" aria-hidden="true">01</p>
-  <p class="etiqueta">Antes de renovar</p>
-  <h2 class="tit" id="t-palancas">Tres cosas que conviene revisar antes de renovar</h2>
+  <h2 class="tit" id="t-recibes">Qué recibes</h2>
+  <p class="entrada">Un informe de hasta dos páginas, como la maqueta del inicio: qué estás pagando, qué conviene negociar, si vale la pena estudiar baterías o solar y qué datos faltan para decidir.</p>
  </div>
  <div class="reticula">
-  <ol class="etapas dos">
-   <li>
-    <h3><span class="n" aria-hidden="true">1</span>Precio</h3>
-    <p>Cuánto pagas por la energía, cómo se reajusta y qué condiciones del contrato conviene renegociar.</p>
-   </li>
-   <li>
-    <h3><span class="n" aria-hidden="true">2</span>Potencia</h3>
-    <p>Con demanda máxima leída, un solo pico puede definir el cargo de todo el mes. Con potencia contratada, puedes estar pagando kW que tu operación no usa.</p>
-   </li>
-   <li>
-    <h3><span class="n" aria-hidden="true">3</span>Horario</h3>
-    <p>Mover consumo de horario, con baterías (BESS) o solar, cambia cuándo y cuánto le compras a la red.</p>
-   </li>
-  </ol>
- </div>
-</section>
-
-<section class="seccion fondo-azul" aria-labelledby="t-dato">
- <div class="reticula">
-  <div class="dato-banda">
-   <h2 class="oculto" id="t-dato">El sistema eléctrico chileno cambió</h2>
-   <p class="dato"><strong>2507&nbsp;MW</strong> en baterías se conectaron al sistema eléctrico chileno en 2026: más que en todos los años anteriores juntos (1790&nbsp;MW).</p>
-   <p class="dato-cierre">Si tu contrato vence en 2027, vas a negociar en un sistema muy distinto al de cuando lo firmaste.</p>
-   <p class="fuente">Fuente: Coordinador Eléctrico Nacional, <a href="https://infotecnica.coordinador.cl/instalaciones/compensadores-activos" target="_blank" rel="noopener">Infotécnica, compensadores activos</a>, consultado el 23 de noviembre de 2026. Potencia del banco de baterías; 2026 hasta el 23 de noviembre. Es otra medida que la del boletín de ACERA, que informa 3672&nbsp;MW en operación a octubre de 2026.</p>
-  </div>
- </div>
-</section>
-
-<section class="seccion" id="diagnostico" aria-labelledby="t-diagnostico">
- <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">02</p>
-  <p class="etiqueta">La puerta de entrada</p>
-  <h2 class="tit" id="t-diagnostico">Diagnóstico de renovación</h2>
-  <p class="entrada">Un servicio corto y concreto, con valor propio aunque después no sigas con nosotros.</p>
- </div>
- <div class="reticula">
-  <div class="oferta">
-   <div>
-    <ul class="lista">
-     <li>Revisamos tu contrato y sus anexos, y hasta tres facturas recientes del mismo suministro.</li>
-     <li>Conversamos 45 minutos sobre tu operación y tus consumos, en línea o presencial.</li>
-     <li>En dos días hábiles te entregamos un informe de hasta dos páginas.</li>
-    </ul>
-    <h3 class="oferta-sub">El informe te dice</h3>
-    <ul class="lista">
-     <li>qué estás pagando y por qué;</li>
-     <li>qué conviene negociar en la renovación;</li>
-     <li>si vale la pena estudiar baterías o solar en tu caso;</li>
-     <li>qué datos faltan para decidir.</li>
-    </ul>
-    <p class="nota">No incluye visita técnica, mediciones, ingeniería ni cotización de equipos: si hacen falta, se cotizan aparte.</p>
+  <div class="dx-recibe">
+   <h3 class="dx-sub" id="como">Cómo funciona</h3>
+   <ol class="pasos">
+    <li><span class="paso-n" aria-hidden="true">1</span><p class="paso-tit">Nos escribes</p><p class="paso-cuando">Formulario o correo</p><p>Con el nombre de tu empresa y cuándo vence tu contrato.</p></li>
+    <li><span class="paso-n" aria-hidden="true">2</span><p class="paso-tit">Te cotizamos</p><p class="paso-cuando">Por correo</p><p>Es un servicio pagado: antes de empezar te enviamos el alcance y el valor por escrito.</p></li>
+    <li><span class="paso-n" aria-hidden="true">3</span><p class="paso-tit">Conversamos</p><p class="paso-cuando">45 min · en línea</p><p>Si aceptas, hablamos de tu operación y tus consumos. Después nos mandas el contrato, sus anexos y hasta tres facturas recientes.</p></li>
+    <li><span class="paso-n" aria-hidden="true">4</span><p class="paso-tit">Recibes el informe</p><p class="paso-cuando">2 días hábiles</p><p>Desde que recibimos el contrato y las facturas.</p></li>
+    <li><span class="paso-n" aria-hidden="true">5</span><p class="paso-tit">Tú decides</p><p class="paso-cuando">Sin compromiso</p><p>Si sigues con un estudio, renegocias por tu cuenta o lo dejas como está.</p></li>
+   </ol>
+   <p class="nota-unica">No incluye visita técnica, mediciones ni ingeniería. Si conviene medir, te decimos qué.</p>
+   <div class="acciones">
+    <a class="boton" href="#solicitar">Solicita tu diagnóstico <span class="fl" aria-hidden="true">→</span></a>
+    <a class="enlace" href="/#servicios">Ver los servicios de&nbsp;ingeniería&nbsp;<span aria-hidden="true">→</span></a>
    </div>
-   <aside class="valor" aria-label="Valor del diagnóstico">
-    <p class="etiqueta">Valor</p>
-    <p class="valor-num">A consultar</p>
-    <p>Es un servicio pagado. Te enviamos el alcance y el valor por escrito antes de agendar, sin compromiso.</p>
-    <a class="boton" href="#contacto">Solicita tu diagnóstico <span class="fl" aria-hidden="true">→</span></a>
-   </aside>
   </div>
  </div>
 </section>
 
-<section class="seccion fondo-suave" id="como" aria-labelledby="t-como">
- <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">03</p>
-  <p class="etiqueta">Paso a paso</p>
-  <h2 class="tit" id="t-como">Cómo funciona</h2>
- </div>
- <div class="reticula">
-  <ol class="etapas dos">
-   <li><h3><span class="n" aria-hidden="true">1</span>Nos escribes</h3><p>Con el nombre de la empresa y cuándo vence tu contrato.</p></li>
-   <li><h3><span class="n" aria-hidden="true">2</span>Te enviamos el alcance</h3><p>Y nos mandas el contrato y las facturas en PDF.</p></li>
-   <li><h3><span class="n" aria-hidden="true">3</span>Conversamos 45 minutos</h3><p>Sobre tu operación y tus consumos.</p></li>
-   <li><h3><span class="n" aria-hidden="true">4</span>Recibes el informe</h3><p>En dos días hábiles.</p></li>
-   <li><h3><span class="n" aria-hidden="true">5</span>Tú decides</h3><p>Si sigues con un estudio, renegocias por tu cuenta o lo dejas como está.</p></li>
-  </ol>
-  <div class="despues-chile">
-   <h3>Si después quieres ir más allá</h3>
-   <p>Estudio con mediciones y <a href="/evaluacion-tecnico-economica">evaluación económica</a> · Apoyo en la negociación del contrato · Ingeniería de <a href="/ingenieria-bess">baterías</a> y <a href="/ingenieria-solar-fotovoltaica">solar</a> · Acompañamiento en la <a href="/especificacion-tecnica-licitaciones">compra</a>, la obra y la puesta en marcha.</p>
-   <a class="enlace" href="/ingenieria#proyectos">Ver la ingeniería que hacemos en Latinoamérica <span aria-hidden="true">→</span></a>
-  </div>
- </div>
-</section>
-
-<section class="seccion" id="nosotros" aria-labelledby="t-nosotros">
- <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">04</p>
-  <p class="etiqueta">Por qué nosotros</p>
-  <h2 class="tit" id="t-nosotros">Ingeniería en energía y almacenamiento</h2>
- </div>
- <div class="reticula">
-  <div class="nosotros">
-   <p class="destacado">Un diagnóstico de contrato suele mirar sólo el precio. El nuestro además revisa si conviene sumar baterías o solar, que es lo que cambia cómo y cuándo consume tu empresa.</p>
-   <p>Por eso el diagnóstico no termina en «renegocia el precio»: también te dice si te conviene cambiar cómo y cuándo compras energía.</p>
-  </div>
- </div>
-</section>
-
+<!-- ================= 02 PREGUNTAS ================= -->
 <section class="seccion fondo-suave" id="preguntas" aria-labelledby="t-preguntas">
  <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">05</p>
-  <p class="etiqueta">Preguntas</p>
+  <p class="num" aria-hidden="true">02</p>
   <h2 class="tit" id="t-preguntas">Preguntas frecuentes</h2>
  </div>
  <div class="reticula">
   <div class="faq">
    <details>
-    <summary>¿Para quién es el diagnóstico?</summary>
+    <summary><span>¿Para quién es el diagnóstico?</span></summary>
     <p>Para empresas que son clientes libres en Chile y van a renovar su contrato de suministro. Desde febrero de 2025 pueden optar a ese régimen los clientes con más de 300 kW de potencia conectada, y los de más de 5.000 kW son siempre clientes libres.</p>
    </details>
    <details>
-    <summary>¿Por qué el diagnóstico es pagado?</summary>
-    <p>Porque es trabajo real: leemos tu contrato y tus facturas y te entregamos un informe con recomendaciones concretas. Antes de agendar te enviamos el alcance y el valor por escrito.</p>
+    <summary><span>¿Necesito tener curvas de consumo o mediciones?</span></summary>
+    <p>No. Para el diagnóstico bastan el contrato y las últimas facturas.</p>
    </details>
    <details>
-    <summary>¿Necesito tener curvas de consumo o mediciones?</summary>
-    <p>No. Para el diagnóstico basta el contrato y las últimas facturas. Si hace falta medir, te lo decimos en el informe.</p>
+    <summary><span>¿Me van a querer vender baterías sí&nbsp;o&nbsp;sí?</span></summary>
+    <p>No. Si en tu caso no conviene sumar baterías o solar, el informe lo dice. Y si no hace falta cambiar nada, también te lo decimos.</p>
    </details>
    <details>
-    <summary>¿Me van a querer vender baterías sí&nbsp;o&nbsp;sí?</summary>
-    <p>No. Si en tu caso no conviene sumar baterías o solar, el informe lo dice.</p>
-   </details>
-   <details>
-    <summary>¿Cuánto voy a ahorrar?</summary>
+    <summary><span>¿Cuánto voy a ahorrar?</span></summary>
     <p>No damos cifras sin ver tus facturas. El diagnóstico sirve justamente para saber dónde hay espacio y dónde no.</p>
    </details>
    <details>
-    <summary>¿Qué hacen con mis documentos?</summary>
-    <p>Usamos los documentos para preparar tu consulta o prestar el servicio. Si necesitas compartir documentos de acceso restringido, escríbenos primero para coordinar cómo enviarlos. Consulta nuestra <a href="/privacidad">página de privacidad y cookies</a>.</p>
+    <summary><span>¿Qué hacen con mi contrato y mis facturas?</span></summary>
+    <p>Los usamos para preparar tu consulta o prestar el servicio. Si tus documentos son confidenciales, escríbenos antes de enviarlos y acordamos cómo compartirlos. Más detalles en nuestra <a href="/privacidad">página de privacidad y cookies</a>.</p>
    </details>
   </div>
  </div>
 </section>
 
-<section class="seccion fondo-azul contacto" id="contacto" aria-labelledby="t-contacto">
- <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">06</p>
-  <p class="etiqueta">Contacto</p>
-  <h2 class="tit" id="t-contacto">Solicita tu diagnóstico</h2>
-  <p class="entrada">Déjanos tus datos y cuándo vence tu contrato. Te escribimos con el alcance y el valor para agendar.</p>
- </div>
+<!-- ================= CONTACTO (azul, sin número; formulario de Chile: id, name y opciones sin cambios) ================= -->
+<section class="seccion fondo-azul contacto contacto-breve dx-solicitar" id="solicitar" aria-labelledby="t-solicitar">
  <div class="reticula">
-  <div class="despues">
-   <h3>Qué pasa después</h3>
-   <ol>
-    <li>Te enviamos el alcance y el valor por escrito.</li>
-    <li>Nos mandas el contrato y las facturas.</li>
-    <li>Conversamos y, en dos días hábiles, recibes el informe.</li>
-   </ol>
-   <p class="alt">¿Prefieres el correo? Escríbenos a <!--email_off--><a href="mailto:contacto@solutionandbess.com?subject=Diagn%C3%B3stico%20de%20renovaci%C3%B3n">contacto@solutionandbess.com</a><!--/email_off-->.</p>
+  <div class="dx-sol-texto">
+   <h2 class="tit" id="t-solicitar">Solicita tu diagnóstico</h2>
+   <p class="entrada">Déjanos tus datos y cuándo vence tu contrato. Con eso preparamos la propuesta.</p>
+   <p class="alt">Te respondemos desde <!--email_off--><a href="mailto:contacto@solutionandbess.com?subject=Diagn%C3%B3stico%20de%20renovaci%C3%B3n">contacto@solutionandbess.com</a><!--/email_off-->. Si prefieres, escríbenos directo a ese correo.</p>
   </div>
-
-  <div class="formulario-caja">
+  <div class="formulario-caja" id="contacto">
    <form class="formulario" id="formulario" method="post" novalidate>
     <div class="campos">
      <div class="campo"><label for="d-nombre">Nombre</label><input id="d-nombre" name="nombre" type="text" required minlength="2" maxlength="120" autocomplete="name"></div>
@@ -398,6 +372,7 @@
 
 </main>
 
+<!-- comun:pie -->
 <footer class="pie">
  <div class="reticula">
   <div class="pie-marca">
@@ -410,22 +385,31 @@
 <path d="M103 2 L67 78 L88 78 L73 138 L113 56 L91 56 Z" fill="#D39B22" stroke="#07121B" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>
 </svg></span>
    <p class="ln">SOLUTION <i>&amp;</i> <b>BESS</b></p>
-   <p>Solution &amp; BESS (Solution and BESS): ingeniería en energía y almacenamiento. Empresa en formación, con base en Chile.</p>
-  </div>
-  <nav class="pie-enlaces" aria-label="Enlaces del pie">
-   <a href="/">Inicio</a>
-   <a href="/#proyectos">Servicios</a>
-   <a href="/ingenieria">Ingeniería</a>
-   <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
-   <a href="/privacidad">Privacidad y cookies</a>
-  </nav>
-  <div class="pie-contacto">
+   <p>Ingeniería en energía y almacenamiento. Empresa en formación, con base en Chile.</p>
    <p><!--email_off--><a href="mailto:contacto@solutionandbess.com">contacto@solutionandbess.com</a><!--/email_off--></p>
-   <p><a href="https://www.instagram.com/solutionandbess/" target="_blank" rel="noopener">Instagram @solutionandbess</a></p>
   </div>
-  <p class="pie-nota">Ilustraciones propias. © 2026 Solution &amp; BESS.</p>
+  <nav class="pie-col pie-servicios" aria-labelledby="pie-servicios-t">
+   <p class="pie-tit" id="pie-servicios-t">Servicios</p>
+   <ul>
+    <li><a href="/ingenieria-bess">Ingeniería BESS</a></li>
+    <li><a href="/ingenieria-solar-fotovoltaica">Solar, híbridos y microrredes</a></li>
+    <li><a href="/estudios-de-conexion">Estudios de conexión</a></li>
+    <li><a href="/evaluacion-tecnico-economica">Evaluación y licitación de equipos</a></li>
+    <li><a href="/ingenieria">Guía de ingeniería</a></li>
+    <li><a href="/diagnostico-renovacion">Diagnóstico en Chile</a></li>
+   </ul>
+  </nav>
+  <nav class="pie-col pie-sitio" aria-labelledby="pie-sitio-t">
+   <p class="pie-tit" id="pie-sitio-t">Sitio</p>
+   <ul>
+    <li><a href="/privacidad">Privacidad y cookies</a></li>
+    <li><a href="https://www.instagram.com/solutionandbess/" target="_blank" rel="noopener">Instagram @solutionandbess<span class="oculto"> (se abre en otra pestaña)</span></a></li>
+   </ul>
+  </nav>
+  <p class="pie-nota">©&nbsp;2026 Solution &amp; BESS.</p>
  </div>
 </footer>
+<!-- /comun:pie -->
 
 </body>
 </html>

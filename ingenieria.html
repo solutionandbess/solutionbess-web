@@ -41,6 +41,7 @@
       "name": "Guía de ingeniería de baterías y solar",
       "description": "Cómo se evalúa un proyecto con baterías o solar: usos, estimador de tamaño, etapas, entregables de ejemplo, normas y regulación por país.",
       "inLanguage": "es",
+      "dateModified": "2026-12-02",
       "isPartOf": {
         "@id": "https://solutionandbess.com/#sitio"
       },
@@ -78,7 +79,7 @@
           "name": "¿Quiénes están detrás de Solution & BESS?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Somos una firma nueva de ingeniería en energía y almacenamiento, con base en Chile. Por eso publicamos el método, ejemplos de entregables y los supuestos de cálculo: para que puedas evaluar cómo trabajamos antes de contratar. Estamos constituyendo la sociedad y publicaremos aquí su razón social."
+            "text": "Solution & BESS es una firma de ingeniería en formación, con base en Chile. En la primera conversación te contamos quién lleva tu proyecto y cómo facturamos."
           }
         },
         {
@@ -99,50 +100,10 @@
         },
         {
           "@type": "Question",
-          "name": "¿Qué hacen con mis documentos?",
+          "name": "¿La potencia del conversor se indica en kW o en kVA?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usamos los documentos para preparar tu consulta o prestar el servicio. Si necesitas compartir documentos de acceso restringido, escríbenos primero para coordinar cómo enviarlos. Consulta nuestra página de privacidad y cookies."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿En qué países trabajan?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Nuestra base está en Chile. Escríbenos con el país, la etapa y el tipo de proyecto para revisar su alcance y los requisitos locales."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Quién firma los estudios que exige mi país?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Depende del país y del trámite: algunos estudios deben llevar la firma de un profesional habilitado localmente. Lo revisamos en la primera conversación y la propuesta lo deja por escrito."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo comparan equipos de baterías?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Comparamos las ofertas según los requisitos del proyecto, como la capacidad útil, la eficiencia, las garantías, la conexión y el servicio técnico."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué información necesito para que evalúen mi proyecto?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Para una empresa: consumos, facturas o recibos de los últimos 12 meses (mejor si hay perfil horario o cada 15 minutos), la tarifa o el contrato vigente, la potencia conectada y el objetivo del proyecto. Para un parque: ubicación, potencia prevista, punto de conexión y etapa de desarrollo. Si te falta algo, empezamos con lo que tengas."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué estudios eléctricos se necesitan para conectar un proyecto?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Los habituales son flujo de carga, cortocircuito, coordinación de protecciones y, según el caso, estabilidad y calidad de energía. El nombre del trámite y el organismo cambian en cada país."
+            "text": "En kW de potencia activa, que es lo que la batería entrega o absorbe. Los kVA del conversor se definen en la ingeniería, según la potencia reactiva que pida la conexión."
           }
         },
         {
@@ -151,14 +112,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Técnicamente sí. Depende de la regulación del país y de las condiciones de conexión del parque: puede exigir nuevos estudios y cambiar su régimen comercial. Conviene revisar el caso antes de invertir."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué etapas de ingeniería tiene un proyecto?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Prefactibilidad y dimensionamiento; ingeniería conceptual y básica; estudios y conexión; especificación y compra; y detalle, obra y puesta en marcha. Puedes contratar una etapa o varias; cada una se cotiza por separado."
           }
         },
         {
@@ -174,7 +127,7 @@
           "name": "¿Qué diferencia hay entre la potencia (MW) y la energía (MWh) de una batería?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La potencia (MW) dice cuánto puede entregar en un instante. La energía (MWh) dice cuánto puede entregar en total: dividida por la potencia, da la duración. Un sistema de 10 MW y 40 MWh útiles entrega 10 MW durante 4 horas. La energía instalada es algo mayor que la útil. El tamaño se define a partir del uso y del perfil de carga, no del catálogo."
+            "text": "La potencia (MW) es cuánto entrega en un instante; la energía (MWh), cuánto entrega en total. Dividida por la potencia, la energía da la duración: 10 MW y 40 MWh útiles entregan 10 MW durante 4 horas. La energía instalada es algo mayor que la útil. El tamaño sale del uso y del perfil de carga, no del catálogo."
           }
         }
       ]
@@ -197,6 +150,7 @@
   <g id="s-bat"><path d="M-9 -10H9M-9 5H9"/><path d="M-4.5 -5H4.5M-4.5 10H4.5" stroke-width="3.2"/><path d="M0 -5V5" stroke-dasharray="1.6 2.2"/></g>
  </defs>
 </svg>
+<!-- comun:cabecera -->
 <header class="barra solida estatica" id="barra">
  <div class="barra-fila">
   <a class="marca" href="/" aria-label="Solution &amp; BESS, inicio">
@@ -220,100 +174,139 @@
   </a>
 
   <nav class="menu" aria-label="Navegación principal">
-   <a href="/#proyectos">Proyectos</a>
-   <a href="/ingenieria">Ingeniería</a>
+   <a href="/#servicios">Servicios</a>
+   <a href="/ingenieria" aria-current="page">Guía de ingeniería</a>
    <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
   </nav>
 
-  <a class="boton chico barra-boton" href="/#f-nombre" aria-label="Cuéntanos tu proyecto"><span class="bb-l">Cuéntanos tu proyecto</span><span class="bb-c">Tu proyecto</span></a>
+  <a class="boton chico barra-boton" href="/#contacto" aria-label="Cuéntanos tu proyecto"><span class="bb-l">Cuéntanos tu proyecto</span><span class="bb-c">Tu proyecto</span></a>
 
   <details class="menu-movil">
    <summary><span class="rayas" aria-hidden="true"></span>Menú</summary>
    <nav class="menu-movil-panel" aria-label="Navegación móvil">
-    <a href="/#proyectos">Proyectos</a>
-    <a href="/ingenieria">Ingeniería</a>
+    <a href="/#servicios">Servicios</a>
+    <a href="/ingenieria" aria-current="page">Guía de ingeniería</a>
     <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
-    <a class="boton" href="/#f-nombre">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a>
+    <a class="boton" href="/#contacto">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a>
    </nav>
   </details>
  </div>
 </header>
+<!-- /comun:cabecera -->
 
 <main id="contenido">
-<section class="seccion seccion-breve fondo-suave" aria-labelledby="t-guia">
+
+<!-- ================= CABECERA INTERIOR ================= -->
+<section class="cab-int" aria-labelledby="t-guia">
  <div class="reticula">
-  <h1 class="tit" id="t-guia">Guía de ingeniería de baterías y solar</h1>
-  <p class="entrada">Consulta cómo se evalúa un proyecto, qué información conviene reunir y cómo se comparan equipos y requisitos de conexión.</p>
-  <nav class="guia-enlaces" aria-label="En esta guía">
-   <a class="enlace" href="#proyectos">Servicios</a>
-   <a class="enlace" href="#usos">Usos de una batería</a>
-   <a class="enlace" href="#estimador">Estimador</a>
-   <a class="enlace" href="#metodo">Etapas</a>
-   <a class="enlace" href="#entregables">Ejemplos</a>
-   <a class="enlace" href="#tecnologia">Equipos y normas</a>
-   <a class="enlace" href="#latinoamerica">Referencias por país</a>
-   <a class="enlace" href="#perfiles">Para quién</a>
-   <a class="enlace" href="#preguntas">Preguntas frecuentes</a>
-  </nav>
- </div>
-</section>
-<!-- ================= 01 PROYECTOS ================= -->
-<section class="seccion" id="proyectos" aria-labelledby="t-proyectos">
- <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">01</p>
-  <p class="etiqueta">Proyectos</p>
-  <h2 class="tit" id="t-proyectos">Qué proyectos puedes traer</h2>
-  <p class="entrada">Seis tipos de encargo, solos o combinados. Si el tuyo no está en la lista, cuéntanos de todos modos.</p>
- </div>
- <div class="reticula">
-  <ol class="encargos">
-   <li>
-    <h3>Almacenamiento con baterías (BESS)</h3>
-    <p>Dimensionamiento, casos de uso, especificación técnica y evaluación de ofertas para sistemas de almacenamiento, desde un gabinete industrial hasta una planta a escala de red.</p>
-    <ul class="entregas" aria-label="Entregas típicas"><li>Memoria de dimensionamiento</li><li>Especificación técnica</li><li>Comparación de ofertas</li></ul>
-    <p><a class="enlace" href="/ingenieria-bess">Ver ingeniería BESS <span aria-hidden="true">→</span></a></p>
-   </li>
-   <li>
-    <h3>Parques solares y plantas fotovoltaicas</h3>
-    <p>Prefactibilidad, diseño eléctrico, estimación de producción e ingeniería para generación solar conectada a la red o para consumo propio.</p>
-    <ul class="entregas" aria-label="Entregas típicas"><li>Estudio de prefactibilidad</li><li>Estimación de producción</li><li>Planos y memorias</li></ul>
-    <p><a class="enlace" href="/ingenieria-solar-fotovoltaica">Ver ingeniería solar fotovoltaica <span aria-hidden="true">→</span></a></p>
-   </li>
-   <li>
-    <h3>Sistemas híbridos y microrredes</h3>
-    <p>Solar, baterías y generación de respaldo que operan de forma coordinada: para sitios con red débil, operación aislada o gestión de la demanda.</p>
-    <ul class="entregas" aria-label="Entregas típicas"><li>Arquitectura del sistema</li><li>Filosofía de control</li><li>Análisis de operación</li></ul>
-    <p><a class="enlace" href="/sistemas-hibridos-microrredes">Ver sistemas híbridos y microrredes <span aria-hidden="true">→</span></a></p>
-   </li>
-   <li>
-    <h3>Estudios eléctricos y de conexión</h3>
-    <p>Flujo de carga, cortocircuito, coordinación de protecciones y los estudios que pida el operador o la distribuidora de tu país para conectar (o interconectar) el proyecto.</p>
-    <ul class="entregas" aria-label="Entregas típicas"><li>Informes de estudio</li><li>Diagrama unifilar</li><li>Respuesta a observaciones</li></ul>
-    <p><a class="enlace" href="/estudios-de-conexion">Ver estudios de conexión <span aria-hidden="true">→</span></a></p>
-   </li>
-   <li>
-    <h3>Especificación y compra de equipos</h3>
-    <p>Pliego técnico, comparación de ofertas de fabricantes, revisión de garantías y acompañamiento en las pruebas de fábrica y de sitio.</p>
-    <ul class="entregas" aria-label="Entregas típicas"><li>Pliego técnico</li><li>Matriz de comparación</li><li>Protocolos de prueba</li></ul>
-    <p><a class="enlace" href="/especificacion-tecnica-licitaciones">Ver especificación técnica y licitaciones <span aria-hidden="true">→</span></a></p>
-   </li>
-   <li>
-    <h3>Evaluación técnico-económica</h3>
-    <p>Qué solución conviene estudiar y cuál no: alternativas comparadas, con los supuestos a la vista y la sensibilidad a los datos que más pesan.</p>
-    <ul class="entregas" aria-label="Entregas típicas"><li>Alternativas comparadas</li><li>Supuestos</li><li>Recomendación</li></ul>
-    <p><a class="enlace" href="/evaluacion-tecnico-economica">Ver evaluación técnico-económica <span aria-hidden="true">→</span></a></p>
-   </li>
-  </ol>
+  <div class="cab-int-texto">
+   <p class="ceja">Guía · Desde Chile para Latinoamérica</p>
+   <h1 id="t-guia">Guía de ingeniería de baterías y solar</h1>
+   <p class="bajada">Para qué sirve una batería, de qué tamaño, cómo trabajamos, qué entregamos y qué regula cada país. Con los supuestos de cálculo a la vista.</p>
+   <div class="acciones">
+    <a class="boton" href="#estimador">Estima tu batería <span class="fl" aria-hidden="true">→</span></a>
+    <a class="enlace" href="#entregables">Ver ejemplos de&nbsp;entregables&nbsp;<span aria-hidden="true">→</span></a>
+   </div>
+   <p class="para"><span class="para-t">Para</span><a href="/ingenieria-bess">Empresas<span class="oculto">: ingeniería BESS</span></a><span aria-hidden="true">·</span><a href="/estudios-de-conexion">Desarrolladores<span class="oculto">: estudios de conexión</span></a><span aria-hidden="true">·</span><a href="/evaluacion-tecnico-economica#licitacion">Distribuidoras<span class="oculto">: evaluación y licitación de equipos</span></a></p>
+  </div>
+  <figure class="cab-int-fig" id="tecnologia">
+   <figcaption class="cab-int-cab"><span>Unifilar ilustrativo</span><span>Sin escala</span></figcaption>
+   <!-- Dibujo de compu: unifilar de una planta híbrida solar con baterías, de los equipos al punto de conexión -->
+   <svg class="sld dib-ancho rotulos-14" viewBox="524 14 702 664" role="img" aria-label="Diagrama unifilar simplificado de una planta híbrida solar con baterías. Dos campos fotovoltaicos, cada uno con su seccionador de corriente continua y su inversor, pasan por un transformador y un interruptor hasta la barra de media tensión. Dos contenedores de baterías se unen en corriente continua y pasan por el conversor (PCS), un transformador y un interruptor hasta la misma barra. Desde la barra, un interruptor, un transformador de media a alta tensión, un interruptor de alta tensión, la medición y un seccionador llevan al punto de conexión con la red. El sistema de gestión de energía (EMS) coordina inversores, conversor y medición.">
+    <g class="zona"><rect x="662" y="40" width="228" height="164" rx="2"/><rect x="972" y="40" width="216" height="164" rx="2"/></g>
+    <g class="guia"><path d="M666 121H706M628 172H698M706 258H768M662 303H768"/></g>
+    <g class="rot">
+     <text class="grupo" x="662" y="30">CAMPO FOTOVOLTAICO</text>
+     <text class="grupo" x="972" y="30">CONTENEDORES DE BATERÍAS</text>
+     <text x="532" y="125">SECCIONADOR CC</text>
+     <text x="532" y="176">INVERSORES</text>
+     <text x="532" y="262">TRANSFORMADOR BT/MT</text>
+     <text x="532" y="307">INTERRUPTOR MT</text>
+     <text class="fuerte" x="532" y="360">BARRA DE MEDIA TENSIÓN</text>
+     <text x="1038" y="176" text-anchor="end">PCS</text>
+     <text x="952" y="387">INTERRUPTOR MT</text>
+     <text x="952" y="481">INTERRUPTOR AT</text>
+     <text x="952" y="436">TRANSFORMADOR MT/AT</text>
+     <text x="916" y="520" text-anchor="end">MEDICIÓN</text>
+     <text x="952" y="561">SECCIONADOR</text>
+     <text class="fuerte" x="912" y="603" text-anchor="end">PUNTO DE CONEXIÓN</text>
+     <text x="912" y="620" text-anchor="end">A LA RED</text>
+    </g>
+    <g class="senal">
+     <rect class="relleno" x="1092" y="499" width="132" height="34" rx="2"/>
+     <path d="M996 516H1092M1196 499V218H754V172H744M874 218V172H864M1110 218V172H1100"/>
+     <text class="grupo" x="1158" y="520" text-anchor="middle">EMS · CONTROL</text>
+    </g>
+    <g class="pot">
+     <path class="fino" d="M668 54L680 66M675.5 65.5L680 66L679.5 61.5M676 44L688 56M683.5 55.5L688 56L687.5 51.5M788 54L800 66M795.5 65.5L800 66L799.5 61.5M796 44L808 56M803.5 55.5L808 56L807.5 51.5"/>
+     <use href="#s-fv" x="724" y="78"/><use href="#s-fv" x="844" y="78"/>
+     <path d="M724 96V104M724 138V152M724 192V232M844 96V104M844 138V152M844 192V232M784 232V236M784 280V286M784 320V356"/>
+     <use href="#s-sec" x="724" y="104"/><use href="#s-sec" x="844" y="104"/>
+     <use href="#s-inv" x="724" y="172"/><use href="#s-inv" x="844" y="172"/>
+     <path class="barra-bt" d="M712 232H856"/>
+     <use href="#s-tr" x="784" y="236"/><use href="#s-int" x="784" y="286"/>
+     <rect class="cont" x="988" y="50" width="64" height="54" rx="3"/><rect class="cont" x="1108" y="50" width="64" height="54" rx="3"/>
+     <path class="cont" d="M988 57H1052M1108 57H1172"/>
+     <use href="#s-bat" x="1020" y="79"/><use href="#s-bat" x="1140" y="79"/>
+     <path d="M1020 89V104M1020 138V144M1140 89V104M1140 138V144M1080 144V152M1080 192V236M1080 280V286M1080 320V356"/>
+     <use href="#s-sec" x="1020" y="104"/><use href="#s-sec" x="1140" y="104"/>
+     <path class="barra-bt" d="M1008 144H1152"/>
+     <use href="#s-inv" x="1080" y="172"/>
+     <path class="fino" d="M1049 163V181M1045.5 167.5L1049 162.5L1052.5 167.5M1045.5 176.5L1049 181.5L1052.5 176.5"/>
+     <use href="#s-tr" x="1080" y="236"/><use href="#s-int" x="1080" y="286"/>
+     <path class="barra-mt" d="M732 356H1170"/>
+     <path d="M932 356V366M932 400V410M932 454V460M932 494V540M932 574V598M937.5 516H956M943 520.5l3 -9M947.5 520.5l3 -9"/>
+     <use href="#s-int" x="932" y="366"/><use href="#s-tr" x="932" y="410"/><use href="#s-int" x="932" y="460"/>
+     <circle cx="932" cy="516" r="5.5"/>
+     <rect class="relleno" x="956" y="504" width="40" height="24"/><text x="976" y="520" text-anchor="middle">kWh</text>
+     <use href="#s-sec" x="932" y="540"/>
+     <circle cx="932" cy="606" r="8"/><circle class="oro" cx="932" cy="606" r="3.2"/>
+     <path d="M932 614V660M924.5 651L932 660L939.5 651"/>
+    </g>
+    <g class="leyenda">
+     <path d="M560 448H592"/><text x="604" y="452">POTENCIA</text>
+     <path class="senal-l" d="M560 470H592"/><text x="604" y="474">CONTROL Y MEDICIÓN</text>
+    </g>
+   </svg>
+   <!-- Dibujo de celular: la misma planta, de izquierda a derecha y más baja -->
+   <svg class="sld dib-angosto" viewBox="0 0 358 200" role="img" aria-label="Diagrama unifilar simplificado de una planta híbrida. El campo fotovoltaico con su inversor y las baterías con su conversor (PCS) se unen en una barra de baja tensión; de ahí, un transformador y un interruptor llevan al punto de conexión con la red.">
+    <g class="zona"><rect x="4" y="22" width="88" height="70" rx="2"/><rect x="4" y="110" width="88" height="70" rx="2"/></g>
+    <g class="pot">
+     <use href="#s-fv" x="40" y="57"/>
+     <rect class="cont" x="18" y="124" width="52" height="46" rx="3"/>
+     <path class="cont" d="M18 131H70"/>
+     <use href="#s-bat" x="44" y="150"/>
+     <path d="M75 57H108M70 148H108M148 57H176M148 148H176M176 102H196M240 102H248M282 102H298M314 102H346M338 94.5L346 102L338 109.5"/>
+     <use href="#s-inv" x="128" y="57"/>
+     <use href="#s-inv" x="128" y="148"/>
+     <path class="barra-bt" d="M176 44V162"/>
+     <use href="#s-tr" transform="translate(196 102) rotate(-90)"/>
+     <use href="#s-int" transform="translate(248 102) rotate(-90)"/>
+     <circle cx="306" cy="102" r="8"/><circle class="oro" cx="306" cy="102" r="3.2"/>
+    </g>
+    <g class="rot">
+     <text class="grupo" x="4" y="14">CAMPO FV</text>
+     <text class="grupo" x="4" y="196">BATERÍAS</text>
+     <text x="128" y="28" text-anchor="middle">INVERSOR</text>
+     <text x="128" y="186" text-anchor="middle">PCS</text>
+     <text x="182" y="40">BARRA BT</text>
+     <text x="218" y="80" text-anchor="middle">BT/MT</text>
+     <text x="265" y="134" text-anchor="middle">INTERRUPTOR</text>
+     <text class="fuerte" x="354" y="68" text-anchor="end">PUNTO DE</text>
+     <text class="fuerte" x="354" y="82" text-anchor="end">CONEXIÓN</text>
+     <text x="354" y="126" text-anchor="end">RED</text>
+    </g>
+   </svg>
+  </figure>
  </div>
 </section>
 
-<!-- ================= 02 USOS ================= -->
-<section class="seccion fondo-suave" id="usos" aria-labelledby="t-usos">
+<!-- ================= 01 USOS (js/usos.js) ================= -->
+<section class="seccion" id="usos" aria-labelledby="t-usos">
  <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">02</p>
-  <p class="etiqueta">Usos de una batería</p>
-  <h2 class="tit" id="t-usos"><span class="fr">Una batería hace varias cosas.</span> <span class="fr">La ingeniería decide cuáles sirven a tu proyecto.</span></h2>
-  <p class="entrada">Elige un uso para ver cómo opera el sistema y qué se define en el diseño. Las curvas son ilustrativas.</p>
+  <p class="num" aria-hidden="true">01</p>
+  <h2 class="tit" id="t-usos">Qué puede hacer una batería</h2>
+  <p class="entrada">Elige un uso para ver cómo opera el sistema y qué se define en el diseño.</p>
  </div>
  <div class="reticula">
   <div class="usos" data-usos>
@@ -323,14 +316,13 @@
      <h3>Recorte de punta</h3>
      <p class="alias">También se dice recorte de picos o <i lang="en">peak shaving</i>.</p>
      <dl>
-      <div><dt>Qué hace</dt><dd>La batería se descarga cuando tu demanda se acerca a un límite. El medidor registra una demanda máxima menor.</dd></div>
+      <div><dt>Qué hace</dt><dd>La batería se descarga cuando tu demanda se acerca a un límite: busca que el medidor registre una demanda máxima menor.</dd></div>
       <div><dt>Cuándo aplica</dt><dd>Si tu tarifa o tu contrato cobra por potencia o por demanda máxima.</dd></div>
       <div><dt>Qué definimos en ingeniería</dt><dd>Potencia y horas de la batería, umbral de recorte y lógica de control.</dd></div>
      </dl>
     </div>
     <figure class="viz" data-viz="recorte" hidden>
      <p class="viz-titulo">Demanda de una planta durante un día <span>kW</span></p>
-     <figcaption>Curva ilustrativa: no corresponde a un cliente ni a un resultado garantizado.</figcaption>
     </figure>
    </section>
 
@@ -345,7 +337,6 @@
     </div>
     <figure class="viz" data-viz="desplazamiento" hidden>
      <p class="viz-titulo">Compra de energía a la red durante un día <span>kW</span></p>
-     <figcaption>Curva ilustrativa: no corresponde a un cliente ni a un resultado garantizado.</figcaption>
     </figure>
    </section>
 
@@ -360,7 +351,6 @@
     </div>
     <figure class="viz" data-viz="solar" hidden>
      <p class="viz-titulo">Parque solar con límite de inyección <span>MW</span></p>
-     <figcaption>Curva ilustrativa: no corresponde a un proyecto ni a un resultado garantizado.</figcaption>
     </figure>
    </section>
 
@@ -368,14 +358,13 @@
     <div class="uso-texto">
      <h3>Respaldo y continuidad</h3>
      <dl>
-      <div><dt>Qué hace</dt><dd>Ante un corte, la batería toma la carga crítica y la sostiene el tiempo para el que fue diseñada. El tiempo de transferencia depende del diseño: desde milisegundos hasta algunos segundos.</dd></div>
+      <div><dt>Qué hace</dt><dd>Ante un corte, la batería toma la carga crítica y la sostiene el tiempo para el que fue diseñada. La transferencia va de milisegundos a algunos segundos, según el diseño.</dd></div>
       <div><dt>Cuándo aplica</dt><dd>Procesos que no toleran interrupciones y sitios con red débil. Para autonomías largas se combina con generación.</dd></div>
       <div><dt>Qué definimos en ingeniería</dt><dd>Cargas críticas, autonomía, tipo y tiempo de transferencia, y operación en isla.</dd></div>
      </dl>
     </div>
     <figure class="viz" data-viz="respaldo" hidden>
      <p class="viz-titulo">Suministro a la carga crítica durante un corte <span>kW</span></p>
-     <figcaption>Curva ilustrativa: no corresponde a un cliente ni a un resultado garantizado.</figcaption>
     </figure>
    </section>
 
@@ -385,26 +374,25 @@
      <dl>
       <div><dt>Qué hace</dt><dd>Inyecta o absorbe potencia en menos de un segundo para sostener la frecuencia y la tensión del sistema.</dd></div>
       <div><dt>Cuándo aplica</dt><dd>Proyectos a escala de red, donde la regulación del país remunera estos servicios.</dd></div>
-      <div><dt>Qué definimos en ingeniería</dt><dd>Requisitos del operador, tiempos de respuesta, modo de control del conversor y pruebas de habilitación.</dd></div>
+      <div><dt>Qué definimos en ingeniería</dt><dd>Requisitos y pruebas que pide el operador, tiempos de respuesta y modo de control del conversor.</dd></div>
      </dl>
     </div>
     <figure class="viz" data-viz="red" hidden>
      <p class="viz-titulo">Frecuencia del sistema tras la salida de una central <span>desviación en Hz</span></p>
-     <figcaption>Curva ilustrativa: no corresponde a un sistema eléctrico real.</figcaption>
     </figure>
    </section>
 
   </div>
+  <p class="nota-unica">Curvas ilustrativas: no corresponden a un cliente, a un sistema real ni a un resultado garantizado.</p>
  </div>
 </section>
 
-<!-- ================= 03 ESTIMADOR ================= -->
+<!-- ================= 02 ESTIMADOR (js/predimensionar.js) ================= -->
 <section class="seccion fondo-azul" id="estimador" aria-labelledby="t-estimador">
  <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">03</p>
-  <p class="etiqueta">Orden de magnitud</p>
+  <p class="num" aria-hidden="true">02</p>
   <h2 class="tit" id="t-estimador">Estima el tamaño de tu batería</h2>
-  <p class="entrada">Un orden de magnitud para empezar la conversación. No reemplaza un estudio.</p>
+  <p class="entrada">Elige el uso, la potencia y la duración.</p>
  </div>
  <div class="reticula">
   <div class="predim" data-predim>
@@ -452,98 +440,107 @@
       </ul>
      </figcaption>
     </figure>
+    <p class="nota-unica">Orden de magnitud: no reemplaza un estudio ni calcula costos o ahorros.</p>
     <p class="predim-aviso" id="pd-aviso" data-pd="aviso" role="status"></p>
     <p class="oculto" role="status" data-pd="resumen"></p>
-    <button type="button" class="boton claro" data-pd-enviar>Enviar estos datos con mi consulta <span class="fl" aria-hidden="true">→</span></button>
+    <button type="button" class="boton claro" data-pd-enviar>Enviar con mi consulta <span class="fl" aria-hidden="true">→</span></button>
    </div>
 
-   <p class="supuestos"><b>Supuestos a la vista.</b> Ventana de uso de 90&nbsp;% y eficiencia de descarga de 93&nbsp;%. El valor alto del rango suma 20&nbsp;%: permite seguir entregando la energía útil cuando la capacidad baje a cerca de 83&nbsp;%, sin ampliar el sistema. En cuántos años ocurre depende del equipo y de los ciclos por día. La potencia del conversor es potencia activa (kW); los kVA se definen en la ingeniería. Los equipos de referencia son de dos horas o más: en duraciones menores, la cantidad la fija la potencia. Los tamaños son de referencia: el modelo se define en la ingeniería. La estimación no calcula costos ni ahorros.</p>
+   <div class="supuestos">
+    <p class="supuestos-t">Supuestos a la vista</p>
+    <dl>
+     <div><dt>Ventana y eficiencia</dt><dd>Ventana de uso de 90&nbsp;% y eficiencia de descarga de 93&nbsp;%.</dd></div>
+     <div><dt>Reserva de 20&nbsp;%</dt><dd>Sostiene la energía útil cuando la capacidad baja a cerca de 83&nbsp;%. Cuándo ocurre depende del equipo y de los ciclos por día.</dd></div>
+     <div><dt>Conversor</dt><dd>Potencia activa (kW). Los kVA se definen en la ingeniería.</dd></div>
+     <div><dt>Equipos</dt><dd>Tamaños de referencia, de dos horas o más. El modelo se define en la ingeniería.</dd></div>
+    </dl>
+   </div>
   </div>
  </div>
 </section>
 
-<!-- ================= 04 MÉTODO ================= -->
+<!-- ================= 03 MÉTODO ================= -->
 <section class="seccion" id="metodo" aria-labelledby="t-metodo">
  <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">04</p>
-  <p class="etiqueta">Método</p>
-  <h2 class="tit" id="t-metodo">Del primer dato a la puesta en marcha</h2>
-  <p class="entrada">La etapa 1 es previa al contrato y termina con la propuesta. De la 2 a la 6 puedes contratar una o varias: cada una se cotiza por separado y cierra con entregables por escrito.</p>
+  <p class="num" aria-hidden="true">03</p>
+  <h2 class="tit" id="t-metodo">Del primer dato a la ingeniería de detalle</h2>
+  <p class="entrada">Cada etapa se contrata y se cotiza aparte, y cierra con entregables por escrito.</p>
  </div>
  <div class="reticula">
-  <ol class="etapas">
-   <li>
-    <h3><span class="n" aria-hidden="true">1</span>Revisión inicial</h3>
-    <p>Nos cuentas el proyecto y nos envías lo que tengas: consumos, ubicación, punto de conexión. Te decimos qué falta y cómo seguiría.</p>
-    <p class="entregable"><span>Resultado</span>Propuesta con alcance, entregables, plazos y precio, y lista de los datos que faltan</p>
+  <ol class="pasos">
+   <li class="paso-previo">
+    <span class="paso-n" aria-hidden="true">1</span>
+    <h3>Revisión inicial</h3>
+    <p>Propuesta con alcance, entregables, plazo y precio, y la lista de los datos que faltan.</p>
+    <p class="paso-cuando">Antes del contrato</p>
    </li>
    <li>
-    <h3><span class="n" aria-hidden="true">2</span>Prefactibilidad y dimensionamiento</h3>
-    <p>Definimos qué tamaño y qué tipo de sistema tiene sentido, con sus supuestos.</p>
-    <p class="entregable"><span>Entregable</span>Memoria de dimensionamiento y alternativas comparadas</p>
+    <span class="paso-n" aria-hidden="true">2</span>
+    <h3>Prefactibilidad y dimensionamiento</h3>
+    <p>Memoria de dimensionamiento y alternativas comparadas.</p>
    </li>
    <li>
-    <h3><span class="n" aria-hidden="true">3</span>Ingeniería conceptual y básica</h3>
-    <p>Arquitectura, diagrama unifilar, disposición de equipos y criterios de diseño.</p>
-    <p class="entregable"><span>Entregable</span>Planos, memorias y bases de diseño</p>
+    <span class="paso-n" aria-hidden="true">3</span>
+    <h3>Ingeniería conceptual y básica</h3>
+    <p>Planos, memorias y bases de diseño.</p>
    </li>
    <li>
-    <h3><span class="n" aria-hidden="true">4</span>Estudios y conexión</h3>
-    <p>Los estudios eléctricos y la documentación que exige el operador o la distribuidora.</p>
-    <p class="entregable"><span>Entregable</span>Informes de estudio y expediente de conexión</p>
+    <span class="paso-n" aria-hidden="true">4</span>
+    <h3>Estudios y conexión</h3>
+    <p>Informes de estudio y documentación técnica de la solicitud de conexión.</p>
    </li>
    <li>
-    <h3><span class="n" aria-hidden="true">5</span>Especificación y compra</h3>
-    <p>Pliego técnico, consultas a fabricantes y comparación de ofertas en igualdad de condiciones.</p>
-    <p class="entregable"><span>Entregable</span>Especificación, matriz de comparación y recomendación</p>
+    <span class="paso-n" aria-hidden="true">5</span>
+    <h3>Especificación y compra</h3>
+    <p>Pliego técnico, matriz de comparación de ofertas y recomendación.</p>
    </li>
    <li>
-    <h3><span class="n" aria-hidden="true">6</span>Detalle, obra y puesta en marcha</h3>
-    <p>Ingeniería de detalle, apoyo en obra, pruebas de fábrica y de sitio, y habilitación.</p>
-    <p class="entregable"><span>Entregable</span>Planos para construir, protocolos y actas de prueba</p>
+    <span class="paso-n" aria-hidden="true">6</span>
+    <h3>Ingeniería de detalle y pruebas</h3>
+    <p>Planos para construir y revisión de los protocolos y resultados de las pruebas.</p>
    </li>
   </ol>
+  <p class="nota-unica">El acompañamiento en terreno se define en cada propuesta.</p>
  </div>
 </section>
 
-<!-- ================= 05 ENTREGABLES ================= -->
+<!-- ================= 04 ENTREGABLES ================= -->
 <section class="seccion fondo-suave" id="entregables" aria-labelledby="t-entregables">
  <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">05</p>
-  <p class="etiqueta">Entregables</p>
+  <p class="num" aria-hidden="true">04</p>
   <h2 class="tit" id="t-entregables">Así se ve lo que entregamos</h2>
   <p class="entrada">Cuatro ejemplos ilustrativos, con datos ficticios, del tipo de documento que recibes.</p>
  </div>
  <div class="reticula">
-  <ul class="laminas">
+  <ul class="laminas carrusel" tabindex="0" aria-label="Cuatro láminas de ejemplo">
 
    <li class="lamina">
     <p class="lamina-cab"><span>SB-EJ-01</span><span>Rev. A</span></p>
     <h3>Memoria de dimensionamiento</h3>
     <dl class="lamina-datos">
-     <div><dt>Potencia</dt><dd>2000 kW</dd></div>
+     <div><dt>Potencia</dt><dd>2.000 kW</dd></div>
      <div><dt>Duración</dt><dd>4 h</dd></div>
-     <div><dt>Energía útil requerida</dt><dd>8000 kWh</dd></div>
+     <div><dt>Energía útil requerida</dt><dd>8.000 kWh</dd></div>
      <div><dt>Ventana de uso · eficiencia de descarga</dt><dd>90 % · 93 %</dd></div>
      <div><dt>Capacidad al año 10 (1 ciclo por día)</dt><dd>83 %</dd></div>
-     <div><dt>Energía instalada al inicio</dt><dd>11&#8239;500 kWh</dd></div>
+     <div><dt>Energía instalada al inicio</dt><dd>11.500 kWh</dd></div>
     </dl>
-    <svg class="lamina-graf" viewBox="0 0 270 150" role="img" aria-label="Gráfico ilustrativo: la energía útil disponible baja de unos 9600 kWh en el año 0 a 8000 kWh en el año 10, que es la energía requerida.">
+    <svg class="lamina-graf" viewBox="0 0 270 150" role="img" aria-label="Gráfico ilustrativo: la energía útil disponible baja de unos 9.600 kWh en el año 0 a 8.000 kWh en el año 10, que es la energía requerida.">
      <line x1="8" y1="24" x2="8" y2="118" stroke="#D7E0E4"/><line x1="8" y1="118" x2="262" y2="118" stroke="#D7E0E4"/>
      <line x1="8" y1="92" x2="262" y2="92" stroke="#0A1F3A" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>
      <path d="M8 34 L33.4 44.4 L58.8 52 L84.2 58.6 L109.6 64.4 L135 69.8 L160.4 74.8 L185.8 79.6 L211.2 84 L236.6 88.2 L262 92" fill="none" stroke="#0A8FA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
      <circle cx="8" cy="34" r="4" fill="#0A8FA3" stroke="#FFFFFF" stroke-width="2"/><circle cx="262" cy="92" r="4" fill="#0A8FA3" stroke="#FFFFFF" stroke-width="2"/>
-     <text x="18" y="27" class="g-t">Útil al año 0: 9600 kWh</text>
-     <text x="262" y="109" text-anchor="end" class="g-t">Requerida: 8000 kWh</text>
+     <text x="18" y="27" class="g-t">Útil al año 0: 9.600 kWh</text>
+     <text x="262" y="109" text-anchor="end" class="g-t">Requerida: 8.000 kWh</text>
      <text x="8" y="138" class="g-e">Año 0</text><text x="262" y="138" text-anchor="end" class="g-e">Año 10</text>
     </svg>
-    <p class="lamina-pie">Ejemplo ilustrativo · Datos ficticios</p>
+    <p class="lamina-pie">Etapa 2 · Prefactibilidad</p>
    </li>
 
    <li class="lamina">
     <p class="lamina-cab"><span>SB-EJ-02</span><span>Rev. A</span></p>
     <h3>Diagrama unifilar simplificado</h3>
-    <svg class="sld lamina-unifilar" viewBox="0 0 300 300" role="img" aria-label="Diagrama unifilar simplificado: punto de conexión, interruptor de media tensión, medición, transformador de media a baja tensión, interruptor de baja tensión y barra de baja tensión. De la barra salen las cargas, el conversor con las baterías y el inversor con el campo fotovoltaico.">
+    <svg class="sld lamina-unifilar" viewBox="0 0 300 300" role="img" aria-label="Diagrama unifilar simplificado, sin escala: punto de conexión, interruptor de media tensión, medición, transformador de media a baja tensión, interruptor de baja tensión y barra de baja tensión. De la barra salen las cargas, el conversor con las baterías y el inversor con el campo fotovoltaico.">
      <g class="pot">
       <circle cx="140" cy="14" r="8"/><circle class="oro" cx="140" cy="14" r="3.2"/>
       <path d="M140 56V84M140 162V172M145.5 70H164M151 74.5l3 -9M155.5 74.5l3 -9"/>
@@ -571,7 +568,7 @@
       <text x="230" y="290" text-anchor="middle">CAMPO FV</text>
      </g>
     </svg>
-    <p class="lamina-pie">Ejemplo ilustrativo · Esquema sin escala</p>
+    <p class="lamina-pie">Etapa 3 · Ingeniería básica</p>
    </li>
 
    <li class="lamina">
@@ -579,18 +576,22 @@
     <h3>Matriz de comparación de ofertas</h3>
     <div class="lamina-tabla">
      <table>
+      <caption class="oculto">Matriz de comparación de ofertas</caption>
       <thead><tr><th scope="col">Oferta</th><th scope="col"><abbr title="Oferta A">A</abbr></th><th scope="col"><abbr title="Oferta B">B</abbr></th><th scope="col"><abbr title="Oferta C">C</abbr></th></tr></thead>
       <tbody>
        <tr><th scope="row">Energía instalada (MWh)</th><td>11,5</td><td>11,2</td><td>12,0</td></tr>
        <tr><th scope="row">Garantía de capacidad al año 10</th><td>83 %</td><td>83 %</td><td>78 %</td></tr>
-       <tr><th scope="row">Energía útil al año 10 (MWh)</th><td>8,0</td><td>7,8</td><td>7,8</td></tr>
+       <tr class="destacada"><th scope="row">Energía útil al año 10 (MWh)</th><td>8,0</td><td>7,8</td><td>7,8</td></tr>
        <tr><th scope="row">Eficiencia de ida y vuelta (CA)</th><td>86 %</td><td>88 %</td><td>85 %</td></tr>
+       <tr><th scope="row">Ampliación incluida</th><td>Sí</td><td>No</td><td>No</td></tr>
+       <tr><th scope="row">Disponibilidad garantizada</th><td>Sí</td><td>Sí</td><td>No</td></tr>
+       <tr><th scope="row">Criterios de aceptación FAT/SAT</th><td>Sí</td><td>Parcial</td><td>No</td></tr>
        <tr><th scope="row">Plazo de entrega (semanas)</th><td>24</td><td>30</td><td>20</td></tr>
        <tr><th scope="row">Servicio técnico en el país</th><td>Sí</td><td>Sí</td><td>No</td></tr>
       </tbody>
      </table>
     </div>
-    <p class="lamina-pie">Ejemplo ilustrativo · Ofertas y datos ficticios</p>
+    <p class="lamina-pie">Etapa 5 · Especificación y compra</p>
    </li>
 
    <li class="lamina">
@@ -598,207 +599,39 @@
     <h3>Índice de un informe de prefactibilidad</h3>
     <ol class="lamina-indice">
      <li><span>Antecedentes y datos recibidos</span><span aria-hidden="true">3</span></li>
-     <li><span>Perfil de demanda</span><span aria-hidden="true">5</span></li>
-     <li><span>Alternativas</span><span aria-hidden="true">8</span></li>
+     <li><span>Perfil de consumo o generación</span><span aria-hidden="true">5</span></li>
+     <li><span>Alternativas <small>Batería · solar · ambas · ninguna</small></span><span aria-hidden="true">8</span></li>
      <li><span>Dimensionamiento</span><span aria-hidden="true">11</span></li>
      <li><span>Conexión</span><span aria-hidden="true">15</span></li>
-     <li><span>Riesgos y supuestos</span><span aria-hidden="true">18</span></li>
-     <li><span>Próximos pasos</span><span aria-hidden="true">20</span></li>
+     <li><span>Evaluación económica</span><span aria-hidden="true">18</span></li>
+     <li><span>Sensibilidad</span><span aria-hidden="true">23</span></li>
+     <li><span>Riesgos y supuestos</span><span aria-hidden="true">26</span></li>
+     <li><span>Recomendación y próximos pasos</span><span aria-hidden="true">28</span></li>
     </ol>
-    <p class="lamina-pie">Ejemplo ilustrativo · La extensión depende del proyecto</p>
+    <p class="lamina-pie">Etapa 2 · Prefactibilidad</p>
    </li>
 
   </ul>
-  <p class="cta-linea">¿Necesitas un entregable así? <a class="enlace" href="/#f-nombre">Cuéntanos tu proyecto <span aria-hidden="true">→</span></a></p>
  </div>
 </section>
 
-<!-- ================= 06 TECNOLOGÍA ================= -->
-<section class="seccion" id="tecnologia" aria-labelledby="t-tecnologia">
+<!-- ================= 05 REFERENCIAS POR PAÍS (js/latam.js) Y NORMAS ================= -->
+<section class="seccion" id="latinoamerica" aria-labelledby="t-latam">
  <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">06</p>
-  <p class="etiqueta">Tecnología</p>
-  <h2 class="tit" id="t-tecnologia">Cómo se evalúan los equipos</h2>
-  <p class="entrada">La química, la duración, el tipo de conversor, las garantías y el servicio técnico en tu país pesan distinto en cada caso. Estos criterios ayudan a comparar ofertas con los mismos requisitos.</p>
- </div>
- <div class="reticula">
-  <figure class="plano">
-   <!-- Unifilar de escritorio -->
-   <svg class="sld sld-e" viewBox="520 10 710 670" role="img" aria-labelledby="sld-e-t sld-e-d">
-    <title id="sld-e-t">Ilustración esquemática: diagrama unifilar de una planta híbrida solar con baterías</title>
-    <desc id="sld-e-d">Dos campos fotovoltaicos, cada uno con su seccionador de corriente continua y su inversor, se unen en baja tensión y pasan por un transformador y un interruptor hasta la barra de media tensión. Dos contenedores de baterías se unen en corriente continua, pasan por el conversor (PCS), un transformador y un interruptor, y llegan a la misma barra. Desde la barra, un interruptor de media tensión, un transformador de media a alta tensión, un interruptor de alta tensión, la medición y un seccionador llevan al punto de conexión a la red. Un sistema de control (EMS) coordina inversores, conversor y medición.</desc>
-    <g class="zona"><rect x="656" y="40" width="234" height="164" rx="2"/><rect x="972" y="40" width="216" height="164" rx="2"/></g>
-    <g class="guia"><path d="M644 121H706M614 172H698M681 258H768M644 303H768"/></g>
-    <g class="rot">
-     <text class="grupo" x="656" y="30">CAMPO FOTOVOLTAICO</text>
-     <text class="grupo" x="972" y="30">CONTENEDORES DE BATERÍAS</text>
-     <text x="532" y="125">SECCIONADOR CC</text>
-     <text x="532" y="176">INVERSORES</text>
-     <text x="532" y="262">TRANSFORMADOR BT/MT</text>
-     <text x="532" y="307">INTERRUPTOR MT</text>
-     <text class="fuerte" x="532" y="360">BARRA DE MEDIA TENSIÓN</text>
-     <text x="1038" y="176" text-anchor="end">PCS</text>
-     <text x="952" y="387">INTERRUPTOR MT</text>
-     <text x="952" y="481">INTERRUPTOR AT</text>
-     <text x="952" y="436">TRANSFORMADOR MT/AT</text>
-     <text x="916" y="520" text-anchor="end">MEDICIÓN</text>
-     <text x="952" y="561">SECCIONADOR</text>
-     <text class="fuerte" x="912" y="603" text-anchor="end">PUNTO DE CONEXIÓN</text>
-     <text x="912" y="620" text-anchor="end">A LA RED</text>
-    </g>
-    <g class="senal">
-     <rect class="relleno" x="1098" y="499" width="120" height="34" rx="2"/>
-     <path d="M996 516H1098M1196 499V218H754V172H744M874 218V172H864M1110 218V172H1100"/>
-     <text class="grupo" x="1158" y="520" text-anchor="middle">EMS · CONTROL</text>
-    </g>
-    <g class="pot">
-     <path class="fino" d="M668 54L680 66M675.5 65.5L680 66L679.5 61.5M676 44L688 56M683.5 55.5L688 56L687.5 51.5M788 54L800 66M795.5 65.5L800 66L799.5 61.5M796 44L808 56M803.5 55.5L808 56L807.5 51.5"/>
-     <use href="#s-fv" x="724" y="78"/><use href="#s-fv" x="844" y="78"/>
-     <path d="M724 96V104M724 138V152M724 192V232M844 96V104M844 138V152M844 192V232M784 232V236M784 280V286M784 320V356"/>
-     <use href="#s-sec" x="724" y="104"/><use href="#s-sec" x="844" y="104"/>
-     <use href="#s-inv" x="724" y="172"/><use href="#s-inv" x="844" y="172"/>
-     <path class="barra-bt" d="M712 232H856"/>
-     <use href="#s-tr" x="784" y="236"/><use href="#s-int" x="784" y="286"/>
-     <rect class="cont" x="988" y="50" width="64" height="54" rx="3"/><rect class="cont" x="1108" y="50" width="64" height="54" rx="3"/>
-     <path class="cont" d="M988 57H1052M1108 57H1172"/>
-     <use href="#s-bat" x="1020" y="79"/><use href="#s-bat" x="1140" y="79"/>
-     <path d="M1020 89V104M1020 138V144M1140 89V104M1140 138V144M1080 144V152M1080 192V236M1080 280V286M1080 320V356"/>
-     <use href="#s-sec" x="1020" y="104"/><use href="#s-sec" x="1140" y="104"/>
-     <path class="barra-bt" d="M1008 144H1152"/>
-     <use href="#s-inv" x="1080" y="172"/>
-     <path class="fino" d="M1049 163V181M1045.5 167.5L1049 162.5L1052.5 167.5M1045.5 176.5L1049 181.5L1052.5 176.5"/>
-     <use href="#s-tr" x="1080" y="236"/><use href="#s-int" x="1080" y="286"/>
-     <path class="barra-mt" d="M716 356H1170"/>
-     <path d="M932 356V366M932 400V410M932 454V460M932 494V540M932 574V598M937.5 516H956M943 520.5l3 -9M947.5 520.5l3 -9"/>
-     <use href="#s-int" x="932" y="366"/><use href="#s-tr" x="932" y="410"/><use href="#s-int" x="932" y="460"/>
-     <circle cx="932" cy="516" r="5.5"/>
-     <rect class="relleno" x="956" y="504" width="40" height="24"/><text x="976" y="520" text-anchor="middle">kWh</text>
-     <use href="#s-sec" x="932" y="540"/>
-     <circle cx="932" cy="606" r="8"/><circle class="oro" cx="932" cy="606" r="3.2"/>
-     <path d="M932 614V660M924.5 651L932 660L939.5 651"/>
-    </g>
-    <g class="leyenda">
-     <path d="M560 448H592"/><text x="604" y="452">POTENCIA</text>
-     <path class="senal-l" d="M560 470H592"/><text x="604" y="474">CONTROL Y MEDICIÓN</text>
-     <g class="ley-flujo"><path d="M560 492H592"/><path class="oro-l" d="M570 492H582"/><text x="604" y="496">FLUJO DE ENERGÍA</text></g>
-    </g>
-    <g class="cajetin">
-     <rect class="relleno" x="1000" y="606" width="218" height="58"/><path d="M1000 638H1218M1124 638V664"/>
-     <text class="fuerte" x="1010" y="627">ILUSTRACIÓN ESQUEMÁTICA</text>
-     <text x="1010" y="655">PLANTA HÍBRIDA</text><text x="1134" y="655">SIN ESCALA</text>
-    </g>
-    <g aria-hidden="true">
-     <path class="pulso" d="M724 97V232H784V356H932V658"/>
-     <path class="pulso p2" d="M844 97V232H784"/>
-     <path class="pulso p3" d="M1020 90V144H1080V356H932"/>
-     <path class="pulso p4" d="M1140 90V144H1080"/>
-    </g>
-   </svg>
-
-   <!-- Unifilar de celular -->
-   <svg class="sld sld-m" viewBox="0 0 358 574" role="img" aria-label="Ilustración esquemática: diagrama unifilar de una planta híbrida. Un campo fotovoltaico con su inversor y dos contenedores de baterías con su conversor (PCS) llegan, cada uno por su transformador e interruptor, a la barra de media tensión. Desde la barra, un interruptor de media tensión, un transformador, un interruptor de alta tensión, la medición y un seccionador llevan al punto de conexión a la red.">
-    <g class="zona"><rect x="10" y="24" width="198" height="156" rx="2"/><rect x="216" y="24" width="126" height="156" rx="2"/></g>
-    <g class="guia"><path d="M80 208H116M227 208H263M74 253H123M220 253H266"/></g>
-    <g class="pot">
-     <path class="fino" d="M14 48L22 56M17.5 55.5L22 56L21.5 51.5M19 38L27 46M22.5 45.5L27 46L26.5 41.5"/>
-     <use href="#s-fv" x="64" y="58"/>
-     <path d="M64 76V84M64 118V128M64 168V186M64 230V236M64 270V298"/>
-     <use href="#s-sec" x="64" y="84"/><use href="#s-inv" x="64" y="148"/><use href="#s-tr" x="64" y="186"/><use href="#s-int" x="64" y="236"/>
-     <rect class="cont" x="226" y="34" width="48" height="48" rx="3"/><rect class="cont" x="284" y="34" width="48" height="48" rx="3"/>
-     <path class="cont" d="M226 41H274M284 41H332"/>
-     <use href="#s-bat" x="250" y="60"/><use href="#s-bat" x="308" y="60"/>
-     <path d="M250 70V82M308 70V82M250 116V120M308 116V120M279 120V128M279 168V186M279 230V236M279 270V298"/>
-     <use href="#s-sec" x="250" y="82"/><use href="#s-sec" x="308" y="82"/>
-     <path class="barra-bt" d="M240 120H318"/>
-     <use href="#s-inv" x="279" y="148"/><use href="#s-tr" x="279" y="186"/><use href="#s-int" x="279" y="236"/>
-     <path class="barra-mt" d="M24 298H334"/>
-     <path d="M179 298V308M179 342V350M179 394V400M179 434V472M179 506V522M184.5 452H201M190 456.5l3 -9M194.5 456.5l3 -9"/>
-     <use href="#s-int" x="179" y="308"/><use href="#s-tr" x="179" y="350"/><use href="#s-int" x="179" y="400"/>
-     <circle cx="179" cy="452" r="5.5"/>
-     <rect class="relleno" x="201" y="440" width="40" height="24"/>
-     <use href="#s-sec" x="179" y="472"/>
-     <circle cx="179" cy="530" r="8"/><circle class="oro" cx="179" cy="530" r="3.2"/>
-     <path d="M179 538V566M171.5 557L179 566L186.5 557"/>
-    </g>
-    <g class="rot">
-     <text class="grupo" x="10" y="15">CAMPO FV</text>
-     <text class="grupo" x="216" y="15">BATERÍAS</text>
-     <text x="94" y="105">SECCIONADOR CC</text>
-     <text x="94" y="152">INVERSOR</text>
-     <text x="251" y="152" text-anchor="end">PCS</text>
-     <text x="171.5" y="212" text-anchor="middle">TRANSFORMADOR</text>
-     <text x="171.5" y="257" text-anchor="middle">INTERRUPTOR</text>
-     <text class="fuerte" x="171.5" y="285" text-anchor="middle">BARRA DE MEDIA TENSIÓN</text>
-     <text x="199" y="329">INTERRUPTOR MT</text>
-     <text x="199" y="421">INTERRUPTOR AT</text>
-     <text x="199" y="376">TRANSFORMADOR MT/AT</text>
-     <text x="221" y="456" text-anchor="middle">kWh</text>
-     <text x="249" y="456">MEDICIÓN</text>
-     <text x="199" y="493">SECCIONADOR</text>
-     <text class="fuerte" x="199" y="534">PUNTO DE CONEXIÓN</text>
-    </g>
-    <g class="cajetin">
-     <rect class="relleno" x="24" y="384" width="128" height="72"/><path d="M24 431H152"/>
-     <text class="fuerte" x="33" y="404">ILUSTRACIÓN</text><text class="fuerte" x="33" y="420">ESQUEMÁTICA</text>
-     <text x="33" y="448">SIN ESCALA</text>
-    </g>
-    <g aria-hidden="true">
-     <path class="pulso" d="M64 77V298H179V564"/>
-     <path class="pulso p3" d="M250 71V120H279V298H179"/>
-     <path class="pulso p4" d="M308 71V120H279"/>
-    </g>
-   </svg>
-
-   <figcaption>
-    <h3>Dónde entra cada equipo</h3>
-    <dl>
-     <div><dt>Generación</dt><dd>Módulos fotovoltaicos e inversores.</dd></div>
-     <div><dt>Almacenamiento</dt><dd>Celdas, módulos y contenedores de baterías, con su sistema de gestión (BMS).</dd></div>
-     <div><dt>Conversión</dt><dd>El conversor (PCS) une la corriente continua de las baterías con la alterna de la red.</dd></div>
-     <div><dt>Transformación y maniobra</dt><dd>Transformadores, interruptores, seccionadores y protecciones.</dd></div>
-     <div><dt>Control y medición</dt><dd>El sistema de gestión de energía (EMS) coordina todo y responde a lo que pide el operador.</dd></div>
-    </dl>
-    <p class="plano-accion"><button type="button" class="viz-ver-datos" data-flujo hidden>Animar el flujo de energía</button></p>
-    <p class="nota">Ilustración esquemática de una planta híbrida, sin escala. Cada proyecto tiene su propio unifilar.</p>
-   </figcaption>
-  </figure>
-
-
-  <section class="normas" aria-labelledby="t-normas">
-   <h3 id="t-normas">Normas que usamos como referencia</h3>
-   <p class="normas-entrada">Las aplicamos según el país y el tipo de proyecto. Son marcos de diseño, no certificaciones de nuestra firma.</p>
-   <dl>
-    <div><dt>Seguridad de baterías y sistemas</dt><dd>IEC 62933-5-2 · IEC 62619 · IEC 63056 · UL 9540 · UL 9540A · UL 1973 · NFPA 855</dd></div>
-    <div><dt>Conexión a la red</dt><dd>IEEE 1547 · IEEE 2800 · IEC TS 62786-1 · norma técnica de cada país</dd></div>
-    <div><dt>Plantas fotovoltaicas</dt><dd>IEC 62548-1 · IEC 62446-1 · IEC 61724-1 · IEC 62109</dd></div>
-    <div><dt>Conversión de potencia</dt><dd>IEC 62477-1</dd></div>
-    <div><dt>Comunicaciones y control</dt><dd>IEC 61850 · IEC 60870-5-104</dd></div>
-   </dl>
-  </section>
- </div>
-</section>
-
-<!-- ================= 07 LATINOAMÉRICA ================= -->
-<section class="seccion fondo-azul" id="latinoamerica" aria-labelledby="t-latam">
- <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">07</p>
-  <p class="etiqueta">Latinoamérica</p>
+  <p class="num" aria-hidden="true">05</p>
   <h2 class="tit" id="t-latam">Un proyecto, las reglas de cada país</h2>
-  <p class="entrada">El almacenamiento se regula distinto en cada mercado. Estas fichas son referencias de contexto. El alcance y los requisitos de conexión se confirman para cada proyecto.</p>
+  <p class="entrada">Quién opera el sistema, quién regula y cuál es la norma de conexión que exige cada país. Los requisitos se confirman en cada proyecto.</p>
  </div>
  <div class="reticula">
-  <div class="latam" data-latam data-inicial="cl">
+  <div class="latam latam-claro" data-latam data-inicial="cl">
 
    <div class="latam-mapa">
-    <p class="rotulo">Referencias por país</p>
     <ul class="mapa-clave">
      <li><span class="marca-base" aria-hidden="true"></span>Chile, nuestra base</li>
-     <li><span class="marca-pend" aria-hidden="true"></span>Marco regulatorio por revisar</li>
     </ul>
-    <p class="mapa-ayuda">Elige un país para ver su regulación y cómo se llama allí cada actor.</p>
     <label class="latam-lista"><span>País</span>
-     <select data-latam-lista>
-      <option value="ar">Argentina</option><option value="bo">Bolivia</option><option value="br">Brasil</option><option value="cl" selected>Chile</option><option value="co">Colombia</option><option value="cr">Costa Rica</option><option value="ec">Ecuador</option><option value="sv">El Salvador</option><option value="gt">Guatemala</option><option value="hn">Honduras</option><option value="mx">México</option><option value="ni">Nicaragua</option><option value="pa">Panamá</option><option value="py">Paraguay</option><option value="pe">Perú</option><option value="pr">Puerto Rico</option><option value="do">República Dominicana</option><option value="uy">Uruguay</option><option value="ve">Venezuela</option>
+     <select id="latam-pais" data-latam-lista>
+      <option value="ar">Argentina</option><option value="bo">Bolivia</option><option value="br">Brasil</option><option value="cl" selected>Chile</option><option value="co">Colombia</option><option value="cr">Costa Rica</option><option value="ec">Ecuador</option><option value="sv">El Salvador</option><option value="gt">Guatemala</option><option value="mx">México</option><option value="pa">Panamá</option><option value="py">Paraguay</option><option value="pe">Perú</option><option value="pr">Puerto Rico</option><option value="do">República Dominicana</option><option value="uy">Uruguay</option>
      </select>
     </label>
     <div class="mapa">
@@ -806,12 +639,9 @@
      <a class="pais" href="#pais-do" data-pais="do" aria-label="República Dominicana (DO)"><abbr title="República Dominicana">DO</abbr></a>
      <a class="pais" href="#pais-pr" data-pais="pr" aria-label="Puerto Rico (PR)"><abbr title="Puerto Rico">PR</abbr></a>
      <a class="pais" href="#pais-gt" data-pais="gt" aria-label="Guatemala (GT)"><abbr title="Guatemala">GT</abbr></a>
-     <a class="pais" href="#pais-hn" data-pais="hn" aria-label="Honduras (HN)"><abbr title="Honduras">HN</abbr></a>
      <a class="pais" href="#pais-sv" data-pais="sv" aria-label="El Salvador (SV)"><abbr title="El Salvador">SV</abbr></a>
-     <a class="pais" href="#pais-ni" data-pais="ni" aria-label="Nicaragua (NI)"><abbr title="Nicaragua">NI</abbr></a>
      <a class="pais" href="#pais-cr" data-pais="cr" aria-label="Costa Rica (CR)"><abbr title="Costa Rica">CR</abbr></a>
      <a class="pais" href="#pais-pa" data-pais="pa" aria-label="Panamá (PA)"><abbr title="Panamá">PA</abbr></a>
-     <a class="pais" href="#pais-ve" data-pais="ve" aria-label="Venezuela (VE)"><abbr title="Venezuela">VE</abbr></a>
      <a class="pais" href="#pais-co" data-pais="co" aria-label="Colombia (CO)"><abbr title="Colombia">CO</abbr></a>
      <a class="pais" href="#pais-ec" data-pais="ec" aria-label="Ecuador (EC)"><abbr title="Ecuador">EC</abbr></a>
      <a class="pais" href="#pais-br" data-pais="br" aria-label="Brasil (BR)"><abbr title="Brasil">BR</abbr></a>
@@ -828,9 +658,9 @@
 
     <article class="ficha" id="pais-cl" data-pais="cl">
      <h3><span class="iso2" aria-hidden="true">CL</span>Chile</h3>
-     <p class="dato-de">Dato del mercado</p>
-     <p class="dato"><strong>3672&nbsp;MW</strong> (17&#8239;202&nbsp;MWh) de baterías en operación a octubre de 2026, y otros 4837&nbsp;MW en construcción.</p>
-     <p class="fuente">Fuente: <a href="https://cdn.acera.cl/wp-content/uploads/2026/11/2026-10-Boletin-Estadisticas-ACERA.pdf" target="_blank" rel="noopener">ACERA, boletín de estadísticas, octubre de 2026</a></p>
+     <p class="dato"><strong>3.672&nbsp;MW</strong> (17.202&nbsp;MWh) de baterías en operación a octubre de 2026, y otros 4.837&nbsp;MW en construcción.</p>
+     <p class="dato">Otra medida: el Coordinador Eléctrico Nacional informa 4.297&nbsp;MW conectados al 23/11/2026.</p>
+     <p class="fuente">Fuentes: <a href="https://cdn.acera.cl/wp-content/uploads/2026/11/2026-10-Boletin-Estadisticas-ACERA.pdf" target="_blank" rel="noopener">ACERA, boletín de estadísticas, octubre de 2026<span class="oculto"> (se abre en otra pestaña)</span></a> y Coordinador Eléctrico&nbsp;Nacional,&nbsp;<a href="https://infotecnica.coordinador.cl/instalaciones/compensadores-activos" target="_blank" rel="noopener">Infotécnica<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Quien contrata su energía libremente</dt><dd>Cliente libre</dd></div>
       <div><dt>Operador del sistema</dt><dd>Coordinador Eléctrico Nacional</dd></div>
@@ -841,9 +671,8 @@
 
     <article class="ficha" id="pais-ar" data-pais="ar">
      <h3><span class="iso2" aria-hidden="true">AR</span>Argentina</h3>
-     <p class="dato-de">Dato del mercado</p>
      <p class="dato"><strong class="frase">Dos licitaciones</strong> adjudicaron almacenamiento en baterías: AlmaGBA (713&nbsp;MW, 2025) y AlmaSADI (700,5&nbsp;MW, julio de 2026).</p>
-     <p class="fuente">Fuentes: <a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/344103/20260707" target="_blank" rel="noopener">Boletín Oficial, Resolución SE 155/2026</a> y <a href="https://www.pv-magazine-latam.com/2026/07/08/argentina-adjudica-7005-mw-de-almacenamiento-en-baterias-en-nodos-criticos-del-sadi/" target="_blank" rel="noopener">pv magazine Latinoamérica, 8 de julio de 2026</a></p>
+     <p class="fuente">Fuentes: <a href="https://www.boletinoficial.gob.ar/detalleAviso/primera/344103/20260707" target="_blank" rel="noopener">Boletín Oficial, Resolución SE 155/2026<span class="oculto"> (se abre en otra pestaña)</span></a> y <a href="https://www.pv-magazine-latam.com/2026/07/08/argentina-adjudica-7005-mw-de-almacenamiento-en-baterias-en-nodos-criticos-del-sadi/" target="_blank" rel="noopener">pv magazine Latinoamérica, 8 de julio de 2026<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Quien contrata su energía libremente</dt><dd>Gran usuario (GUMA, GUME, GUDI)</dd></div>
       <div><dt>Operador del sistema</dt><dd>CAMMESA</dd></div>
@@ -854,9 +683,8 @@
 
     <article class="ficha" id="pais-br" data-pais="br">
      <h3><span class="iso2" aria-hidden="true">BR</span>Brasil</h3>
-     <p class="dato-de">Dato del mercado</p>
      <p class="dato"><strong class="frase">Ley 15.269</strong> de 2025: sumó el almacenamiento a las competencias de ANEEL. Desde el 25 de noviembre de 2027, los consumidores industriales y comerciales de baja tensión podrán elegir a su proveedor; el resto, desde noviembre de 2028.</p>
-     <p class="fuente">Fuentes: <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15269.htm" target="_blank" rel="noopener" lang="pt">Presidência da República, Lei 15.269/2025</a> y <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13097.htm" target="_blank" rel="noopener">Decreto 13.097/2026</a></p>
+     <p class="fuente">Fuentes: <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15269.htm" target="_blank" rel="noopener" lang="pt">Presidência da República, Lei 15.269/2025<span class="oculto" lang="es"> (se abre en otra pestaña)</span></a> y <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13097.htm" target="_blank" rel="noopener">Decreto 13.097/2026<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Quien contrata su energía libremente</dt><dd lang="pt">Consumidor livre</dd></div>
       <div><dt>Operador del sistema</dt><dd>ONS</dd></div>
@@ -867,9 +695,8 @@
 
     <article class="ficha" id="pais-mx" data-pais="mx">
      <h3><span class="iso2" aria-hidden="true">MX</span>México</h3>
-     <p class="dato-de">Dato del mercado</p>
      <p class="dato"><strong class="frase">Cinco modalidades</strong> para integrar almacenamiento: desde abril de 2026 rigen nuevas disposiciones, con potencia acreditable a partir de tres horas de duración.</p>
-     <p class="fuente">Fuente: <a href="https://dof.gob.mx/nota_detalle.php?codigo=5785045&amp;fecha=16/04/2026" target="_blank" rel="noopener">Diario Oficial de la Federación, 16 de abril de 2026</a></p>
+     <p class="fuente">Fuente: <a href="https://dof.gob.mx/nota_detalle.php?codigo=5785045&amp;fecha=16/04/2026" target="_blank" rel="noopener">Diario Oficial de la Federación, 16 de abril de 2026<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Quien contrata su energía libremente</dt><dd>Usuario calificado</dd></div>
       <div><dt>Operador del sistema</dt><dd>CENACE</dd></div>
@@ -879,9 +706,8 @@
 
     <article class="ficha" id="pais-co" data-pais="co">
      <h3><span class="iso2" aria-hidden="true">CO</span>Colombia</h3>
-     <p class="dato-de">Dato del mercado</p>
      <p class="dato"><strong class="frase">CREG 101&nbsp;113</strong> de junio de 2026: la resolución define cómo se incorporan las baterías al sistema interconectado.</p>
-     <p class="fuente">Fuente: <a href="https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_101-113_2026.htm" target="_blank" rel="noopener">CREG, Resolución 101 113 de 2026</a></p>
+     <p class="fuente">Fuente: <a href="https://gestornormativo.creg.gov.co/gestor/entorno/docs/resolucion_creg_101-113_2026.htm" target="_blank" rel="noopener">CREG, Resolución 101 113 de 2026<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Quien contrata su energía libremente</dt><dd>Usuario no regulado</dd></div>
       <div><dt>Operador del sistema</dt><dd>XM</dd></div>
@@ -893,9 +719,8 @@
 
     <article class="ficha" id="pais-pe" data-pais="pe">
      <h3><span class="iso2" aria-hidden="true">PE</span>Perú</h3>
-     <p class="dato-de">Dato del mercado</p>
      <p class="dato"><strong class="frase">Aún en proyecto:</strong> en abril de 2026 el ministerio publicó el proyecto de reglamento de servicios complementarios, que abre su prestación a las baterías.</p>
-     <p class="fuente">Fuentes: <a href="https://www.gob.pe/institucion/minem/normas-legales/8033014-171-2026-minem-dm" target="_blank" rel="noopener">MINEM, Resolución Ministerial 171-2026</a> y <a href="https://www.pv-magazine-latam.com/2026/04/21/el-ministerio-de-energia-y-minas-de-peru-publica-proyecto-de-reglamento-para-impulsar-las-energias-renovables/" target="_blank" rel="noopener">pv magazine Latinoamérica, 21 de abril de 2026</a></p>
+     <p class="fuente">Fuentes: <a href="https://www.gob.pe/institucion/minem/normas-legales/8033014-171-2026-minem-dm" target="_blank" rel="noopener">MINEM, Resolución Ministerial 171-2026<span class="oculto"> (se abre en otra pestaña)</span></a> y <a href="https://www.pv-magazine-latam.com/2026/04/21/el-ministerio-de-energia-y-minas-de-peru-publica-proyecto-de-reglamento-para-impulsar-las-energias-renovables/" target="_blank" rel="noopener">pv magazine Latinoamérica, 21 de abril de 2026<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Quien contrata su energía libremente</dt><dd>Usuario libre</dd></div>
       <div><dt>Operador del sistema</dt><dd>COES</dd></div>
@@ -906,9 +731,8 @@
 
     <article class="ficha" id="pais-do" data-pais="do">
      <h3><span class="iso2" aria-hidden="true">DO</span>República Dominicana</h3>
-     <p class="dato-de">Dato del mercado</p>
      <p class="dato"><strong class="frase">Hasta 900&nbsp;MW</strong> solares y eólicos con baterías de al menos cuatro horas: la aprobación de las bases de la licitación se informó en noviembre de 2026.</p>
-     <p class="fuente">Fuente: <a href="https://www.pv-magazine-latam.com/2026/11/24/republica-dominicana-aprueba-las-bases-para-licitar-hasta-900-mw-solares-y-eolicos-con-almacenamiento/" target="_blank" rel="noopener">pv magazine Latinoamérica, 24 de noviembre de 2026</a></p>
+     <p class="fuente">Fuente: <a href="https://www.pv-magazine-latam.com/2026/11/24/republica-dominicana-aprueba-las-bases-para-licitar-hasta-900-mw-solares-y-eolicos-con-almacenamiento/" target="_blank" rel="noopener">pv magazine Latinoamérica, 24 de noviembre de 2026<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Quien contrata su energía libremente</dt><dd>Usuario no regulado</dd></div>
       <div><dt>Operador del sistema</dt><dd>Organismo Coordinador</dd></div>
@@ -919,9 +743,8 @@
 
     <article class="ficha" id="pais-pa" data-pais="pa">
      <h3><span class="iso2" aria-hidden="true">PA</span>Panamá</h3>
-     <p class="dato-de">Dato del mercado</p>
      <p class="dato"><strong class="frase">Dos licitaciones</strong> de potencia y energía para 2027, con participación de baterías, anunció el gobierno en julio de 2026.</p>
-     <p class="fuente">Fuente: <a href="https://www.energia.gob.pa/comunicado-de-prensa-panama-anuncia-dos-nuevas-licitaciones-de-energia-para-2027-y-abre-la-puerta-al-almacenamiento-con-baterias/" target="_blank" rel="noopener">Secretaría Nacional de Energía, 14 de julio de 2026</a></p>
+     <p class="fuente">Fuente: <a href="https://www.energia.gob.pa/comunicado-de-prensa-panama-anuncia-dos-nuevas-licitaciones-de-energia-para-2027-y-abre-la-puerta-al-almacenamiento-con-baterias/" target="_blank" rel="noopener">Secretaría Nacional de Energía, 14 de julio de 2026<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Quien contrata su energía libremente</dt><dd>Gran cliente</dd></div>
       <div><dt>Operador del sistema</dt><dd>Centro Nacional de Despacho (ETESA)</dd></div>
@@ -931,9 +754,8 @@
 
     <article class="ficha" id="pais-gt" data-pais="gt">
      <h3><span class="iso2" aria-hidden="true">GT</span>Guatemala</h3>
-     <p class="dato-de">Dato del mercado</p>
-     <p class="dato"><strong class="frase">Hasta 1400&nbsp;MW</strong> de potencia firme pidió la licitación PEG-5, con contratos de hasta 15 años. Entre las ofertas de febrero de 2026 hubo proyectos solares con almacenamiento.</p>
-     <p class="fuente">Fuente: <a href="https://www.pv-magazine-latam.com/2026/02/16/la-licitacion-de-energia-electrica-peg-5-de-guatemala-atrae-51-empresas-que-triplican-la-oferta-de-capacidad-solicitada/" target="_blank" rel="noopener">pv magazine Latinoamérica, 16 de febrero de 2026</a></p>
+     <p class="dato"><strong class="frase">Hasta 1.400&nbsp;MW</strong> de potencia firme pidió la licitación PEG-5, con contratos de hasta 15 años. Entre las ofertas de febrero de 2026 hubo proyectos solares con almacenamiento.</p>
+     <p class="fuente">Fuente: <a href="https://www.pv-magazine-latam.com/2026/02/16/la-licitacion-de-energia-electrica-peg-5-de-guatemala-atrae-51-empresas-que-triplican-la-oferta-de-capacidad-solicitada/" target="_blank" rel="noopener">pv magazine Latinoamérica, 16 de febrero de 2026<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Quien contrata su energía libremente</dt><dd>Gran usuario</dd></div>
       <div><dt>Operador del sistema</dt><dd>Administrador del Mercado Mayorista (AMM)</dd></div>
@@ -943,9 +765,8 @@
 
     <article class="ficha" id="pais-uy" data-pais="uy">
      <h3><span class="iso2" aria-hidden="true">UY</span>Uruguay</h3>
-     <p class="dato-de">Dato del mercado</p>
      <p class="dato"><strong class="frase">Licitación solar:</strong> en noviembre de 2026 UTE llamó a ofertas para comprar energía fotovoltaica a privados. Se reciben hasta el 27 de enero de 2027.</p>
-     <p class="fuente">Fuente: <a href="https://www.comprasestatales.gub.uy/consultas/detalle/mostrar-llamado/1/id/1382756" target="_blank" rel="noopener">Compras Estatales, Licitación Pública 104220/2026</a></p>
+     <p class="fuente">Fuente: <a href="https://www.comprasestatales.gub.uy/consultas/detalle/mostrar-llamado/1/id/1382756" target="_blank" rel="noopener">Compras Estatales, Licitación Pública 104220/2026<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Quien contrata su energía libremente</dt><dd>Gran consumidor</dd></div>
       <div><dt>Operador del sistema</dt><dd>ADME</dd></div>
@@ -955,9 +776,8 @@
 
     <article class="ficha" id="pais-py" data-pais="py">
      <h3><span class="iso2" aria-hidden="true">PY</span>Paraguay</h3>
-     <p class="dato-de">Dato del mercado</p>
-     <p class="dato"><strong class="frase">Hasta 30 años</strong> pueden durar los contratos de energía renovable no hidráulica que la ANDE puede licitar, con o sin almacenamiento, según la Ley 7599 de 2025.</p>
-     <p class="fuente">Fuente: <a href="https://www.pv-magazine-latam.com/2026/05/25/paraguay-presenta-una-licitacion-internacional-para-una-central-solar-de-140-mw-bajo-el-nuevo-regimen-renovable/" target="_blank" rel="noopener">pv magazine Latinoamérica, 25 de mayo de 2026</a></p>
+     <p class="dato"><strong class="frase">Hasta 30 años</strong> pueden durar los contratos de energía renovable no hidráulica que licite la ANDE, con o sin almacenamiento, según la Ley 7599 de 2025.</p>
+     <p class="fuente">Fuente: <a href="https://www.pv-magazine-latam.com/2026/05/25/paraguay-presenta-una-licitacion-internacional-para-una-central-solar-de-140-mw-bajo-el-nuevo-regimen-renovable/" target="_blank" rel="noopener">pv magazine Latinoamérica, 25 de mayo de 2026<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Operador del sistema</dt><dd>ANDE</dd></div>
       <div><dt>Autoridad del sector</dt><dd>Viceministerio de Minas y Energía</dd></div>
@@ -966,9 +786,8 @@
 
     <article class="ficha" id="pais-ec" data-pais="ec">
      <h3><span class="iso2" aria-hidden="true">EC</span>Ecuador</h3>
-     <p class="dato-de">Dato del mercado</p>
-     <p class="dato"><strong>82&nbsp;MWp</strong> tiene Faro de San Marco, la planta solar privada que entró en operación comercial en noviembre de 2026, en Santa Elena.</p>
-     <p class="fuente">Fuente: <a href="https://www.ambienteyenergia.gob.ec/el-mayor-parque-solar-del-ecuador-inicia-operaciones-en-santa-elena-con-el-impulso-del-gobierno-de-daniel-noboa/" target="_blank" rel="noopener">Ministerio de Ambiente y Energía, 5 de noviembre de 2026</a></p>
+     <p class="dato"><strong>82&nbsp;MWp</strong> tiene la planta solar privada que entró en operación comercial en noviembre de 2026, en Santa Elena.</p>
+     <p class="fuente">Fuente: <a href="https://www.ambienteyenergia.gob.ec/el-mayor-parque-solar-del-ecuador-inicia-operaciones-en-santa-elena-con-el-impulso-del-gobierno-de-daniel-noboa/" target="_blank" rel="noopener">Ministerio de Ambiente y Energía, 5 de noviembre de 2026<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Operador del sistema</dt><dd>CENACE</dd></div>
       <div><dt>Regulador</dt><dd>ARCONEL</dd></div>
@@ -977,9 +796,8 @@
 
     <article class="ficha" id="pais-bo" data-pais="bo">
      <h3><span class="iso2" aria-hidden="true">BO</span>Bolivia</h3>
-     <p class="dato-de">Dato del mercado</p>
      <p class="dato"><strong>40&nbsp;MW</strong> en corriente alterna, como mínimo, tendrá la planta solar Contorno Bajo I, en Viacha (La Paz). ENDE abrió su licitación internacional en noviembre de 2026.</p>
-     <p class="fuente">Fuentes: <a href="https://www.pv-magazine-latam.com/2026/11/17/la-estatal-boliviana-ende-licita-la-construccion-de-la-planta-solar-contorno-bajo-i-de-40-mw/" target="_blank" rel="noopener">pv magazine Latinoamérica, 17 de noviembre de 2026</a> y <a href="https://www.ende.bo/nacional-internacional/vigentes" target="_blank" rel="noopener">ENDE, licitación ENDE-KFW-2026-002</a></p>
+     <p class="fuente">Fuentes: <a href="https://www.pv-magazine-latam.com/2026/11/17/la-estatal-boliviana-ende-licita-la-construccion-de-la-planta-solar-contorno-bajo-i-de-40-mw/" target="_blank" rel="noopener">pv magazine Latinoamérica, 17 de noviembre de 2026<span class="oculto"> (se abre en otra pestaña)</span></a> y <a href="https://www.ende.bo/nacional-internacional/vigentes" target="_blank" rel="noopener">ENDE, licitación ENDE-KFW-2026-002<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Operador del sistema</dt><dd>Comité Nacional de Despacho de Carga (CNDC)</dd></div>
       <div><dt>Regulador</dt><dd>AETN</dd></div>
@@ -988,9 +806,8 @@
 
     <article class="ficha" id="pais-sv" data-pais="sv">
      <h3><span class="iso2" aria-hidden="true">SV</span>El Salvador</h3>
-     <p class="dato-de">Dato del mercado</p>
      <p class="dato"><strong>847&nbsp;MW</strong> solares fotovoltaicos al cierre de 2025: cerca del 26&nbsp;% de la capacidad instalada y la primera tecnología del país.</p>
-     <p class="fuente">Fuente: <a href="https://www.pv-magazine-latam.com/2026/07/01/la-fotovoltaica-en-el-salvador-alcanza-84662-mw-y-pasa-a-liderar-la-capacidad-instalada-de-generacion-electrica/" target="_blank" rel="noopener">pv magazine Latinoamérica, con datos de SIGET, 1 de julio de 2026</a></p>
+     <p class="fuente">Fuente: <a href="https://www.pv-magazine-latam.com/2026/07/01/la-fotovoltaica-en-el-salvador-alcanza-84662-mw-y-pasa-a-liderar-la-capacidad-instalada-de-generacion-electrica/" target="_blank" rel="noopener">pv magazine Latinoamérica, con datos de SIGET, 1 de julio de 2026<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Operador del sistema</dt><dd>Unidad de Transacciones (UT)</dd></div>
       <div><dt>Regulador</dt><dd>SIGET</dd></div>
@@ -999,9 +816,8 @@
 
     <article class="ficha" id="pais-cr" data-pais="cr">
      <h3><span class="iso2" aria-hidden="true">CR</span>Costa Rica</h3>
-     <p class="dato-de">Dato del mercado</p>
      <p class="dato"><strong class="frase">50 de 86&nbsp;MW</strong> solares privados adjudicados por el ICE en 2024 ya operaban en noviembre de 2026.</p>
-     <p class="fuente">Fuente: <a href="https://www.pv-magazine-latam.com/2026/11/20/costa-rica-incorpora-50-mw-solares-de-un-bloque-de-86-mw-adjudicado-por-el-ice/" target="_blank" rel="noopener">pv magazine Latinoamérica, 20 de noviembre de 2026</a></p>
+     <p class="fuente">Fuente: <a href="https://www.pv-magazine-latam.com/2026/11/20/costa-rica-incorpora-50-mw-solares-de-un-bloque-de-86-mw-adjudicado-por-el-ice/" target="_blank" rel="noopener">pv magazine Latinoamérica, 20 de noviembre de 2026<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Operador del sistema</dt><dd>ICE</dd></div>
       <div><dt>Regulador</dt><dd>ARESEP</dd></div>
@@ -1010,132 +826,97 @@
 
     <article class="ficha" id="pais-pr" data-pais="pr">
      <h3><span class="iso2" aria-hidden="true">PR</span>Puerto Rico</h3>
-     <p class="dato-de">Dato del mercado</p>
      <p class="dato"><strong>220&nbsp;MW</strong> de baterías en Arecibo y Santa Isabel: en agosto de 2026 el Departamento de Energía de Estados Unidos cerró el préstamo que las financia.</p>
-     <p class="fuente">Fuente: <a href="https://www.energy.gov/edf/articles/does-office-energy-dominance-financing-closes-loan-strengthen-puerto-ricos-grid" target="_blank" rel="noopener">U.S. Department of Energy, 5 de agosto de 2026</a></p>
+     <p class="fuente">Fuente: <a href="https://www.energy.gov/edf/articles/does-office-energy-dominance-financing-closes-loan-strengthen-puerto-ricos-grid" target="_blank" rel="noopener">U.S. Department of Energy, 5 de agosto de 2026<span class="oculto"> (se abre en otra pestaña)</span></a></p>
      <dl class="vocab">
       <div><dt>Regulador</dt><dd>Negociado de Energía de Puerto Rico</dd></div>
      </dl>
     </article>
 
-    <article class="ficha" id="pais-hn" data-pais="hn">
-     <h3><span class="iso2" aria-hidden="true">HN</span>Honduras</h3>
-     <p class="dato">Aún no publicamos un dato verificado de Honduras. Su marco regulatorio se revisa en la primera conversación.</p>
-     <dl class="vocab">
-      <div><dt>Quien contrata su energía libremente</dt><dd>Consumidor calificado</dd></div>
-      <div><dt>Operador del sistema</dt><dd>Centro Nacional de Despacho (ENEE)</dd></div>
-      <div><dt>Regulador</dt><dd>CREE</dd></div>
-     </dl>
-    </article>
-
-    <article class="ficha" id="pais-ni" data-pais="ni">
-     <h3><span class="iso2" aria-hidden="true">NI</span>Nicaragua</h3>
-     <p class="dato">Aún no publicamos un dato verificado de Nicaragua. Su marco regulatorio se revisa en la primera conversación.</p>
-    </article>
-
-    <article class="ficha" id="pais-ve" data-pais="ve">
-     <h3><span class="iso2" aria-hidden="true">VE</span>Venezuela</h3>
-     <p class="dato">Aún no publicamos un dato verificado de Venezuela. Su marco regulatorio se revisa en la primera conversación.</p>
-    </article>
-
-    <nav class="otros" aria-label="Otros mercados">
-     <p class="otros-t">Otros mercados</p>
-     <a class="pais" href="#pais-ar" data-pais="ar">Argentina</a>
-     <a class="pais" href="#pais-br" data-pais="br">Brasil</a>
-     <a class="pais" href="#pais-co" data-pais="co">Colombia</a>
-     <a class="pais" href="#pais-mx" data-pais="mx">México</a>
-    </nav>
-
    </div>
   </div>
-  <p class="latam-pie">Última revisión: 25 de noviembre de 2026. La regulación cambia: confirmamos su aplicación en cada proyecto. Los enlaces de las fuentes se abren en otra pestaña. ¿Tu país no está? <a href="/#f-nombre">Cuéntanos el caso</a>.</p>
+  <p class="latam-pie">Última revisión: 25 de noviembre de 2026. ¿Tu país no está? <a href="/#contacto">Cuéntanos el caso</a>.</p>
+
+  <div class="normas-linea" id="normas">
+   <h3>Normas internacionales de referencia</h3>
+   <ul>
+    <li>IEC 62933-5-2</li><li>UL 9540A</li><li>NFPA 855</li><li>IEEE 1547</li><li>IEEE 2800</li><li>IEC 62548-1</li><li>IEC 62477-1</li><li>IEC 61850</li>
+   </ul>
+   <p>Marcos de diseño, no certificaciones de nuestra firma.</p>
+  </div>
  </div>
 </section>
 
-<!-- ================= 08 PERFILES ================= -->
-<section class="seccion" id="perfiles" aria-labelledby="t-perfiles">
+<!-- ================= 06 PREGUNTAS ================= -->
+<section class="seccion fondo-suave" id="preguntas" aria-labelledby="t-preguntas">
  <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">08</p>
-  <p class="etiqueta">Para quién</p>
-  <h2 class="tit" id="t-perfiles">Quién puede traernos su proyecto</h2>
- </div>
- <div class="reticula">
-  <ul class="perfiles">
-   <li><h3>Industria y comercio</h3><p>¿Me sirve una batería para mis picos de demanda o mi respaldo? ¿De qué tamaño?</p><a class="enlace" href="#estimador">Estima el tamaño <span aria-hidden="true">→</span></a></li>
-   <li><h3>Desarrolladores y generadoras</h3><p>¿Cómo sumo almacenamiento a mi parque? ¿Qué me va a pedir la conexión?</p><a class="enlace" href="#metodo">Ver el método <span aria-hidden="true">→</span></a></li>
-   <li><h3>Distribuidoras, cooperativas y empresas públicas</h3><p>¿Cómo especifico y licito un sistema de baterías?</p><a class="enlace" href="#proyectos">Ver los tipos de encargo <span aria-hidden="true">→</span></a></li>
-   <li><h3>Contratistas e instaladores</h3><p>Necesito ingeniería y estudios para mi oferta o mi obra.</p><a class="enlace" href="#entregables">Ver entregables de ejemplo <span aria-hidden="true">→</span></a></li>
-   <li><h3>Inversionistas</h3><p>Necesito una revisión técnica antes de decidir.</p><a class="enlace" href="/#f-nombre">Cuéntanos tu proyecto <span aria-hidden="true">→</span></a></li>
-  </ul>
- </div>
-</section>
-
-<!-- ================= 09 PREGUNTAS ================= -->
-<section class="seccion" id="preguntas" aria-labelledby="t-preguntas">
- <div class="reticula cabecera">
-  <p class="num" aria-hidden="true">09</p>
-  <p class="etiqueta">Preguntas</p>
+  <p class="num" aria-hidden="true">06</p>
   <h2 class="tit" id="t-preguntas">Preguntas frecuentes</h2>
  </div>
  <div class="reticula">
   <div class="faq">
    <details>
-    <summary>¿Quiénes están detrás de Solution&nbsp;&amp;&nbsp;BESS?</summary>
-    <p>Somos una firma nueva de ingeniería en energía y almacenamiento, con base en Chile. Por eso publicamos el método, ejemplos de entregables y los supuestos de cálculo: para que puedas evaluar cómo trabajamos antes de contratar. Estamos constituyendo la sociedad y publicaremos aquí su razón social.</p>
+    <summary><span>¿Quiénes están detrás de Solution&nbsp;&amp;&nbsp;BESS?</span></summary>
+    <p>Solution &amp; BESS es una firma de ingeniería en formación, con base en Chile. En la primera conversación te contamos quién lleva tu proyecto y cómo facturamos.</p>
    </details>
    <details>
-    <summary>¿Cuánto cuesta la ingeniería?</summary>
+    <summary><span>¿Cuánto cuesta la ingeniería?</span></summary>
     <p>Depende del alcance. Después de la conversación inicial recibes una propuesta por etapa, con precio, entregables y plazos. La conversación y la propuesta no te comprometen a contratar.</p>
    </details>
    <details>
-    <summary>¿Cuánto cuesta un sistema de baterías y cuánto voy a ahorrar?</summary>
+    <summary><span>¿Cuánto cuesta un sistema de baterías y cuánto voy a ahorrar?</span></summary>
     <p>No damos cifras sin ver los datos de tu proyecto. El costo depende de la potencia, las horas de almacenamiento, el fabricante, las obras de conexión, la logística y los impuestos de cada país. El beneficio depende de tu tarifa o tu contrato y de tu perfil de consumo. Eso es justamente lo que responde la prefactibilidad.</p>
    </details>
    <details>
-    <summary>¿Qué hacen con mis documentos?</summary>
-    <p>Usamos los documentos para preparar tu consulta o prestar el servicio. Si necesitas compartir documentos de acceso restringido, escríbenos primero para coordinar cómo enviarlos. Consulta nuestra <a href="/privacidad">página de privacidad y cookies</a>.</p>
+    <summary><span>¿La potencia del conversor se indica en kW o en kVA?</span></summary>
+    <p>En kW de potencia activa, que es lo que la batería entrega o absorbe. Los kVA del conversor se definen en la ingeniería, según la potencia reactiva que pida la conexión.</p>
    </details>
    <details>
-    <summary>¿En qué países trabajan?</summary>
-    <p>Nuestra base está en Chile. Escríbenos con el país, la etapa y el tipo de proyecto para revisar su alcance y los requisitos locales.</p>
-   </details>
-   <details>
-    <summary>¿Quién firma los estudios que exige mi país?</summary>
-    <p>Depende del país y del trámite: algunos estudios deben llevar la firma de un profesional habilitado localmente. Lo revisamos en la primera conversación y la propuesta lo deja por escrito.</p>
-   </details>
-   <details>
-    <summary>¿Cómo comparan equipos de baterías?</summary>
-    <p>Comparamos las ofertas según los requisitos del proyecto, como la capacidad útil, la eficiencia, las garantías, la conexión y el servicio técnico.</p>
-   </details>
-   <details>
-    <summary>¿Qué información necesito para que evalúen mi proyecto?</summary>
-    <p>Para una empresa: consumos, facturas o recibos de los últimos 12 meses (mejor si hay perfil horario o cada 15 minutos), la tarifa o el contrato vigente, la potencia conectada y el objetivo del proyecto. Para un parque: ubicación, potencia prevista, punto de conexión y etapa de desarrollo. Si te falta algo, empezamos con lo que tengas.</p>
-   </details>
-   <details>
-    <summary>¿Qué estudios eléctricos se necesitan para conectar un proyecto?</summary>
-    <p>Los habituales son flujo de carga, cortocircuito, coordinación de protecciones y, según el caso, estabilidad y calidad de energía. El nombre del trámite y el organismo cambian en cada país.</p>
-   </details>
-   <details>
-    <summary>¿Se pueden agregar baterías a un parque solar que ya opera?</summary>
+    <summary><span>¿Se pueden agregar baterías a un parque solar que ya opera?</span></summary>
     <p>Técnicamente sí. Depende de la regulación del país y de las condiciones de conexión del parque: puede exigir nuevos estudios y cambiar su régimen comercial. Conviene revisar el caso antes de invertir.</p>
    </details>
    <details>
-    <summary>¿Qué etapas de ingeniería tiene un proyecto?</summary>
-    <p>Prefactibilidad y dimensionamiento; ingeniería conceptual y básica; estudios y conexión; especificación y compra; y detalle, obra y puesta en marcha. Puedes contratar una etapa o varias; cada una se cotiza por separado. <a href="#metodo">Ver el método</a>.</p>
-   </details>
-   <details>
-    <summary>¿Qué es un BESS?</summary>
+    <summary><span>¿Qué es un BESS?</span></summary>
     <p>Un BESS (sistema de almacenamiento de energía con baterías) guarda electricidad para entregarla después. Lo forman las celdas y sus módulos, el sistema que las gestiona (BMS), el conversor que une la corriente continua con la alterna (PCS), el sistema de gestión de energía (EMS), la transformación, las protecciones y la climatización.</p>
    </details>
    <details>
-    <summary>¿Qué diferencia hay entre la potencia (MW) y la energía (MWh) de una batería?</summary>
-    <p>La potencia (MW) dice cuánto puede entregar en un instante. La energía (MWh) dice cuánto puede entregar en total: dividida por la potencia, da la duración. Un sistema de 10&nbsp;MW y 40&nbsp;MWh útiles entrega 10&nbsp;MW durante 4 horas. La energía instalada es algo mayor que la útil. El tamaño se define a partir del uso y del perfil de carga, no del catálogo.</p>
+    <summary><span>¿Qué diferencia hay entre la potencia (MW) y la energía (MWh) de una batería?</span></summary>
+    <p>La potencia (MW) es cuánto entrega en un instante; la energía (MWh), cuánto entrega en total. Dividida por la potencia, la energía da la duración: 10&nbsp;MW y 40&nbsp;MWh útiles entregan 10&nbsp;MW durante 4 horas. La energía instalada es algo mayor que la útil. El tamaño sale del uso y del perfil de carga, no del catálogo.</p>
    </details>
   </div>
  </div>
 </section>
+
+<!-- ================= CIERRE ================= -->
+<section class="seccion fondo-azul cierre" id="hablemos" aria-labelledby="t-cierre">
+ <div class="reticula">
+  <div class="cierre-texto">
+   <h2 class="tit" id="t-cierre">¿Tienes un proyecto con baterías o solar?</h2>
+   <p class="cierre-bajada">Cuéntanos dónde es y qué necesitas resolver. Si te falta algún dato, empezamos con lo que tengas.</p>
+   <p class="cierre-accion"><a class="boton claro" href="/#contacto">Cuéntanos tu proyecto <span class="fl" aria-hidden="true">→</span></a></p>
+  </div>
+  <div class="a-mano">
+   <h3>Qué tener a mano</h3>
+   <ul>
+    <li><b>Si eres una empresa</b> Consumo de 12 meses, idealmente cada 15 minutos, facturas, tarifa o contrato y potencia conectada.</li>
+    <li><b>Si desarrollas un parque o una planta</b> Ubicación, punto de conexión, potencia, etapa y, si existen, perfil de generación y límite de inyección.</li>
+   </ul>
+  </div>
+  <nav class="cierre-otros" id="proyectos" aria-labelledby="t-otros">
+   <h3 class="cierre-otros-tit" id="t-otros">Servicios</h3>
+   <ul class="tarjetas de-4">
+    <li><a class="tarjeta" href="/ingenieria-bess"><span class="tarjeta-tit">Ingeniería BESS</span><span class="tarjeta-txt">Para qué sirve la batería, de qué tamaño y cómo se conecta.</span></a></li>
+    <li><a class="tarjeta" href="/ingenieria-solar-fotovoltaica"><span class="tarjeta-tit">Solar, híbridos y microrredes</span><span class="tarjeta-txt">Plantas solares, híbridos y microrredes.</span></a></li>
+    <li><a class="tarjeta" href="/estudios-de-conexion"><span class="tarjeta-tit">Estudios de conexión</span><span class="tarjeta-txt">Los estudios que pide el operador para conectar a la red.</span></a></li>
+    <li><a class="tarjeta" href="/evaluacion-tecnico-economica"><span class="tarjeta-tit">Evaluación y licitación de equipos</span><span class="tarjeta-txt">Decidir qué conviene y comparar ofertas con los mismos criterios.</span></a></li>
+   </ul>
+  </nav>
+ </div>
+</section>
+
 </main>
 
+<!-- comun:pie -->
 <footer class="pie">
  <div class="reticula">
   <div class="pie-marca">
@@ -1148,22 +929,31 @@
 <path d="M103 2 L67 78 L88 78 L73 138 L113 56 L91 56 Z" fill="#D39B22" stroke="#07121B" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>
 </svg></span>
    <p class="ln">SOLUTION <i>&amp;</i> <b>BESS</b></p>
-   <p>Solution &amp; BESS (Solution and BESS): ingeniería en energía y almacenamiento. Empresa en formación, con base en Chile.</p>
-  </div>
-  <nav class="pie-enlaces" aria-label="Enlaces del pie">
-   <a href="/">Inicio</a>
-   <a href="/#proyectos">Servicios</a>
-   <a href="/ingenieria">Ingeniería</a>
-   <a href="/diagnostico-renovacion">Diagnóstico en Chile</a>
-   <a href="/privacidad">Privacidad y cookies</a>
-  </nav>
-  <div class="pie-contacto">
+   <p>Ingeniería en energía y almacenamiento. Empresa en formación, con base en Chile.</p>
    <p><!--email_off--><a href="mailto:contacto@solutionandbess.com">contacto@solutionandbess.com</a><!--/email_off--></p>
-   <p><a href="https://www.instagram.com/solutionandbess/" target="_blank" rel="noopener">Instagram @solutionandbess</a></p>
   </div>
-  <p class="pie-nota">Imágenes de referencia con licencia de uso comercial. Ilustraciones propias. © 2026 Solution &amp; BESS.</p>
+  <nav class="pie-col pie-servicios" aria-labelledby="pie-servicios-t">
+   <p class="pie-tit" id="pie-servicios-t">Servicios</p>
+   <ul>
+    <li><a href="/ingenieria-bess">Ingeniería BESS</a></li>
+    <li><a href="/ingenieria-solar-fotovoltaica">Solar, híbridos y microrredes</a></li>
+    <li><a href="/estudios-de-conexion">Estudios de conexión</a></li>
+    <li><a href="/evaluacion-tecnico-economica">Evaluación y licitación de equipos</a></li>
+    <li><a href="/ingenieria">Guía de ingeniería</a></li>
+    <li><a href="/diagnostico-renovacion">Diagnóstico en Chile</a></li>
+   </ul>
+  </nav>
+  <nav class="pie-col pie-sitio" aria-labelledby="pie-sitio-t">
+   <p class="pie-tit" id="pie-sitio-t">Sitio</p>
+   <ul>
+    <li><a href="/privacidad">Privacidad y cookies</a></li>
+    <li><a href="https://www.instagram.com/solutionandbess/" target="_blank" rel="noopener">Instagram @solutionandbess<span class="oculto"> (se abre en otra pestaña)</span></a></li>
+   </ul>
+  </nav>
+  <p class="pie-nota">©&nbsp;2026 Solution &amp; BESS.</p>
  </div>
 </footer>
+<!-- /comun:pie -->
 
 </body>
 </html>

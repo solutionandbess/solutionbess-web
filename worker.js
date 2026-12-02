@@ -12,9 +12,11 @@
 // panel de Cloudflare.
 //
 // Orden: primero se avisa y después se guarda. Si el aviso no salió o no confirmó a tiempo (falta el secreto, se
-// alcanzó el tope de avisos, o el servicio de correo falló o tardó), la fila se guarda con el origen terminado en
-// «-sinaviso», para que se vea en Supabase. Si lo que falla es guardar, el correo es la única copia. Si fallan las
-// dos cosas, se responde 502 y el navegador guarda directo con el origen terminado en «-directo».
+// alcanzó el tope de avisos, o el servicio de correo falló o no confirmó dentro de PLAZO_AVISO), la fila se guarda con
+// el origen terminado en «-sinaviso», para que se vea en Supabase. Si lo que falla es guardar, el correo es la única
+// copia. Si fallan las dos cosas antes de responder, se responde 502 y el navegador guarda directo con el origen
+// terminado en «-directo». Si el servicio de correo todavía no confirmó a los 3 segundos, se responde igual y el resto
+// (esperar la confirmación y guardar la fila con la marca que corresponda) sigue en segundo plano.
 
 import { EmailMessage } from "cloudflare:email";
 
@@ -26,16 +28,19 @@ const TAMANO_MAXIMO = 8000; // caracteres del cuerpo; una solicitud completa ocu
 const VENCIMIENTOS = ["2026", "2027", "2028 o después", "No lo sé"];
 const FORMULARIOS = { web: "Diagnóstico de renovación (Chile)", "web-latam": "Portada regional" };
 const ES_CORREO = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-// Plazos en milisegundos. El navegador espera 15 segundos: aviso (9 el primer intento, 10 entre todos los intentos)
-// + guardar (lo que quede, 3 como mínimo) = 13, y los 2 restantes quedan para la red de quien escribe. En las pruebas
-// del 30/11/2026 Cloudflare entregó cada aviso en alrededor de un segundo, pero no le confirmó el envío al Worker
-// dentro de los 4 segundos que había entonces, y las filas quedaron marcadas «-sinaviso» aunque el correo había
-// llegado. Por eso el aviso puede llevarse casi todo el tiempo; guardar, que tardó cerca de un segundo, usa lo que
-// sobre. Con el aviso confirmado, la fila se guarda después de responder, con PLAZO_FONDO. waitUntil da 30 segundos
-// contados desde la respuesta o desde que la persona se va, lo que pase primero: si se va enseguida, el aviso (hasta
-// 10) y el guardado de fondo comparten esos 30, por eso PLAZO_FONDO es 18 y quedan 2 de margen. Cuánto tarda de
-// verdad la confirmación queda anotado en el registro.
-const PLAZO_AVISO = 9000, PLAZO_REINTENTO = 1000, PLAZO_GUARDAR = 3000, PLAZO_FONDO = 18000;
+// Plazos en milisegundos. En la prueba real del 30/11/2026 Cloudflare entregó el aviso en alrededor de un segundo,
+// pero le confirmó el envío al Worker recién a los 11,1 segundos. Para no hacer esperar a la persona, se espera la
+// confirmación hasta PLAZO_RESPUESTA (3) y, si no llegó, se contesta igual y se la sigue esperando en segundo plano
+// (waitUntil) hasta PLAZO_AVISO (16 el primer intento, 17 entre todos los intentos); recién entonces se guarda la
+// fila, con la marca que corresponda, con PLAZO_FONDO (11). waitUntil da 30 segundos contados desde la respuesta o
+// desde que la persona se va, lo que pase primero: si se va enseguida, el aviso (hasta 17) y el guardado de fondo
+// (hasta 11) comparten esos 30 y quedan 2 de margen. Si el aviso falla antes de responder, guardar decide entre 200 y
+// 502 y se espera: tiene hasta PLAZO_PEDIDO (13) desde que llegó el pedido, nunca menos de PLAZO_GUARDAR (3). El
+// navegador espera 15: los 2 restantes quedan para la red de quien escribe. Cuánto tarda de verdad la confirmación
+// queda anotado en el registro. PLAZO_TOPE (1) es para la consulta del tope total de avisos: menos que PLAZO_RESPUESTA,
+// para que un tope que no contesta se resuelva antes de responder.
+const PLAZO_TOPE = 1000;
+const PLAZO_RESPUESTA = 3000, PLAZO_AVISO = 16000, PLAZO_REINTENTO = 1000, PLAZO_PEDIDO = 13000, PLAZO_GUARDAR = 3000, PLAZO_FONDO = 11000;
 // Códigos con los que el servicio de correo rechaza el envío por partes, antes de enviar, cuando el dominio del
 // remitente no está habilitado para Email Sending. La documentación dice que un dominio con sólo Email Routing puede
 // escribir a sus direcciones de destino verificadas con este binding; por si con esta cuenta no fuera así, ante esos
@@ -165,7 +170,7 @@ function redactar(fila, conRespuesta, referencia) {
   };
 }
 
-// «plazo»: con el aviso confirmado, PLAZO_FONDO; sin él, lo que quede de los 13 segundos del pedido, nunca menos de
+// «plazo»: en segundo plano, PLAZO_FONDO; antes de responder, lo que quede de PLAZO_PEDIDO, nunca menos de
 // PLAZO_GUARDAR (ver recibir()).
 async function guardar(fila, plazo) {
   const corte = new AbortController();
@@ -284,11 +289,10 @@ const motivo = (e) => {
   return e.message || "desconocido";
 };
 
-// Un envío que no confirmó dentro del plazo se sigue esperando después de responder (con waitUntil, Cloudflare
-// mantiene vivo el Worker hasta 30 segundos después de la respuesta o de que la persona se vaya, lo que pase primero)
-// sólo para anotar cuándo confirmó o por qué falló. No se reintenta, para no duplicar el aviso, y la fila se guarda
-// marcada «-sinaviso» (o, si guardar también falla, se responde 502 y el navegador la guarda «-directo»). Si no
-// aparece ninguna de las dos líneas, el servicio no contestó dentro de esa ventana.
+// Un envío que no confirmó dentro de PLAZO_AVISO se sigue esperando (con waitUntil, Cloudflare mantiene vivo el
+// Worker hasta 30 segundos después de la respuesta o de que la persona se vaya, lo que pase primero) sólo para anotar
+// cuándo confirmó o por qué falló. No se reintenta, para no duplicar el aviso, y la fila se guarda marcada
+// «-sinaviso». Si no aparece ninguna de las dos líneas, el servicio no contestó dentro de esa ventana.
 function seguirTarde(ctx, envio, inicio) {
   const anotar = envio.then(
     () => console.log("Aviso confirmado tarde, a los " + (Date.now() - inicio) + " ms"),
@@ -301,17 +305,25 @@ async function avisar(env, fila, ctx) {
   const destino = typeof env.AVISO_DESTINO === "string" ? env.AVISO_DESTINO.trim() : "";
   if (!env.AVISO || !destino) throw new Error("Aviso sin configurar");
   if (!direccionSegura(destino)) throw new Error("AVISO_DESTINO no es una dirección válida");
+  // Entre todos los intentos, el aviso no pasa de PLAZO_AVISO + PLAZO_REINTENTO desde aquí, incluida la consulta del tope.
+  const hasta = Date.now() + PLAZO_AVISO + PLAZO_REINTENTO;
   // Tope de avisos por minuto, para que no se pueda llenar el buzón (Cloudflare lo cuenta en cada ubicación y es
-  // aproximado). Si se alcanza, la fila se guarda marcada «-sinaviso».
-  const total = env.LIMITE_TOTAL ? await env.LIMITE_TOTAL.limit({ key: "avisos" }) : { success: false };
-  if (!total.success) throw new Error("Tope total de avisos");
+  // aproximado). Si se alcanza, la fila se guarda marcada «-sinaviso». La consulta tiene un plazo de PLAZO_TOPE: si no
+  // contesta, el aviso cuenta como no enviado antes de responder, y guardar decide entre 200 y 502 (sin plazo, el
+  // pedido contestaba 200 a los 3 s y la fila no se guardaba nunca).
+  let total;
+  try {
+    total = env.LIMITE_TOTAL ? await conPlazo(env.LIMITE_TOTAL.limit({ key: "avisos" }), PLAZO_TOPE) : { success: false };
+  } catch (e) {
+    throw e instanceof PlazoVencido ? new Error("Tope total sin respuesta") : e;
+  }
+  if (!total || !total.success) throw new Error("Tope total de avisos");
   const responderA = direccionSegura(fila.correo) ? fila.correo : null;
   const referencia = crypto.randomUUID().slice(0, 6);
   // Hasta tres intentos, cada uno sólo después de un rechazo explícito del servicio (nunca después de un plazo
   // vencido, para no duplicar el aviso): sin dirección de respuesta si el servicio rechazó el formato, y con el
-  // mensaje MIME completo si rechazó el envío por partes. Entre todos no pasan de PLAZO_AVISO + PLAZO_REINTENTO.
-  let conRespuesta = responderA !== null, porPartes = true, plazo = PLAZO_AVISO;
-  const hasta = Date.now() + PLAZO_AVISO + PLAZO_REINTENTO;
+  // mensaje MIME completo si rechazó el envío por partes. Entre todos no pasan de «hasta».
+  let conRespuesta = responderA !== null, porPartes = true, plazo = Math.min(PLAZO_AVISO, hasta - Date.now());
   for (;;) {
     const { asunto, cuerpo } = redactar(fila, conRespuesta, referencia);
     const mensaje = porPartes
@@ -368,23 +380,35 @@ async function recibir(request, env, ctx) {
   const { fila, error } = validar(datos);
   if (error) return json(400, { ok: false, error });
 
-  // Primero el aviso y después la fila, para poder marcarla si el aviso no salió.
-  const fin = Date.now() + PLAZO_AVISO + PLAZO_REINTENTO + PLAZO_GUARDAR;
-  let avisada = false;
-  try { await avisar(env, fila, ctx); avisada = true; } catch (e) {
+  // Primero el aviso y después la fila, para poder marcarla si el aviso no salió. «resuelto» termina en true si
+  // Cloudflare confirmó el envío (la entrega no la confirma) y en false si falló o no confirmó dentro de PLAZO_AVISO.
+  const fin = Date.now() + PLAZO_PEDIDO;
+  const resuelto = avisar(env, fila, ctx).then(() => true, (e) => {
     // Un plazo vencido no prueba que el aviso no salió: el 30/11 los avisos llegaron aunque la confirmación tardó.
     console.log(e instanceof PlazoVencido ? "Aviso sin confirmar en el plazo: puede haber salido igual" : "No se envió el aviso: " + motivo(e));
-  }
+    return false;
+  });
+  // Se espera la confirmación hasta PLAZO_RESPUESTA: «avisada» queda en true, en false o, si todavía no se sabe, en null.
+  let reloj;
+  const avisada = await Promise.race([resuelto, new Promise((listo) => { reloj = setTimeout(() => listo(null), PLAZO_RESPUESTA); })])
+    .finally(() => clearTimeout(reloj));
+  const fondo = ctx && typeof ctx.waitUntil === "function";
+  const marcada = { ...fila, origen: fila.origen + "-sinaviso" };
 
-  // Con el aviso confirmado (Cloudflare aceptó el envío; la entrega no la confirma) la respuesta ya está decidida: se
-  // contesta enseguida y la fila se guarda en segundo plano, con PLAZO_FONDO (ver la explicación de los plazos).
-  if (avisada && ctx && typeof ctx.waitUntil === "function") {
-    ctx.waitUntil(guardarYAnotar(fila, PLAZO_FONDO, true));
+  // Con el aviso confirmado, o todavía sin confirmar, se contesta enseguida y la fila se guarda en segundo plano con
+  // PLAZO_FONDO: si estaba confirmado, ya; si no, cuando el aviso termine, con la marca que corresponda. En el segundo
+  // caso, si después fallan el aviso y también guardar, la solicitud se pierde: es el riesgo que se acepta para no
+  // hacer esperar a la persona (ver LEEME.md).
+  if (fondo && avisada !== false) {
+    if (avisada === null) console.log("Aviso sin confirmar a los " + PLAZO_RESPUESTA + " ms: se contesta y se sigue esperando");
+    ctx.waitUntil(avisada ? guardarYAnotar(fila, PLAZO_FONDO, true) : resuelto.then((ok) => guardarYAnotar(ok ? fila : marcada, PLAZO_FONDO, ok)));
     return json(200, { ok: true });
   }
-  // Sin aviso, guardar decide entre 200 y 502, así que se espera: tiene lo que quede de los 13 segundos, nunca menos
-  // de PLAZO_GUARDAR. (Sin ctx, que en Cloudflare siempre está, también se espera con el aviso confirmado.)
-  const guardada = await guardarYAnotar(avisada ? fila : { ...fila, origen: fila.origen + "-sinaviso" }, Math.max(PLAZO_GUARDAR, fin - Date.now()), avisada);
+  // Con el aviso fallido, guardar decide entre 200 y 502, así que se espera: tiene lo que quede de PLAZO_PEDIDO, nunca
+  // menos de PLAZO_GUARDAR. Sin ctx (en Cloudflare siempre está) no hay segundo plano: también se espera, y un aviso
+  // todavía sin confirmar cuenta como no enviado.
+  if (avisada === null) console.log("Aviso sin confirmar a los " + PLAZO_RESPUESTA + " ms y sin segundo plano: se guarda la fila marcada");
+  const guardada = await guardarYAnotar(avisada ? fila : marcada, Math.max(PLAZO_GUARDAR, fin - Date.now()), avisada === true);
 
   // Alcanza con que la solicitud haya quedado en un lugar: el correo o la tabla.
   if (guardada || avisada) return json(200, { ok: true });
@@ -402,10 +426,10 @@ export default {
   async fetch(request, env, ctx) {
     const ruta = new URL(request.url).pathname;
     if (ruta === "/api/solicitud") {
-      // El trabajo también queda en waitUntil: si la persona cierra la página o pierde la conexión mientras se espera el
-      // aviso (hasta 10 segundos), Cloudflare puede cortar lo que sólo se espera con await, y la fila no se guardaría.
-      // Con waitUntil sigue hasta 30 segundos después de la desconexión: alcanza para el pedido (13 como máximo) o
-      // para el aviso más el guardado de fondo (10 + 18).
+      // El trabajo también queda en waitUntil: si la persona cierra la página o pierde la conexión antes de la respuesta,
+      // Cloudflare puede cortar lo que sólo se espera con await, y la fila no se guardaría. Con waitUntil sigue hasta 30
+      // segundos después de la desconexión: alcanza para el pedido (13 como máximo) o para el aviso más el guardado de
+      // fondo (17 + 11).
       const trabajo = recibir(request, env, ctx);
       if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(trabajo.catch(() => {}));
       try { return await trabajo; } catch (e) {
